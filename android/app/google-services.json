@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "146899523793",
+    "project_id": "sep3-60fd1",
+    "storage_bucket": "sep3-60fd1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:146899523793:android:66793e2e81b8210cd28df0",
+        "android_client_info": {
+          "package_name": "com.classic.taurus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfJqICtLwvpEd3KrGp1llP9_IkxyWtPAs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

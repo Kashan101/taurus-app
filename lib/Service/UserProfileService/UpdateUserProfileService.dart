@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sep3/Model/UserProfileModel/UpdateUserProfileRequestModel.dart';
+import 'package:sep3/Model/UserProfileModel/CreateAndUpdateUserProfileResponseModel.dart';
+import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:sep3/Service/Api/ApiCallExceptions.dart';
+import 'package:sep3/Service/Api/ApiCallFunctions.dart';
+import 'package:sep3/Service/Api/ApiCallResponse.dart';
+import 'package:sep3/Service/SharePreferencesService/SharePreferenceService.dart';
+import 'package:sep3/Service/UserProfileService/GetUserProfileService.dart';
+import 'package:sep3/Utils/Constants/ApiUrl.dart';
+import 'package:sep3/Utils/Constants/KeysConstants.dart';
+import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:sep3/Utils/globalvariables.dart';
+
+class UpdateUserProfileService {
+  Future<ApiCallResponse<UpdateUserProfileResponseModel>> updateDoctorAndUserProfile(BuildContext context,
+      {int? age}) async {
+    try {
+      String? encryptedId = await SharedPreferencesService().getString(KeysConstant.encryptedId);
+      var userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
+      var nameList = userProfileProvider.fullNameController.text.trim().split(' ');
+      UpdateUserProfileRequestModel requestModel = UpdateUserProfileRequestModel(
+          fName: nameList.length > 2 ? "${nameList[0]} ${nameList[1]}" : nameList.first,
+          lName: nameList.length > 2
+              ? nameList[2]
+              : nameList.length == 2
+                  ? nameList.last
+                  : null,
+          age: age ?? int.parse(userProfileProvider.ageController!.text),
+          height: userProfileProvider.height,
+          weight: userProfileProvider.weight,
+          bloodGroup: userProfileProvider.bloodGroup,
+          phoneNo: userProfileProvider.phoneNumberController!.text,
+          cnic: userProfileProvider.cnicController!.text.replaceAll("-", ""),
+          email: userProfileProvider.emailController!.text,
+          shortBio: userProfileProvider.shortBioController!.text,
+          dob: HelperFunction().changeDateTimeFormat('yyyy-MM-dd', "${userProfileProvider.selectedDate}"),
+          credentials: false,
+          gender: userProfileProvider.gender,
+          maritalStatus: userProfileProvider.maritalStatus,
+          qualificationId: "${userProfileProvider.qualificationId}",
+          tehsilId: userProfileProvider.tehsilId,
+          districtId: userProfileProvider.districtId,
+          areaId: userProfileProvider.areaId,
+          file: userProfileProvider.userImage != null
+              ? "data:image/${userProfileProvider.imageType};base64,${userProfileProvider.imageInBase64}"
+              : null,
+          createdBy: encryptedId);
+      debugPrint("UpdateUserProfileRequestModel: ${requestModel.toJson()}");
+      var response = await Api().patchRequest(
+          "${ApiUrl.updateUserProfile}/$userProfileId", requestModel.toJson(), context,
+          sendToken: true);
+      debugPrint("UpdateUserProfileResponse: $response");
+      UpdateUserProfileResponseModel responseModel = UpdateUserProfileResponseModel.fromJson(response);
+      debugPrint("UpdateUserProfileResponseModel: ${responseModel.toJson()}");
+      await GetUserProfileService().callGetUserProfileService(context);
+      return ApiCallResponse.completed(responseModel);
+    } on BadRequestException {
+      return ApiCallResponse.error('Bad Request Exception');
+    } on UnauthorisedException {
+      return ApiCallResponse.error('The User is Un-authorized');
+    } on RequestNotFoundException {
+      return ApiCallResponse.error('Request Not Found');
+    } on UnAuthorizationException {
+      return ApiCallResponse.error('The User is Un-authorized');
+    } on InternalServerException {
+      return ApiCallResponse.error('Internal Server Error');
+    } on ServerNotFoundException {
+      return ApiCallResponse.error('Server Not Available');
+    } on FetchDataException {
+      return ApiCallResponse.error('An Error occurred while Fetching the Data');
+    } catch (e) {
+      return ApiCallResponse.error(e.toString());
+    }
+  }
+}

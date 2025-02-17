@@ -1,0 +1,36 @@
+class AssetConstants {
+  String logoImage = "assets/images/logo.png";
+  String bgImage = "assets/images/bg.jpg";
+  String bgImagePng = "assets/images/bg.png";
+  static String textLogoImage = "assets/images/textLogo.png";
+  String googleImage = "assets/images/google_icon.png";
+  String facebookImage = "assets/images/facebook_icon.png";
+  String getStartedImage = "assets/images/getstartedimage.jpg";
+  String facebook = "assets/images/facebook.jpg";
+  String instagram = "assets/images/instagram.jpg";
+  String twitter = "assets/images/twitter.jpg";
+  String umairCv = "assets/pdf/umaircv.pdf";
+  String thumbupCv = "assets/images/thumbup.png";
+  String patientsss = "assets/images/patientsss.svg";
+  String timeToTake = "assets/images/timetotake.png";
+  String vha = "assets/images/vha.png";
+  static String errorImage = "assets/images/error.png";
+  static String defaultProfileIcon = "assets/images/defaultProfileIcon.png";
+  static String noImage = "assets/images/no_image.png";
+  static String cameraIcon = "assets/images/camera.png";
+  static String galleryIcon = "assets/images/gallery.png";
+  static String medicineIcon = "assets/images/medicine.png";
+  static String prescriptionIcon = "assets/images/prescription.png";
+  static String arrowBackIcon = "assets/images/arrow_back.svg";
+  static String heartIcon = "assets/images/heartIcon.svg";
+  static String eyeIcon = "assets/images/eyeIcon.svg";
+  static String brainIcon = "assets/images/brainIcon.svg";
+  static String toothIcon = "assets/images/toothIcon.svg";
+  static String cancerIcon = "assets/images/cancerIcon.svg";
+  static String diabetesIcon = "assets/images/diabetesIcon.svg";
+  static String medicalTeamIcon = "assets/images/medicalTeamIcon.png";
+  static String requestIcon = "assets/images/requestIcon.png";
+  static String warningIllustration = "assets/images/warningIllustration.png";
+  static String drawerHeaderBackground = "assets/images/drawerHeaderBackground.png";
+  static String appLogo = "assets/images/appLogo.png";
+}

@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sep3/Model/AppointmentModel/BookAppointmentRequestModel.dart';
+import 'package:sep3/Model/AppointmentModel/BookAppointmentResponseModel.dart';
+import 'package:sep3/Model/AuthModel/LoginRequestModel.dart';
+import 'package:sep3/Model/AuthModel/LoginResponseModel.dart';
+import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:sep3/Provider/AuthProvider/AuthProvider.dart';
+import 'package:sep3/Service/Api/ApiCallExceptions.dart';
+import 'package:sep3/Service/Api/ApiCallFunctions.dart';
+import 'package:sep3/Service/Api/ApiCallResponse.dart';
+import 'package:sep3/Service/SharePreferencesService/SharePreferenceService.dart';
+import 'package:sep3/Utils/Constants/ApiUrl.dart';
+import 'package:sep3/Utils/Constants/KeysConstants.dart';
+import 'package:sep3/Utils/globalvariables.dart' as globals;
+
+class UpdateAppointmentService {
+  Future<ApiCallResponse<BookAppointmentResponseModel>> callUpdateAppointmentService(BuildContext context,
+      {String? status, int? appointmentId, int? appointmentSlotId}) async {
+    try {
+      var appointmentProvider = Provider.of<AppointmentProvider>(context, listen: false);
+      BookAppointmentRequestModel requestModel = BookAppointmentRequestModel(
+          appointmentId: appointmentId, patientId: globals.userProfileId, status: status);
+      debugPrint("BookAppointmentRequestModel: ${requestModel.toJson()}");
+      var response = await Api().patchRequest(
+          ApiUrl.userAppointment + "/$appointmentSlotId", requestModel.toJson(), context,
+          sendToken: true);
+      debugPrint("BookAppointmentResponse: $response");
+      BookAppointmentResponseModel responseModel = BookAppointmentResponseModel.fromJson(response);
+      debugPrint("BookAppointmentResponseModel: ${responseModel.toJson()}");
+      return ApiCallResponse.completed(responseModel);
+    } on BadRequestException {
+      return ApiCallResponse.error('Bad Request Exception');
+    } on UnauthorisedException {
+      return ApiCallResponse.error('The User is Un-authorized');
+    } on RequestNotFoundException {
+      return ApiCallResponse.error('Request Not Found');
+    } on UnAuthorizationException {
+      return ApiCallResponse.error('The User is Un-authorized');
+    } on InternalServerException {
+      return ApiCallResponse.error('Internal Server Error');
+    } on ServerNotFoundException {
+      return ApiCallResponse.error('Server Not Available');
+    } on FetchDataException {
+      return ApiCallResponse.error('An Error occurred while Fetching the Data');
+    } catch (e) {
+      return ApiCallResponse.error(e.toString());
+    }
+  }
+}

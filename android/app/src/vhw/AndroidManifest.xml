@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.classic.taurus">
+    <!-- Flutter needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!--        android:name="${applicationName}"-->
+        <!--        android:icon="@mipmap/launcher_icon"-->
+        <!--        android:label="VHW"-->
+        <!--        android:usesCleartextTraffic="true"-->
+        <!--        tools:replace="android:label">-->
+
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/vhw" />
+        <activity android:name=".MainActivity">
+
+            <!--            <intent-filter android:autoVerify="true">-->
+            <!--                <action android:name="android.intent.action.VIEW" />-->
+
+            <!--                <category android:name="android.intent.category.DEFAULT" />-->
+            <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+            <!--                &lt;!&ndash; Accepts URIs that begin with https://YOUR_HOST &ndash;&gt;-->
+            <!--                &lt;!&ndash;                <data android:scheme="https" />&ndash;&gt;-->
+            <!--                &lt;!&ndash;                <data android:host="web.devel.beta.nevron.tv" />&ndash;&gt;-->
+            <!--                <data-->
+            <!--                    android:host="web.devel.beta.nevron.tv"-->
+            <!--                    android:pathPrefix="/nevron"-->
+            <!--                    android:scheme="https" />-->
+            <!--            </intent-filter>-->
+        </activity>
+    </application>
+</manifest>
