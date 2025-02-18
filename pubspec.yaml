@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -106,7 +106,7 @@ dependencies:
   geolocator: ^13.0.1
 
 dev_dependencies:
-  flutter_launcher_icons: ^0.14.1
+  flutter_launcher_icons: ^0.14.3
   flutter_test:
     sdk: flutter
 
@@ -122,9 +122,8 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/taurusLogo.png"
-  adaptive_icon_foreground: "assets/images/taurusLogo.png"  # For Android Adaptive Icons
-  adaptive_icon_background: "#ffffff"  # Can be a color or an image
+  image_path: "assets/images/launcherIcons/taurusIcon.png"
+  image_path_ios: "assets/images/launcherIcons/taurusIcon.jpg"
   min_sdk_android: 21
 #  web:
 #    generate: true
@@ -158,6 +157,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
+    - assets/images/launcherIcons/
     - assets/pdf/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
