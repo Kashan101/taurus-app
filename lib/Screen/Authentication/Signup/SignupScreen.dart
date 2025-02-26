@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Components/AppLoader/AppLoader.dart';
 import 'package:sep3/Components/AppLoader/ShowLoaderLayer.dart';
-import 'package:sep3/Components/Buttons/SocialButtons.dart';
 import 'package:sep3/Components/CustomOutlineTextField/SearchDropdownTextField.dart';
 import 'package:sep3/Components/ShowToast/ShowToast.dart';
 import 'package:sep3/Model/TranslationResponseModel/TranslationResponseModel.dart';
@@ -15,13 +14,14 @@ import 'package:sep3/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
 import 'package:sep3/Provider/TranslationProvider/TranslationProvider.dart';
 import 'package:sep3/Service/AuthService/SignupService.dart';
-import 'package:sep3/Utils/HelperFunction/CNICInputFormatter.dart';
+
 import '../../../Components/Buttons/CustomFillButton.dart';
 import '../../../Components/CustomOutlineTextField/CustomOutlineTextField.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Model/InterestsModel/InterestsResponseModel.dart';
 import '../../../Utils/Constants/AssetsConstants.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
+import '../../../Utils/HelperFunction/CNICInputFormatter.dart';
 import '../../../Utils/globalvariables.dart';
 
 class UserSignupScreen extends StatefulWidget {
@@ -37,10 +37,8 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:
-          Consumer5<LocationProvider, AuthProvider, LoadingProvider, TranslationProvider, InterestsProvider>(
-              builder: (context, locationProvider, authProvider, loadingProvider, translationProvider,
-                  interestsProvider, _) {
+      body: Consumer5<LocationProvider, AuthProvider, LoadingProvider, TranslationProvider, InterestsProvider>(builder:
+          (context, locationProvider, authProvider, loadingProvider, translationProvider, interestsProvider, _) {
         var translatedText = translationProvider.translationResponseModel?.data;
 
         var getDistrictsResponse = locationProvider.getDistrictsResponse;
@@ -72,25 +70,23 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                         alignment: Alignment.center,
                         child: Column(
                           children: [
-                            SizedBox(
-                                width: 80.sp,
-                                height: 80.sp,
-                                child: Image.asset(
-                                    fit: BoxFit.cover,
-                                    alignment: Alignment.center,
-                                    AssetConstants().logoImage)),
+                            // SizedBox(
+                            //     width: 80.sp,
+                            //     height: 80.sp,
+                            //     child: Image.asset(
+                            //         fit: BoxFit.cover, alignment: Alignment.center, AssetConstants().logoImage)),
                             SizedBox(
                               height: 10.sp,
                             ),
                             SizedBox(
-                                width: 113.w,
+                                width: 150.w,
                                 height: 54.sp,
                                 child: Image.asset(
                                     width: double.infinity,
                                     height: double.infinity,
-                                    fit: BoxFit.contain,
+                                    fit: BoxFit.cover,
                                     alignment: Alignment.center,
-                                    AssetConstants.textLogoImage)),
+                                    AssetConstants.appLogo)),
                           ],
                         ),
                       ),
@@ -119,7 +115,7 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                         height: 13.sp,
                       ),
                       StaticLocalizedText(
-                        "Information - معلومات",
+                        "Information",
                         fontColor: ColorConstants.blackColor,
                         textAlign: TextAlign.start,
                         fontWeight: FontWeight.w500,
@@ -148,8 +144,7 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                         keyboardType: TextInputType.emailAddress,
                         controller: authProvider.emailController,
                         textInputAction: TextInputAction.next,
-                        validator: (value) =>
-                            EmailValidator.validate(value!) ? null : "Please enter a valid email",
+                        validator: (value) => EmailValidator.validate(value!) ? null : "Please enter a valid email",
                       ),
                       SizedBox(
                         height: 18.sp,
@@ -176,7 +171,8 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                         height: 18.sp,
                       ),
                       CustomOutlineTextFormField(
-                        hintText: translatedText?.phoneNumber ?? "",
+                        // hintText: translatedText?.phoneNumber ?? "",
+                        hintText: "Phone number",
                         keyboardType: TextInputType.number,
                         controller: authProvider.phoneNumberController,
                         textInputAction: TextInputAction.next,
@@ -206,86 +202,80 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                       SizedBox(
                         height: 18.sp,
                       ),
-                      SearchDropDown(
-                        dropDownButton: const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: ColorConstants.lightGray,
-                          size: 25,
-                        ),
-                        selectedItem: null,
-                        items: getDistrictsResponse != null &&
-                                getDistrictsResponse.success! &&
-                                getDistrictsResponse.data != null
-                            ? getDistrictsResponse.data!
-                                .map(
-                                  (e) => e.title,
-                                )
-                                .toList()
-                            : [],
-                        hintText: translatedText?.district ?? "",
-                        onChange: (dynamic value) {
-                          int? id =
-                              getDistrictsResponse?.data?.firstWhere((element) => element.title == value).id;
-                          authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "d");
-                        },
-                        validator: (value) => value != null ? null : 'Please select district',
-                      ),
-                      SizedBox(
-                        height: 18.sp,
-                      ),
-                      SearchDropDown(
-                        dropDownButton: const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: ColorConstants.lightGray,
-                          size: 25,
-                        ),
-                        selectedItem: null,
-                        items: getTehsilResponse != null &&
-                                getTehsilResponse.success! &&
-                                getTehsilResponse.data != null
-                            ? getTehsilResponse.data!
-                                .map(
-                                  (e) => e.title,
-                                )
-                                .toList()
-                            : [],
-                        hintText: translatedText?.tahsil ?? '',
-                        onChange: (dynamic value) {
-                          int? id =
-                              getTehsilResponse?.data?.firstWhere((element) => element.title == value).id;
-                          authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "t");
-                        },
-                        validator: (value) => value != null ? null : 'Please select tehsil',
-                      ),
-                      SizedBox(
-                        height: 18.sp,
-                      ),
-                      SearchDropDown(
-                        dropDownButton: const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: ColorConstants.lightGray,
-                          size: 25,
-                        ),
-                        selectedItem: null,
-                        items: getAreaResponse != null &&
-                                getAreaResponse.success! &&
-                                getAreaResponse.data != null
-                            ? getAreaResponse.data!
-                                .map(
-                                  (e) => e.title,
-                                )
-                                .toList()
-                            : [],
-                        hintText: 'VC گاؤں کی کونسل',
-                        onChange: (dynamic value) async {
-                          int? id = getAreaResponse?.data?.firstWhere((element) => element.title == value).id;
-                          authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "a");
-                        },
-                        validator: (value) => value != null ? null : 'Please select village council',
-                      ),
-                      SizedBox(
-                        height: 18.sp,
-                      ),
+                      // SearchDropDown(
+                      //   dropDownButton: const Icon(
+                      //     Icons.keyboard_arrow_down,
+                      //     color: ColorConstants.lightGray,
+                      //     size: 25,
+                      //   ),
+                      //   selectedItem: null,
+                      //   items: getDistrictsResponse != null &&
+                      //           getDistrictsResponse.success! &&
+                      //           getDistrictsResponse.data != null
+                      //       ? getDistrictsResponse.data!
+                      //           .map(
+                      //             (e) => e.title,
+                      //           )
+                      //           .toList()
+                      //       : [],
+                      //   hintText: translatedText?.district ?? "",
+                      //   onChange: (dynamic value) {
+                      //     int? id = getDistrictsResponse?.data?.firstWhere((element) => element.title == value).id;
+                      //     authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "d");
+                      //   },
+                      //   validator: (value) => value != null ? null : 'Please select district',
+                      // ),
+                      // SizedBox(
+                      //   height: 18.sp,
+                      // ),
+                      // SearchDropDown(
+                      //   dropDownButton: const Icon(
+                      //     Icons.keyboard_arrow_down,
+                      //     color: ColorConstants.lightGray,
+                      //     size: 25,
+                      //   ),
+                      //   selectedItem: null,
+                      //   items: getTehsilResponse != null && getTehsilResponse.success! && getTehsilResponse.data != null
+                      //       ? getTehsilResponse.data!
+                      //           .map(
+                      //             (e) => e.title,
+                      //           )
+                      //           .toList()
+                      //       : [],
+                      //   hintText: translatedText?.tahsil ?? '',
+                      //   onChange: (dynamic value) {
+                      //     int? id = getTehsilResponse?.data?.firstWhere((element) => element.title == value).id;
+                      //     authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "t");
+                      //   },
+                      //   validator: (value) => value != null ? null : 'Please select tehsil',
+                      // ),
+                      // SizedBox(
+                      //   height: 18.sp,
+                      // ),
+                      // SearchDropDown(
+                      //   dropDownButton: const Icon(
+                      //     Icons.keyboard_arrow_down,
+                      //     color: ColorConstants.lightGray,
+                      //     size: 25,
+                      //   ),
+                      //   selectedItem: null,
+                      //   items: getAreaResponse != null && getAreaResponse.success! && getAreaResponse.data != null
+                      //       ? getAreaResponse.data!
+                      //           .map(
+                      //             (e) => e.title,
+                      //           )
+                      //           .toList()
+                      //       : [],
+                      //   hintText: 'VC',
+                      //   onChange: (dynamic value) async {
+                      //     int? id = getAreaResponse?.data?.firstWhere((element) => element.title == value).id;
+                      //     authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "a");
+                      //   },
+                      //   validator: (value) => value != null ? null : 'Please select village council',
+                      // ),
+                      // SizedBox(
+                      //   height: 18.sp,
+                      // ),
                       authProvider.startLoading
                           ? AppLoader(
                               loaderColor: ColorConstants.appPrimaryColor,
@@ -309,9 +299,7 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                               authProvider.setPasswordVisible();
                             },
                             child: Icon(
-                              authProvider.passwordVisible
-                                  ? Icons.remove_red_eye
-                                  : Icons.visibility_off_rounded,
+                              authProvider.passwordVisible ? Icons.remove_red_eye : Icons.visibility_off_rounded,
                               color: ColorConstants.lightGray,
                             )),
                       ),
@@ -320,7 +308,7 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                       ),
                       CustomOutlineTextFormField(
                         controller: authProvider.confirmPasswordController,
-                        hintText: 'Confirm Password پاس ورڈ کی تصدیق',
+                        hintText: 'Confirm Password',
                         showCursor: true,
                         obscureText: authProvider.confirmPasswordVisible,
                         enableSuggestions: false,
@@ -335,16 +323,14 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                               authProvider.setConfirmPasswordVisible();
                             },
                             child: Icon(
-                              authProvider.confirmPasswordVisible
-                                  ? Icons.remove_red_eye
-                                  : Icons.visibility_off_rounded,
+                              authProvider.confirmPasswordVisible ? Icons.remove_red_eye : Icons.visibility_off_rounded,
                               color: ColorConstants.lightGray,
                             )),
                       ),
-                      SizedBox(
-                        height: 31.sp,
-                      ),
-                      _buildInterestSection(translatedText, interestsProvider),
+                      // SizedBox(
+                      //   height: 31.sp,
+                      // ),
+                      //_buildInterestSection(translatedText, interestsProvider),
                       SizedBox(
                         height: 35.sp,
                       ),
@@ -392,17 +378,13 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                           fontWeight: FontWeight.w700,
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
-                              if (authProvider.passwordController.text ==
-                                  authProvider.confirmPasswordController.text) {
+                              if (authProvider.passwordController.text == authProvider.confirmPasswordController.text) {
                                 if (authProvider.agreeTermsAndCondition) {
                                   loadingProvider.callUnFocus(context);
                                   loadingProvider.setLoading(true);
-                                  RegisterUserProfileService()
-                                      .callRegisterUserProfileService(context)
-                                      .then((response) {
+                                  RegisterUserProfileService().callRegisterUserProfileService(context).then((response) {
                                     loadingProvider.setLoading(false);
-                                    if (response.responseData?.success == true &&
-                                        response.responseData?.data != null) {
+                                    if (response.responseData?.success == true && response.responseData?.data != null) {
                                       authProvider.resetAll();
                                       interestsProvider.resetProvider();
                                       Navigator.pop(context, "create");
@@ -414,13 +396,11 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                                       //   errorMessages = errorMessages + value.join(', ');
                                       // });
 
-                                      ShowToast()
-                                          .showToast(context, response.responseData?.error, error: true);
+                                      ShowToast().showToast(context, response.responseData?.error, error: true);
                                     }
                                   });
                                 } else {
-                                  ShowToast().showToast(context, "Please agree the Terms and condition",
-                                      error: true);
+                                  ShowToast().showToast(context, "Please agree the Terms and condition", error: true);
                                 }
                               } else {
                                 ShowToast().showToast(context, "Your password is not same", error: true);
@@ -483,7 +463,7 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               StaticLocalizedText(
-                'Interest دلچسپی',
+                'Interest',
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w500,
               ),
@@ -510,9 +490,7 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                             fontWeight: FontWeight.w300,
                             interestsList[index].title ?? '',
                           ),
-                          value: interestsProvider.selectedInterests.contains(interestsList[index].id)
-                              ? true
-                              : false,
+                          value: interestsProvider.selectedInterests.contains(interestsList[index].id) ? true : false,
                           onChanged: (val) {
                             interestsProvider.addSelectedInterests(interestsList[index].id!);
                           }),

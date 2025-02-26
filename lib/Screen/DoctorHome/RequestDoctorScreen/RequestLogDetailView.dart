@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Components/CustomAudioWidget/customAudioWidget.dart';
-import 'package:sep3/Components/CustomOutlineTextField/customTextArea.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
 import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
 import 'package:sep3/Utils/Constants/ColorConstants.dart';
@@ -37,11 +36,9 @@ class _RequestLogDetailViewState extends State<RequestLogDetailView> {
                   ),
                   _buildCard(widget.requestLogData?.patient?.fullName ?? ''),
                   _buildEmergencySection(),
-                  _buildCard(context
-                          .read<DoctorProvider>()
-                          .getSpecializationById(widget.requestLogData!.categoyId!)
-                          ?.title ??
-                      ""),
+                  _buildCard(
+                      context.read<DoctorProvider>().getSpecializationById(widget.requestLogData!.categoyId!)?.title ??
+                          ""),
                   SizedBox(
                     height: 18.sp,
                   ),
@@ -102,7 +99,7 @@ class _RequestLogDetailViewState extends State<RequestLogDetailView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           StaticLocalizedText(
-            'Is it an Emergency? کیا یہ ایمرجنسی ہے؟',
+            'Is it an Emergency?',
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
           ),

@@ -59,27 +59,24 @@ class _RequestDoctorViewUIState extends State<RequestDoctorViewUI> {
                       selectedItem: patientsProvider.selectedPatientName,
                       hintText: 'Patient name*',
                       onChange: (dynamic value) {
-                        var patientId = patientsProvider.filteredPatientsList
-                            .firstWhere((element) => element.fullName == value)
-                            .id;
+                        var patientId =
+                            patientsProvider.filteredPatientsList.firstWhere((element) => element.fullName == value).id;
                         patientsProvider.setPatientId = patientId!;
                         // print("HouseHold:: ${householdProvider.household}");
                       },
                       validator: (value) => value != null ? null : 'Please select patient',
                       items: patientsProvider.filteredPatientsList
-                          .where((element) =>
-                              element.houseNo == (householdProvider.household ?? element.houseNo))
+                          .where((element) => element.houseNo == (householdProvider.household ?? element.houseNo))
                           .map((e) => e.fullName)
                           .toList(),
                     ),
               _buildEmergencySection(doctorProvider),
               SearchDropDown(
                 selectedItem: null,
-                hintText: 'Doctor Category * ڈاکٹر کیٹیگری',
+                hintText: 'Doctor Category',
                 onChange: (dynamic value) {
-                  var specializationId = doctorProvider.specializationsResponse?.data
-                      ?.firstWhere((element) => element.title == value)
-                      .id;
+                  var specializationId =
+                      doctorProvider.specializationsResponse?.data?.firstWhere((element) => element.title == value).id;
                   doctorProvider.setSpecializationId = specializationId!;
                   print("specializationId:: ${specializationId}");
                 },
@@ -95,8 +92,7 @@ class _RequestDoctorViewUIState extends State<RequestDoctorViewUI> {
               CustomTextArea(
                 height: 156.sp,
                 borderRadius: 12.r,
-                hintText:
-                    "Write a short detail why you are requesting\nایک مختصر تفصیل لکھیں کہ آپ کیوں درخواست کر رہے ہیں۔",
+                hintText: "Write a short detail why you are requesting۔",
                 controller: doctorProvider.detailTextController,
                 keyboardType: TextInputType.text,
                 validator: (value) => value!.isNotEmpty ? null : 'Enter detail',
@@ -190,7 +186,7 @@ class _RequestDoctorViewUIState extends State<RequestDoctorViewUI> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           StaticLocalizedText(
-            'Is it an Emergency? کیا یہ ایمرجنسی ہے؟',
+            'Is it an Emergency?',
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
           ),

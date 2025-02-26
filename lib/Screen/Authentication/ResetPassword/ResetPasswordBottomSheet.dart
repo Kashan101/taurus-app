@@ -36,11 +36,10 @@ class _ResetPasswordBottomSheetState extends State<ResetPasswordBottomSheet> {
       return ShowLoaderLayer(
         startLoading: loadingProvider.isLoading,
         child: Container(
-          decoration: BoxDecoration(
-              color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(30.r))),
+          decoration:
+              BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(30.r))),
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom) +
-                const EdgeInsets.all(16.0),
+            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom) + const EdgeInsets.all(16.0),
             child: Form(
               key: formKey,
               child: Column(
@@ -91,7 +90,7 @@ class _ResetPasswordBottomSheetState extends State<ResetPasswordBottomSheet> {
                       ),
                     ),
                     borderSideColor: ColorConstants.lightGray,
-                    hintText: "New password نیا پاس ورڈ",
+                    hintText: "New password",
                     showCursor: true,
                     obscureText: authProvider.passwordVisible,
                     enableSuggestions: false,
@@ -111,7 +110,7 @@ class _ResetPasswordBottomSheetState extends State<ResetPasswordBottomSheet> {
                       ),
                     ),
                     borderSideColor: ColorConstants.lightGray,
-                    hintText: "Re-enter password پاس ورڈ دوبارہ درج",
+                    hintText: "Re-enter password",
                     showCursor: true,
                     obscureText: authProvider.confirmPasswordVisible,
                     enableSuggestions: false,
@@ -136,16 +135,14 @@ class _ResetPasswordBottomSheetState extends State<ResetPasswordBottomSheet> {
                             loadingProvider.setLoading(true);
                             ResetPasswordService().resetPassword(context).then((response) {
                               loadingProvider.setLoading(false);
-                              if (response.responseData?.success == true &&
-                                  response.responseData?.data != null) {
+                              if (response.responseData?.success == true && response.responseData?.data != null) {
                                 authProvider.resetAll();
                                 Navigator.of(context)
                                   ..pop()
                                   ..pop();
                                 ShowToast().showFlushBar(context, message: response.responseData!.data!);
                               } else {
-                                ShowToast().showFlushBar(context,
-                                    message: response.responseData!.error!, error: true);
+                                ShowToast().showFlushBar(context, message: response.responseData!.error!, error: true);
                               }
                             });
                           }

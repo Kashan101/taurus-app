@@ -1,8 +1,6 @@
 plugins {
     id "com.android.application"
-    // START: FlutterFire Configuration
-    id 'com.google.gms.google-services'
-    // END: FlutterFire Configuration
+    id "com.google.gms.google-services" // FlutterFire
     id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
 }
@@ -15,17 +13,14 @@ if (localPropertiesFile.exists()) {
     }
 }
 
-def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
-if (flutterVersionCode == null) {
-    flutterVersionCode = '2'
-}
+// Ensure flutterVersionCode and flutterVersionName always have valid values
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode', '2').toInteger()
+def flutterVersionName = localProperties.getProperty('flutter.versionName', '1.0.1')
 
-def flutterVersionName = localProperties.getProperty('flutter.versionName')
-if (flutterVersionName == null) {
-    flutterVersionName = '1.0.1'
-}
+// Set a default compileSdkVersion if missing
+def compileSdkVersion = localProperties.getProperty('flutter.compileSdkVersion', '35').toInteger()
 
-
+// Load keystore properties for signing (if available)
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('key.properties')
 if (keystorePropertiesFile.exists()) {
@@ -34,8 +29,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "com.classic.taurus"
-    compileSdk localProperties.getProperty('flutter.compileSdkVersion').toInteger()
-    ndkVersion "27.0.12077973"
+    compileSdk compileSdkVersion
+    ndkVersion localProperties.getProperty('flutter.ndkVersion', '27.0.12077973')
 
     compileOptions {
         coreLibraryDesugaringEnabled true
@@ -52,16 +47,12 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "com.classic.taurus"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion 24
         targetSdkVersion 35
-        versionCode flutterVersionCode.toInteger()
+        versionCode flutterVersionCode
         versionName flutterVersionName
         multiDexEnabled true
-
     }
 
     signingConfigs {
@@ -75,36 +66,12 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig signingConfigs.release
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-
-//    splits {
-//
-//        // Configures multiple APKs based on ABI.
-//        abi {
-//
-//            // Enables building multiple APKs per ABI.
-//            enable true
-//
-//            // By default all ABIs are included, so use reset() and include to specify that we only
-//            // want APKs for x86 and x86_64.
-//
-//            // Resets the list of ABIs that Gradle should create APKs for to none.
-//            reset()
-//
-//            // Specifies a list of ABIs that Gradle should create APKs for.
-//            include "x86", "x86_64", "armeabi", "armeabi-v7a", "arm64-v8a"
-//
-//            // Specifies that we do not want to also generate a universal APK that includes all ABIs.
-//            universalApk false
-//        }
-//    }
 }
 
 flutter {
@@ -113,10 +80,12 @@ flutter {
 
 dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
+
     def exoplayer_version = "2.19.1"
     implementation "com.google.android.exoplayer:exoplayer-core:$exoplayer_version"
     implementation "com.google.android.exoplayer:exoplayer-dash:$exoplayer_version"
     implementation "com.google.android.exoplayer:exoplayer-hls:$exoplayer_version"
     implementation "com.google.android.exoplayer:exoplayer-smoothstreaming:$exoplayer_version"
+
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.2.2'
 }

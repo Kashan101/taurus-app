@@ -11,6 +11,7 @@ import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
 import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
 import 'package:sep3/Service/HouseholdServices/HouseholdServices.dart';
 import 'package:sep3/Service/UserProfileService/GetAreaDataService.dart';
+
 import '../../../Components/Buttons/CustomFillButton.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
 
@@ -51,7 +52,7 @@ class _AddHouseholdViewState extends State<AddHouseholdView> {
                 ),
                 selectedItem: null,
                 items: context.read<LocationProvider>().getVCList,
-                hintText: "VC* گاوٴں کانسل",
+                hintText: "VC*",
                 onChange: (dynamic value) async {
                   int? id = context
                       .read<LocationProvider>()

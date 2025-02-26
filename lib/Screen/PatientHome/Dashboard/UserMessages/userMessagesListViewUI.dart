@@ -31,8 +31,7 @@ class _UserMessagesListViewUIState extends State<UserMessagesListViewUI> {
     return Consumer<UserMessagesProvider>(builder: (context, userMessagesProvider, child) {
       var newMessages = userMessagesProvider.userMessagesResponseModel?.data?.newMessages?.toList() ?? [];
       newMessages.sort((a, b) => b.id!.compareTo(a.id!));
-      var earlierMessages =
-          userMessagesProvider.userMessagesResponseModel?.data?.earlierMessages?.toList() ?? [];
+      var earlierMessages = userMessagesProvider.userMessagesResponseModel?.data?.earlierMessages?.toList() ?? [];
       earlierMessages.sort((a, b) => b.id!.compareTo(a.id!));
       return newMessages.isNotEmpty || earlierMessages.isNotEmpty
           ? Padding(
@@ -48,7 +47,7 @@ class _UserMessagesListViewUIState extends State<UserMessagesListViewUI> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             StaticLocalizedText(
-                              'New نئی',
+                              'New',
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w500,
                             ),
@@ -71,7 +70,7 @@ class _UserMessagesListViewUIState extends State<UserMessagesListViewUI> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             StaticLocalizedText(
-                              'Earlier قبل ازیں',
+                              'Earlier',
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w500,
                             ),

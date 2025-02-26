@@ -34,7 +34,7 @@ class _KnowledgeCategoriesViewState extends State<KnowledgeCategoriesView> {
             children: [
               // SizedBox(height: 20.sp,),
               StaticLocalizedText(
-                'Categories اقسام',
+                'Categories',
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w500,
               ),
@@ -47,8 +47,8 @@ class _KnowledgeCategoriesViewState extends State<KnowledgeCategoriesView> {
                     itemCount: knowledgeCategoriesList.length,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3, mainAxisSpacing: 18.96.sp),
+                    gridDelegate:
+                        SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 18.96.sp),
                     itemBuilder: (context, index) {
                       var knowledgeCategoryData = knowledgeCategoriesList[index];
                       return InkWell(

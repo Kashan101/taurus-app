@@ -83,19 +83,19 @@ class _WelcomeState extends State<Welcome> {
                     },
                   ),
                 ),
-                CustomFilledButton(
-                  height: 54.sp,
-                  borderRadius: BorderRadius.circular(12.r),
-                  fontWeight: FontWeight.w500,
-                  fontSize: 18.sp,
-                  title: "As a CHW",
-                  btnColor: ColorConstants.transparent,
-                  borderColor: ColorConstants.appPrimaryColor,
-                  textColor: ColorConstants.appPrimaryColor,
-                  onPressed: () {
-                    Navigator.pushNamed(context, RouteConstant.userLoginUI, arguments: {"user": "chw"});
-                  },
-                ),
+                // CustomFilledButton(
+                //   height: 54.sp,
+                //   borderRadius: BorderRadius.circular(12.r),
+                //   fontWeight: FontWeight.w500,
+                //   fontSize: 18.sp,
+                //   title: "As a CHW",
+                //   btnColor: ColorConstants.transparent,
+                //   borderColor: ColorConstants.appPrimaryColor,
+                //   textColor: ColorConstants.appPrimaryColor,
+                //   onPressed: () {
+                //     Navigator.pushNamed(context, RouteConstant.userLoginUI, arguments: {"user": "chw"});
+                //   },
+                // ),
               ],
             )));
   }

@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Components/AppNetworkImage/AppNetworkImage.dart';
@@ -8,13 +7,11 @@ import 'package:sep3/Components/CustomAppBarWidget/DashboardHeaderWidget.dart';
 import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
 import 'package:sep3/Provider/HealthLiteracyContentProvider/HealthLiteracyContentProvider.dart';
 import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Screen/CHWHome/KnowledgeView/knowledgeDashboardWidget.dart';
 import 'package:sep3/Screen/DoctorHome/Dashboard/OngoingAppointmentsDashboardWidget/OngoingAppointmentsDashboardWidgetView.dart';
 
 import '../../../Components/SideMenu/doctor_side_menu.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
-import '../../../Utils/Constants/RouteConstants.dart';
 import '../../PatientHome/PatientsScreens/PatientDetailView.dart';
 
 class DoctorDashboardView extends StatefulWidget {
@@ -122,8 +119,8 @@ class _DoctorDashboardViewState extends State<DoctorDashboardView> {
                                     margin: EdgeInsets.fromLTRB(0.0, 0.0, 7.sp, 0.0),
                                     child: Column(
                                       children: [
-                                        appNetworkImage(appointmentCompleteData.patient?.file?.path,
-                                            double.infinity, 131.sp, BoxFit.cover),
+                                        appNetworkImage(appointmentCompleteData.patient?.file?.path, double.infinity,
+                                            131.sp, BoxFit.cover),
                                         Padding(
                                           padding: const EdgeInsets.all(8.0),
                                           child: StaticLocalizedText(
@@ -161,7 +158,7 @@ class _DoctorDashboardViewState extends State<DoctorDashboardView> {
                         ),
                 ),
               ),
-              KnowledgeDashboardWidget(),
+              //KnowledgeDashboardWidget(),
               SizedBox(
                 height: 30.0,
               ),

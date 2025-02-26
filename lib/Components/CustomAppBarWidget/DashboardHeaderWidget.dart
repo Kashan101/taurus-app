@@ -18,68 +18,80 @@ PreferredSizeWidget DashboardHeaderWidget(BuildContext context, {final UserProfi
   NotificationServices().getNotificationsList(context);
 
   return AppBar(
-    toolbarHeight: 100,
-    // Set this height
-    title: Row(
+    toolbarHeight: 110,
+    title: Column(
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        ClipOval(
-          child: SizedBox.fromSize(
-            size: Size.fromRadius(24.sp),
-            child: appNetworkImage(
-                profileData?.file?.path ?? "", double.infinity, double.infinity, BoxFit.cover,
-                showDefaultProfileImage: true),
-          ),
-        ),
         SizedBox(
-          width: 15.w,
-        ),
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              StaticLocalizedText(
-                profileData?.fullName ?? "",
-                fontWeight: FontWeight.bold,
-                fontColor: ColorConstants.whiteColor,
-                fontSize: 16.0,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(
-                height: 4.0,
-              ),
-              StaticLocalizedText(
-                fontSize: 12.0,
-                "Welcome Back",
-                fontColor: ColorConstants.whiteColor,
-              )
-            ],
+          width: 90.w,
+          height: 35.sp,
+          child: Image.asset(
+            AssetConstants.appLogo,
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
           ),
+        ),
+        Row(
+          children: [
+            ClipOval(
+              child: SizedBox.fromSize(
+                size: Size.fromRadius(24.sp),
+                child: appNetworkImage(profileData?.file?.path ?? "", double.infinity, double.infinity, BoxFit.cover,
+                    showDefaultProfileImage: true),
+              ),
+            ),
+            SizedBox(
+              width: 15.w,
+            ),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  StaticLocalizedText(
+                    profileData?.fullName ?? "",
+                    fontWeight: FontWeight.bold,
+                    fontColor: ColorConstants.whiteColor,
+                    fontSize: 16.0,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(
+                    height: 4.0,
+                  ),
+                  StaticLocalizedText(
+                    fontSize: 12.0,
+                    "Welcome Back",
+                    fontColor: ColorConstants.whiteColor,
+                  )
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     ),
     titleSpacing: 0,
-
     leading: Builder(
       builder: (BuildContext context) {
-        return IconButton(
-          icon: const Icon(
-            Icons.menu,
-            color: ColorConstants.whiteColor,
+        return Padding(
+          padding: EdgeInsets.only(top: 35.w),
+          child: IconButton(
+            icon: const Icon(
+              Icons.menu,
+              color: ColorConstants.whiteColor,
+            ),
+            onPressed: () {
+              Scaffold.of(context).openDrawer();
+            },
           ),
-          onPressed: () {
-            Scaffold.of(context).openDrawer();
-          },
         );
       },
     ),
     flexibleSpace: Container(
       decoration: BoxDecoration(
           gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: ColorConstants.ratingStarGradient)),
+              begin: Alignment.topLeft, end: Alignment.bottomRight, colors: ColorConstants.ratingStarGradient)),
     ),
     backgroundColor: ColorConstants.appDarkPrimaryColor,
     elevation: 0.0,
@@ -89,16 +101,19 @@ PreferredSizeWidget DashboardHeaderWidget(BuildContext context, {final UserProfi
               onTap: () {
                 showReminderDialog(context);
               },
-              child: Container(
-                height: 32,
-                width: 32,
-                child: Image.asset(AssetConstants().timeToTake),
+              child: Padding(
+                padding: EdgeInsets.only(top: 35.w),
+                child: Container(
+                  height: 32,
+                  width: 32,
+                  child: Image.asset(AssetConstants().timeToTake),
+                ),
               ),
             )
           : SizedBox(),
       Consumer<NotificationsProvider>(builder: (context, notificationProvider, child) {
         return Padding(
-          padding: EdgeInsets.only(right: 17.w),
+          padding: EdgeInsets.only(right: 17.w, top: 35.w),
           child: InkWell(
             onTap: () {
               Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.notificationsUI, (route) => true);

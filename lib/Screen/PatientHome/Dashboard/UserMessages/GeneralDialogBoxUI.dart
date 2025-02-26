@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -65,6 +64,5 @@ class _GeneralDialogBoxUIState extends State<GeneralDialogBoxUI> {
         ),
       ),
     );
-    ;
   }
 }

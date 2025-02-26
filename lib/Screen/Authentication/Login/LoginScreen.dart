@@ -68,59 +68,33 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Column(
-                                children: [
-                                  // SizedBox(
-                                  //     width: 80.sp,
-                                  //     height: 80.sp,
-                                  //     child: Image.asset(
-                                  //         fit: BoxFit.cover, alignment: Alignment.center, AssetConstants().logoImage)),
-
-                                  SizedBox(
-                                      width: 150.w,
-                                      height: 54.sp,
-                                      child: Image.asset(
-                                          width: double.infinity,
-                                          height: double.infinity,
-                                          fit: BoxFit.contain,
-                                          alignment: Alignment.center,
-                                          AssetConstants.appLogo)),
-                                  // SizedBox(
-                                  //   height: 10.sp,
-                                  // ),
-                                  // Center(
-                                  //   child: StaticLocalizedText(
-                                  //     "TAURUS",
-                                  //     fontColor: ColorConstants.appPrimaryColor,
-                                  //     textAlign: TextAlign.center,
-                                  //     fontWeight: FontWeight.w500,
-                                  //     fontSize: 32.0,
-                                  //   ),
-                                  // ),
-                                ],
-                              ),
+                              SizedBox(
+                                  width: 170.w,
+                                  height: 54.sp,
+                                  child: Image.asset(
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      fit: BoxFit.cover,
+                                      alignment: Alignment.center,
+                                      AssetConstants.appLogo)),
                               SizedBox(
                                 height: 17.sp,
                               ),
-                              Center(
-                                child: StaticLocalizedText(
-                                  "Welcome back",
-                                  fontColor: ColorConstants.blackColor,
-                                  textAlign: TextAlign.center,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 24.0,
-                                ),
+                              StaticLocalizedText(
+                                "Welcome back",
+                                fontColor: ColorConstants.blackColor,
+                                textAlign: TextAlign.center,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 24.0,
                               ),
                               SizedBox(
                                 height: 8.0,
                               ),
-                              Center(
-                                child: StaticLocalizedText(
-                                  "Hello again, you have been missed!",
-                                  fontColor: ColorConstants.lightGray,
-                                  fontSize: 14.sp,
-                                  textAlign: TextAlign.start,
-                                ),
+                              StaticLocalizedText(
+                                "Hello again, you have been missed!",
+                                fontColor: ColorConstants.lightGray,
+                                fontSize: 14.sp,
+                                textAlign: TextAlign.start,
                               ),
                               SizedBox(
                                 height: 40.0,
@@ -130,21 +104,28 @@ class _LoginScreenState extends State<LoginScreen> {
                               //   height: 24.0,
                               // ),
                               CustomOutlineTextFormField(
-                                hintText: translatedText?.phoneNumber ?? "",
+                                hintText: translatedText?.phoneNumber ?? "Enter Email or Phone",
                                 controller: loginProvider.phoneNumberController,
-                                keyboardType: TextInputType.number,
+                                keyboardType: TextInputType.emailAddress,
                                 textInputAction: TextInputAction.next,
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly, // Only allow digits
-                                  LengthLimitingTextInputFormatter(11), // Phone no has 11 digits
-                                  // CNICInputFormatter(),
+                                  FilteringTextInputFormatter.allow(RegExp(r'[0-9a-zA-Z@._-]')),
+                                  LengthLimitingTextInputFormatter(50),
                                 ],
-                                validator: (value) => value!.isEmpty
-                                    ? "Please enter phone no."
-                                    : value.length <= 10
-                                        ? "Please enter valid phone no."
-                                        : null,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "Please enter email or phone no.";
+                                  }
+                                  bool isEmail =
+                                      RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(value);
+                                  bool isPhoneNumber = RegExp(r"^[0-9]{11}$").hasMatch(value);
+                                  if (!isEmail && !isPhoneNumber) {
+                                    return "Enter a valid email or 11-digit phone number";
+                                  }
+                                  return null;
+                                },
                               ),
+
                               SizedBox(
                                 height: 18.sp,
                               ),
@@ -212,20 +193,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                         if (response.responseData?.success == true &&
                                             response.responseData?.data != null) {
                                           loginProvider.resetAll();
-                                          if (response.responseData?.data?.profile?.as?.toLowerCase() ==
-                                              "user") {
+                                          if (response.responseData?.data?.profile?.as?.toLowerCase() == "user") {
                                             Navigator.of(context).pushNamedAndRemoveUntil(
                                                 RouteConstant.patientHomeScreenUI, (route) => false);
-                                          } else if (response.responseData?.data?.profile?.as
-                                                  ?.toLowerCase() ==
+                                          } else if (response.responseData?.data?.profile?.as?.toLowerCase() ==
                                               "doctor") {
-                                            Navigator.of(context).pushNamedAndRemoveUntil(
-                                                RouteConstant.doctorHomeUI, (route) => false);
-                                          } else if (response.responseData?.data?.profile?.as
-                                                  ?.toLowerCase() ==
-                                              "chw") {
-                                            Navigator.of(context).pushNamedAndRemoveUntil(
-                                                RouteConstant.chwHomeUI, (route) => false);
+                                            Navigator.of(context)
+                                                .pushNamedAndRemoveUntil(RouteConstant.doctorHomeUI, (route) => false);
+                                          } else if (response.responseData?.data?.profile?.as?.toLowerCase() == "chw") {
+                                            Navigator.of(context)
+                                                .pushNamedAndRemoveUntil(RouteConstant.chwHomeUI, (route) => false);
                                           }
                                         } else {
                                           Map<String, dynamic> errors = response.responseData?.error;
@@ -253,8 +230,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         borderRadius: BorderRadius.circular(12.r),
                                         fontSize: 18.sp,
                                         onPressed: () async {
-                                          final data =
-                                              await Navigator.pushNamed(context, RouteConstant.userSignupUI);
+                                          final data = await Navigator.pushNamed(context, RouteConstant.userSignupUI);
                                           if (data == "create") {
                                             ShowToast().showToast(context, "User created successfully");
                                           }

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Components/CustomCards/customCard.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
@@ -9,8 +10,8 @@ import 'package:sep3/Screen/CHWHome/DailyTasksListView/buildSurveyCard.dart';
 import 'package:sep3/Screen/PatientHome/Dashboard/UserMessages/GeneralDialogBoxUI.dart';
 import 'package:sep3/Screen/PatientHome/Dashboard/UserMessages/userMessagesListView.dart';
 import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+
 import '../../../../Service/UserMessagesServices/UserMessagesServices.dart';
 import '../../../CHWHome/DailyTasksListView/TasksSurveyFormView/taskSurveyFormView.dart';
 import '../../../HealthLiteracyScreen/healthLiteracyView.dart';
@@ -37,7 +38,7 @@ class _DashboardUserMessagesWidgetUIState extends State<DashboardUserMessagesWid
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               StaticLocalizedText(
-                'Message پیغام',
+                'Message',
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w500,
               ),
@@ -132,8 +133,7 @@ class _DashboardUserMessagesWidgetUIState extends State<DashboardUserMessagesWid
                                                 fontWeight: FontWeight.w400,
                                                 color: ColorConstants.lightGray,
                                                 overflow: TextOverflow.ellipsis);
-                                            if (HelperFunction().hasTextOverflow(
-                                                newMessagesData.text, textStyle, 1,
+                                            if (HelperFunction().hasTextOverflow(newMessagesData.text, textStyle, 1,
                                                 maxWidth: MediaQuery.sizeOf(context).width)) {
                                               showDialog(
                                                   context: context,
@@ -164,8 +164,7 @@ class _DashboardUserMessagesWidgetUIState extends State<DashboardUserMessagesWid
                     })
                 : Container(
                     decoration: BoxDecoration(
-                        color: ColorConstants.skyBlue.withOpacity(0.41),
-                        borderRadius: BorderRadius.circular(9.r)),
+                        color: ColorConstants.skyBlue.withOpacity(0.41), borderRadius: BorderRadius.circular(9.r)),
                     child: Center(
                       child: StaticLocalizedText(
                         'No messages for today',

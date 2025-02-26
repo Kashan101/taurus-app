@@ -4,10 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
 import 'package:sep3/Screen/DoctorHome/RequestDoctorScreen/requestDoctorView.dart';
 import 'package:sep3/Screen/PatientHome/Dashboard/availableDoctorsListView.dart';
-import 'package:sep3/Service/DoctorService/DoctorService.dart';
 import 'package:sep3/Utils/Constants/AssetsConstants.dart';
 import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:websafe_svg/websafe_svg.dart';
 
 class TelehealthDashboardWidget extends StatefulWidget {
   const TelehealthDashboardWidget({super.key});
@@ -23,7 +21,7 @@ class _TeleHealthDashboardWidgetState extends State<TelehealthDashboardWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         StaticLocalizedText(
-          'Telehealth ٹیلی ہیلتھ',
+          'Telehealth',
           fontSize: 16.sp,
           fontWeight: FontWeight.w500,
         ),

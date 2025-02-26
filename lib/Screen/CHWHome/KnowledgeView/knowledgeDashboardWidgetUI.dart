@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,8 +10,6 @@ import 'package:sep3/Screen/CHWHome/KnowledgeView/knowledgeCategoryCard.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
-import 'dart:math' as math;
-
 import '../../../Utils/globalvariables.dart';
 import '../../HealthLiteracyScreen/healthLiteracyView.dart';
 
@@ -43,7 +43,7 @@ class _KnowledgeDashboardWidgetUIState extends State<KnowledgeDashboardWidgetUI>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     StaticLocalizedText(
-                      'Knowledge علم',
+                      'Knowledge',
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
                     ),

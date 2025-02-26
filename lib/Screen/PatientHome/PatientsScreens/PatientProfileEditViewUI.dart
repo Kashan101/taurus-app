@@ -4,8 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Components/Buttons/CustomFillButton.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
 import 'package:sep3/Components/CustomImagePicker/CustomImagePicker.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
 import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
@@ -46,8 +44,8 @@ class _PatientProfileEditViewUIState extends State<PatientProfileEditViewUI> {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.sp),
-      child: Consumer4<PatientsProvider, UserProfileProvider, LocationProvider, HouseholdProvider>(builder:
-          (context, patientProvider, userProfileProvider, locationProvider, householdProvider, child) {
+      child: Consumer4<PatientsProvider, UserProfileProvider, LocationProvider, HouseholdProvider>(
+          builder: (context, patientProvider, userProfileProvider, locationProvider, householdProvider, child) {
         var patientDetailedData = patientProvider.patientDetailedResponseModel?.data;
         return Form(
           key: _formKey,
@@ -77,12 +75,12 @@ class _PatientProfileEditViewUIState extends State<PatientProfileEditViewUI> {
                             SizedBox(
                               width: 65.w,
                             ),
-                            StaticLocalizedText(
-                              'ہاؤس ہولڈ',
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w300,
-                              fontColor: ColorConstants.whiteColor,
-                            )
+                            // StaticLocalizedText(
+                            //   'ہاؤس ہولڈ',
+                            //   fontSize: 16.sp,
+                            //   fontWeight: FontWeight.w300,
+                            //   fontColor: ColorConstants.whiteColor,
+                            // )
                           ],
                         ),
                       ),
@@ -209,8 +207,7 @@ class _PatientProfileEditViewUIState extends State<PatientProfileEditViewUI> {
 
   updatePatientProfile(BuildContext context, PatientsProvider patientsProvider, int patientId) async {
     patientsProvider.setSaving(true);
-    RegisterPatientRequestModel? requestModel =
-        await patientsProvider.setDataIntoModel(context, isInEdit: true);
+    RegisterPatientRequestModel? requestModel = await patientsProvider.setDataIntoModel(context, isInEdit: true);
     debugPrint("Request Json:: ${requestModel?.toJson()}", wrapWidth: 5000);
     try {
       final value = await PatientServices().updatePatientProfile(context, requestModel?.toJson(), patientId);

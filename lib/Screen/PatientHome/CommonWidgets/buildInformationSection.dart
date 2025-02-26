@@ -53,7 +53,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             height: 10.sp,
           ),
           CustomOutlineTextFormField(
-            hintText: "Name* نام",
+            hintText: "Name*",
             controller: textEditingControllerProvider.nameController,
             keyboardType: TextInputType.name,
             validator: (value) => value!.isEmpty
@@ -78,7 +78,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             height: 18.sp,
           ),
           CustomOutlineTextFormField(
-            hintText: "Email* ای میل",
+            hintText: "Email*",
             controller: textEditingControllerProvider.emailController,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
@@ -88,7 +88,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             height: 18.sp,
           ),
           CustomOutlineTextFormField(
-            hintText: "CNIC* شناختی کارڈ نمبر",
+            hintText: "CNIC*",
             controller: textEditingControllerProvider.cnicController,
             keyboardType: TextInputType.number,
             inputFormatters: [
@@ -109,7 +109,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             height: 18.sp,
           ),
           CustomOutlineTextFormField(
-            hintText: "Phone Number* فون نمبر",
+            hintText: "Phone Number*",
             controller: textEditingControllerProvider.phoneNumberController,
             keyboardType: TextInputType.number,
             inputFormatters: [
@@ -163,7 +163,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             children: [
               Flexible(
                 child: CustomOutlineTextFormField(
-                  hintText: "Height لمبائ (ft)",
+                  hintText: "Height (ft)",
                   controller: textEditingControllerProvider.heightController,
                   keyboardType: TextInputType.number,
                   validator: (value) => value!.isNotEmpty ? null : 'Please enter height',
@@ -179,7 +179,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
               Flexible(
                 child: CustomOutlineTextFormField(
                   textInputAction: TextInputAction.next,
-                  hintText: "Weight وزن (kg)",
+                  hintText: "Weight (kg)",
                   controller: textEditingControllerProvider.weightController,
                   keyboardType: TextInputType.number,
                   validator: (value) => value!.isNotEmpty ? null : 'Please enter weight',

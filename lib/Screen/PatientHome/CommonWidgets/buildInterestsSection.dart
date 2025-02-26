@@ -26,7 +26,7 @@ class _BuildInterestsSectionState extends State<BuildInterestsSection> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StaticLocalizedText(
-                  'Interest دلچسپی',
+                  'Interest',
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w500,
                 ),
@@ -53,9 +53,7 @@ class _BuildInterestsSectionState extends State<BuildInterestsSection> {
                               fontWeight: FontWeight.w300,
                               interestList[index].title ?? '',
                             ),
-                            value: interestProvider.selectedInterests.contains(interestList[index].id)
-                                ? true
-                                : false,
+                            value: interestProvider.selectedInterests.contains(interestList[index].id) ? true : false,
                             onChanged: (val) {
                               interestProvider.addSelectedInterests(interestList[index].id!);
                             }),

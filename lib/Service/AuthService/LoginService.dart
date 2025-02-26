@@ -20,7 +20,7 @@ class LoginService {
     try {
       var loginProvider = Provider.of<AuthProvider>(context, listen: false);
       LoginRequestModel requestModel = LoginRequestModel(
-          phoneNo: loginProvider.phoneNumberController.text,
+          textInput: loginProvider.phoneNumberController.text,
           password: loginProvider.passwordController.text,
           rememberMe: false,
           deviceToken: fcmToken);
@@ -33,11 +33,9 @@ class LoginService {
       if (responseModel.success == true && responseModel.data != null) {
         loginProvider.resetAll();
         SharedPreferencesService().setString(KeysConstant.accessToken, responseModel.data?.token);
-        SharedPreferencesService()
-            .setString(KeysConstant.encryptedId, responseModel.data?.profile?.encryptedId);
+        SharedPreferencesService().setString(KeysConstant.encryptedId, responseModel.data?.profile?.encryptedId);
         SharedPreferencesService().setString(KeysConstant.userId, "${responseModel.data?.id}");
-        SharedPreferencesService()
-            .setString(KeysConstant.userProfileId, "${responseModel.data?.profile?.id}");
+        SharedPreferencesService().setString(KeysConstant.userProfileId, "${responseModel.data?.profile?.id}");
         globals.userProfileId = responseModel.data?.profile?.id;
         globals.userEncryptedId = responseModel.data?.profile?.encryptedId;
         globals.userType = responseModel.data?.profile?.as?.toLowerCase();

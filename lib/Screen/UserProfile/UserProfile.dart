@@ -4,19 +4,12 @@ import 'package:provider/provider.dart';
 import 'package:sep3/Components/Buttons/CustomFillButton.dart';
 import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Components/SideMenu/patient_side_menu.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
 import 'package:sep3/Model/UserProfileModel/UserProfileResponseModel.dart';
 import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Utils/Constants/AppIcons.dart';
 import 'package:sep3/Utils/Constants/ColorConstants.dart';
 import 'package:sep3/Utils/Constants/RouteConstants.dart';
 import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
-
-import '../../../../Components/SideMenu/chw_side_menu.dart';
-import '../../../../Components/SideMenu/doctor_side_menu.dart';
-import '../../../../Utils/Constants/AssetsConstants.dart';
 
 class UserProfile extends StatefulWidget {
   const UserProfile({super.key});
@@ -34,8 +27,7 @@ class _UserProfileState extends State<UserProfile> {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.sizeOf(context);
-    return CustomBackgroundLayer(
-        child: Consumer<UserProfileProvider>(builder: (context, userProfileProvider, _) {
+    return CustomBackgroundLayer(child: Consumer<UserProfileProvider>(builder: (context, userProfileProvider, _) {
       var userProfileResponse = userProfileProvider.userProfileResponse;
       var profileData =
           userProfileResponse != null && userProfileResponse.data != null ? userProfileResponse.data : null;
@@ -88,8 +80,7 @@ class _UserProfileState extends State<UserProfile> {
               fontSize: 12.sp,
               fontWeight: FontWeight.w400,
               onPressed: () {
-                Navigator.of(context).pushNamedAndRemoveUntil(
-                    RouteConstant.userUpdateProfileUI, (route) => true,
+                Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.userUpdateProfileUI, (route) => true,
                     arguments: "Update Profile");
               },
             ),
@@ -169,11 +160,7 @@ class _UserProfileState extends State<UserProfile> {
           children: [_buildDataCard(profileData?.cnic), Spacer(), _buildDataCard(profileData?.dob)],
         ),
         Row(
-          children: [
-            _buildDataCard(profileData?.gender),
-            Spacer(),
-            _buildDataCard(profileData?.qualification?.title)
-          ],
+          children: [_buildDataCard(profileData?.gender), Spacer(), _buildDataCard(profileData?.qualification?.title)],
         )
       ],
     );

@@ -9,10 +9,8 @@ import 'package:sep3/Components/ShowToast/ShowToast.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
 import 'package:sep3/Provider/AuthProvider/AuthProvider.dart';
 import 'package:sep3/Provider/LoadingProvider/LoadingProvider.dart';
-import 'package:sep3/Screen/Authentication/ResetPassword/ResetPasswordBottomSheet.dart';
 import 'package:sep3/Service/AuthService/SendOTPService.dart';
 import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:sep3/Utils/HelperFunction/CNICInputFormatter.dart';
 
 import 'VerifyOTPBottomSheet.dart';
 
@@ -32,11 +30,10 @@ class _SendOTPBottomSheetState extends State<SendOTPBottomSheet> {
       return ShowLoaderLayer(
         startLoading: loadingProvider.isLoading,
         child: Container(
-          decoration: BoxDecoration(
-              color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(30.r))),
+          decoration:
+              BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(30.r))),
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom) +
-                const EdgeInsets.all(16.0),
+            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom) + const EdgeInsets.all(16.0),
             child: Form(
               key: formKey,
               child: Column(
@@ -78,7 +75,7 @@ class _SendOTPBottomSheetState extends State<SendOTPBottomSheet> {
                     height: 21.sp,
                   ),
                   CustomOutlineTextFormField(
-                    hintText: "Phone no* فون نمبر",
+                    hintText: "Phone no*",
                     controller: loginProvider.phoneNumberController,
                     keyboardType: TextInputType.number,
                     inputFormatters: [
@@ -108,8 +105,7 @@ class _SendOTPBottomSheetState extends State<SendOTPBottomSheet> {
                             loadingProvider.setLoading(true);
                             SendOTPService().callSendOTPService(context).then((response) {
                               loadingProvider.setLoading(false);
-                              if (response.responseData?.success == true &&
-                                  response.responseData?.data != null) {
+                              if (response.responseData?.success == true && response.responseData?.data != null) {
                                 ShowToast().showFlushBar(context, message: response.responseData!.data!);
                                 showModalBottomSheet(
                                     elevation: 8.0,
@@ -125,8 +121,7 @@ class _SendOTPBottomSheetState extends State<SendOTPBottomSheet> {
                                       return const VerifyOTPBottomSheet();
                                     });
                               } else {
-                                ShowToast().showFlushBar(context,
-                                    message: response.responseData!.error!, error: true);
+                                ShowToast().showFlushBar(context, message: response.responseData!.error!, error: true);
                               }
                             });
                           }

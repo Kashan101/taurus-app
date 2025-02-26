@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
+
 import '../../../Components/CustomOutlineTextField/SearchDropdownTextField.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
@@ -36,7 +37,7 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           StaticLocalizedText(
-            'Location مقام',
+            'Location',
             fontSize: 16.sp,
             fontWeight: FontWeight.w500,
           ),
@@ -52,7 +53,7 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
             ),
             selectedItem: widget.selectedDistrict,
             items: context.read<LocationProvider>().getDistrictsList(),
-            hintText: 'District* ضلع',
+            hintText: 'District*',
             onChange: widget.onDistrictChange,
             // onChange: (dynamic value) {
             //   // int? id = getDistrictsResponse?.data?.firstWhere((element) => element.title == value).id;
@@ -78,7 +79,7 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
                   ),
                   selectedItem: widget.selectedTehsil,
                   items: context.read<LocationProvider>().getTehsilsList(),
-                  hintText: 'Tehsil* تحصیل',
+                  hintText: 'Tehsil*',
                   onChange: widget.onTehsilChange,
                   // onChange: (dynamic value) {
                   //   // int? id = getTehsilResponse?.data?.firstWhere((element) => element.title == value).id;
@@ -104,7 +105,7 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
                   ),
                   selectedItem: widget.selectedArea,
                   items: context.read<LocationProvider>().getVCList(),
-                  hintText: "VC* گاوٴں کانسل",
+                  hintText: "VC*",
                   onChange: widget.onVCChange,
                   // onChange: (dynamic value) async {
                   //   // int? id = getAreaResponse?.data?.firstWhere((element) => element.title == value).id;
