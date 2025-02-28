@@ -19,7 +19,7 @@ class GetUserProfileService {
       debugPrint("UserProfileResponse: $response");
       UserProfileResponseModel responseModel = UserProfileResponseModel.fromJson(response);
       debugPrint("UserProfileResponseModel: ${responseModel.toJson()}");
-      userProfileProvider.setUserProfileResponse(responseModel);
+      userProfileProvider.setUserProfileResponse(context, responseModel);
       await FamilyMembersService().getFamilyMembers(context);
       return ApiCallResponse.completed(responseModel);
     } on BadRequestException {

@@ -4,11 +4,14 @@ class UpdateUserProfileRequestModel {
   String? lName;
   String? email;
   String? phoneNo;
+  String? state;
+  String? country;
   String? password;
   String? confirmPassword;
   String? dob;
   String? cnic;
   int? age;
+  int? cityId;
   String? shortBio;
   String? bloodGroup;
   dynamic height;
@@ -31,6 +34,9 @@ class UpdateUserProfileRequestModel {
       this.fName,
       this.lName,
       this.email,
+      this.country,
+      this.state,
+      this.cityId,
       this.phoneNo,
       this.password,
       this.confirmPassword,
@@ -58,6 +64,9 @@ class UpdateUserProfileRequestModel {
     parentId = json['parent_id'];
     fName = json['f_name'];
     lName = json['l_name'];
+    cityId = json['city_id'];
+    state = json['state'];
+    country = json['country'];
     email = json['email'];
     phoneNo = json['phone_no'];
     password = json['password'];
@@ -88,6 +97,9 @@ class UpdateUserProfileRequestModel {
     data['parent_id'] = this.parentId;
     data['f_name'] = this.fName;
     data['l_name'] = this.lName;
+    data['city_id'] = this.cityId;
+    data['state'] = this.state;
+    data['country'] = this.country;
     data['email'] = this.email;
     data['phone_no'] = this.phoneNo;
     data['password'] = this.password;

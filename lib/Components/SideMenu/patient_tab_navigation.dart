@@ -30,14 +30,14 @@ class PatientTabNavigation {
           icon: const Icon(Icons.menu_book),
           title: const Text("Appointments"),
         ),
-        PatientTabNavigation(
-          page: const ChatAIView(),
-          // page: DashboardDoctorScreen(
-          //   title: "Assignments",
-          // ),
-          icon: const Icon(Icons.smart_toy),
-          title: const Text("AI"),
-        ),
+        // PatientTabNavigation(
+        //   page: const ChatAIView(),
+        //   // page: DashboardDoctorScreen(
+        //   //   title: "Assignments",
+        //   // ),
+        //   icon: const Icon(Icons.smart_toy),
+        //   title: const Text("AI"),
+        // ),
         PatientTabNavigation(
           page: PatientDetailView(
             patientId: userProfileId,

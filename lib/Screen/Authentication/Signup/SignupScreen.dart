@@ -146,27 +146,27 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
                         textInputAction: TextInputAction.next,
                         validator: (value) => EmailValidator.validate(value!) ? null : "Please enter a valid email",
                       ),
-                      SizedBox(
-                        height: 18.sp,
-                      ),
-                      CustomOutlineTextFormField(
-                        hintText: translatedText?.cnic,
-                        controller: authProvider.cnicController,
-                        keyboardType: TextInputType.number,
-                        textInputAction: TextInputAction.next,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          // Only allow digits
-                          LengthLimitingTextInputFormatter(13),
-                          // CNIC has 13 digits excluding dashes
-                          CNICInputFormatter(),
-                        ],
-                        validator: (value) => value!.isEmpty
-                            ? "Please enter cnic"
-                            : value.length < 15
-                                ? "Please enter valid cnic"
-                                : null,
-                      ),
+                      // SizedBox(
+                      //   height: 18.sp,
+                      // ),
+                      // CustomOutlineTextFormField(
+                      //   hintText: translatedText?.cnic,
+                      //   controller: authProvider.cnicController,
+                      //   keyboardType: TextInputType.number,
+                      //   textInputAction: TextInputAction.next,
+                      //   inputFormatters: [
+                      //     FilteringTextInputFormatter.digitsOnly,
+                      //     // Only allow digits
+                      //     LengthLimitingTextInputFormatter(13),
+                      //     // CNIC has 13 digits excluding dashes
+                      //     CNICInputFormatter(),
+                      //   ],
+                      //   validator: (value) => value!.isEmpty
+                      //       ? "Please enter cnic"
+                      //       : value.length < 15
+                      //           ? "Please enter valid cnic"
+                      //           : null,
+                      // ),
                       SizedBox(
                         height: 18.sp,
                       ),

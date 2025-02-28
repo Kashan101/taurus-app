@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:sep3/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
 import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
 
 import '../../../Components/CustomOutlineTextField/SearchDropdownTextField.dart';
@@ -9,21 +10,21 @@ import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
 
 class BuildLocationSection extends StatefulWidget {
-  final String? selectedDistrict;
-  final String? selectedTehsil;
-  final String? selectedArea;
-  final Function(dynamic value)? onDistrictChange;
-  final Function(dynamic value)? onTehsilChange;
+  final String? selectedCity;
+  final String? selectedState;
+  final String? selectedCountry;
+  final Function(dynamic value)? onCityChange;
+  final Function(dynamic value)? onStateChange;
   final Function(dynamic value)? onVCChange;
 
   const BuildLocationSection(
       {super.key,
-      this.onDistrictChange,
-      this.onTehsilChange,
+      this.onCityChange,
+      this.onStateChange,
       this.onVCChange,
-      this.selectedDistrict,
-      this.selectedTehsil,
-      this.selectedArea});
+      this.selectedCity,
+      this.selectedState,
+      this.selectedCountry});
 
   @override
   State<BuildLocationSection> createState() => _BuildLocationSectionState();
@@ -51,10 +52,11 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
               color: ColorConstants.lightGray,
               size: 25,
             ),
-            selectedItem: widget.selectedDistrict,
-            items: context.read<LocationProvider>().getDistrictsList(),
-            hintText: 'District*',
-            onChange: widget.onDistrictChange,
+            selectedItem: widget.selectedCity,
+            items: context.read<LocationProvider>().getCityList(),
+            hintText: 'City*',
+            labelText: 'City*',
+            onChange: widget.onCityChange,
             // onChange: (dynamic value) {
             //   // int? id = getDistrictsResponse?.data?.firstWhere((element) => element.title == value).id;
             //   // authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "d");
@@ -64,29 +66,44 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
           SizedBox(
             height: 18.sp,
           ),
-          locationProvider.loadingTehsil
-              ? const Center(
-                  child: CupertinoActivityIndicator(
-                    color: Colors.black,
-                  ),
-                )
-              : SearchDropDown(
-                  // future: _getTehsilResponse,
-                  dropDownButton: const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: ColorConstants.lightGray,
-                    size: 25,
-                  ),
-                  selectedItem: widget.selectedTehsil,
-                  items: context.read<LocationProvider>().getTehsilsList(),
-                  hintText: 'Tehsil*',
-                  onChange: widget.onTehsilChange,
-                  // onChange: (dynamic value) {
-                  //   // int? id = getTehsilResponse?.data?.firstWhere((element) => element.title == value).id;
-                  //   // authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "t");
-                  // },
-                  validator: (value) => value != null ? null : 'Please select tehsil',
-                ),
+
+          CustomOutlineTextFormField(
+            hintText: "State*",
+            labelText: "State*",
+            keyboardType: TextInputType.text,
+            controller: TextEditingController(text: widget.selectedState ?? ""),
+            textInputAction: TextInputAction.next,
+            onChanged: widget.onStateChange,
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return "Please enter state.";
+              }
+              return null;
+            },
+          ),
+          // locationProvider.loadingTehsil
+          //     ? const Center(
+          //         child: CupertinoActivityIndicator(
+          //           color: Colors.black,
+          //         ),
+          //       )
+          //     : SearchDropDown(
+          //         // future: _getTehsilResponse,
+          //         dropDownButton: const Icon(
+          //           Icons.keyboard_arrow_down,
+          //           color: ColorConstants.lightGray,
+          //           size: 25,
+          //         ),
+          //         selectedItem: widget.selectedState,
+          //         items: context.read<LocationProvider>().getTehsilsList(),
+          //         hintText: 'State*',
+          //         onChange: widget.onStateChange,
+          //         // onChange: (dynamic value) {
+          //         //   // int? id = getTehsilResponse?.data?.firstWhere((element) => element.title == value).id;
+          //         //   // authProvider.setDistrictTehsilAndAreaId(context, id: id, type: "t");
+          //         // },
+          //         validator: (value) => value != null ? null : 'Please select tehsil',
+          //       ),
           SizedBox(
             height: 18.sp,
           ),
@@ -103,9 +120,10 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
                     color: ColorConstants.lightGray,
                     size: 25,
                   ),
-                  selectedItem: widget.selectedArea,
-                  items: context.read<LocationProvider>().getVCList(),
-                  hintText: "VC*",
+                  selectedItem: widget.selectedCountry,
+                  items: context.read<LocationProvider>().getCountryList(),
+                  hintText: "Country*",
+                  labelText: "Country*",
                   onChange: widget.onVCChange,
                   // onChange: (dynamic value) async {
                   //   // int? id = getAreaResponse?.data?.firstWhere((element) => element.title == value).id;

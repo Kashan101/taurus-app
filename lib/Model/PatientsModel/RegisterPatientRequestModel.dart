@@ -7,7 +7,10 @@ class RegisterPatientRequestModel {
   String? password;
   String? confirmPassword;
   String? cnic;
+  String? state;
+  String? country;
   int? age;
+  int? cityId;
   String? bloodGroup;
   dynamic height;
   dynamic weight;
@@ -26,6 +29,9 @@ class RegisterPatientRequestModel {
       {this.fName,
       this.lName,
       this.email,
+      this.cityId,
+      this.country,
+      this.state,
       this.relation,
       this.phoneNo,
       this.password,
@@ -69,6 +75,9 @@ class RegisterPatientRequestModel {
     interests = json['interests'].cast<int>();
     houseNo = json['house_no'];
     file = json['file'];
+    cityId = json['city_id'];
+    state = json['state'];
+    country = json['country'];
   }
 
   Map<String, dynamic> toJson() {
@@ -76,6 +85,9 @@ class RegisterPatientRequestModel {
     data['f_name'] = this.fName;
     data['l_name'] = this.lName;
     data['email'] = this.email;
+    data['city_id'] = this.cityId;
+    data['state'] = this.state;
+    data['country'] = this.country;
     data['relation'] = this.relation;
     data['phone_no'] = this.phoneNo;
     data['password'] = this.password;

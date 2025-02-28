@@ -49,19 +49,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCfJqICtLwvpEd3KrGp1llP9_IkxyWtPAs',
-    appId: '1:146899523793:android:66793e2e81b8210cd28df0',
-    messagingSenderId: '146899523793',
-    projectId: 'sep3-60fd1',
-    storageBucket: 'sep3-60fd1.appspot.com',
+    apiKey: 'AIzaSyBzH7fbkccErMmdVN0O_Mi8JiDpJDihJDI',
+    appId: '1:746813008013:android:a8c4f8209cdc7b95699ac4',
+    messagingSenderId: '746813008013',
+    projectId: 'taurus-f0f45',
+    storageBucket: 'taurus-f0f45.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDUckAqf3sRsXCa6ejLMDt_UFk61RNqcjg',
-    appId: '1:146899523793:ios:d25dea045039c000d28df0',
-    messagingSenderId: '146899523793',
-    projectId: 'sep3-60fd1',
-    storageBucket: 'sep3-60fd1.firebasestorage.app',
-    iosBundleId: 'com.vhw.vhwapp',
+    apiKey: 'AIzaSyC1PmKWf2Gf9I_No3VD3sD-XRlkkjW9wLA',
+    appId: '1:746813008013:ios:baf803ba446dbcb8699ac4',
+    messagingSenderId: '746813008013',
+    projectId: 'taurus-f0f45',
+    storageBucket: 'taurus-f0f45.firebasestorage.app',
+    iosBundleId: 'com.classic.taurus',
   );
+
 }

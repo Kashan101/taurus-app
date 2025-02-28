@@ -78,7 +78,7 @@ class _AddDutyRoasterState extends State<AddDutyRoaster> {
             drawer: const DoctorSideMenu(),
             backgroundColor: Colors.transparent,
             appBar: CustomAppBarWidget(
-              title: 'Duty Roaster',
+              title: 'Working Hours',
               showActions: true,
               // onNotificationPressed: () {
               //   Navigator.of(context)
@@ -294,7 +294,7 @@ class _AddDutyRoasterState extends State<AddDutyRoaster> {
                     addSlotProvider.isLoading
                         ? CupertinoActivityIndicator()
                         : CustomFilledButton(
-                            title: "Add Duty Roaster",
+                            title: "Add Schedule",
                             btnColor: ColorConstants.appPrimaryColor,
                             fontWeight: FontWeight.w700,
                             onPressed: () {

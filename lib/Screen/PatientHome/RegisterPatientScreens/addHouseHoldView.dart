@@ -51,30 +51,30 @@ class _AddHouseholdViewState extends State<AddHouseholdView> {
                   size: 25,
                 ),
                 selectedItem: null,
-                items: context.read<LocationProvider>().getVCList,
-                hintText: "VC*",
+                items: context.read<LocationProvider>().getCountryList(),
+                hintText: "Country*",
                 onChange: (dynamic value) async {
-                  int? id = context
-                      .read<LocationProvider>()
-                      .villageCouncils
-                      .firstWhere((element) => element.title == value)
-                      .id;
-                  context.read<LocationProvider>().areaId = id;
-                  setState(() {
-                    isLoading = true;
-                  });
-                  await HouseholdServices().createHousehold(context, vcId: id!).then((value) {
-                    if (value.responseData != null && value.responseData!.success!) {
-                      setState(() {
-                        isLoading = false;
-                      });
-                    } else {
-                      setState(() {
-                        isLoading = false;
-                      });
-                      ShowToast().showFlushBar(context, message: 'Something went wrong');
-                    }
-                  });
+                  // int? id = context
+                  //     .read<LocationProvider>()
+                  //     .villageCouncils
+                  //     .firstWhere((element) => element.title == value)
+                  //     .id;
+                  // context.read<LocationProvider>().areaId = id;
+                  // setState(() {
+                  //   isLoading = true;
+                  // });
+                  // await HouseholdServices().createHousehold(context, vcId: id!).then((value) {
+                  //   if (value.responseData != null && value.responseData!.success!) {
+                  //     setState(() {
+                  //       isLoading = false;
+                  //     });
+                  //   } else {
+                  //     setState(() {
+                  //       isLoading = false;
+                  //     });
+                  //     ShowToast().showFlushBar(context, message: 'Something went wrong');
+                  //   }
+                  // });
                 },
                 validator: (value) => value != null ? null : 'Please select VC',
               ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sep3/Model/UserProfileModel/GetAreaResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
 import 'package:sep3/Model/UserProfileModel/GetDistrictsResponseModel.dart';
 import 'package:sep3/Model/UserProfileModel/GetTehsilResponseModel.dart';
 
@@ -8,15 +10,27 @@ import '../../Service/UserProfileService/GetTehsilsDataService.dart';
 
 class LocationProvider extends ChangeNotifier {
   GetDistrictsResponseModel? getDistrictsResponse;
+  GetCountriesResponseModel? getCountriesResponse;
+  GetCitiesResponseModel? getCitiesResponse;
   GetTehsilResponseModel? getTehsilResponse;
   GetAreaResponseModel? getAreaResponse;
-  int? districtId;
-  int? tehsilId;
-  int? areaId;
+  int? cityId;
+  String? country;
+  String? state;
   bool loadingTehsil = false;
   bool loadingArea = false;
 
   // bool startLoading = false;
+
+  setGetCountriesResponse(GetCountriesResponseModel response) {
+    getCountriesResponse = response;
+    notifyListeners();
+  }
+
+  setGetCitiesResponse(GetCitiesResponseModel response) {
+    getCitiesResponse = response;
+    notifyListeners();
+  }
 
   /// Districts
   setGetDistrictsResponse(GetDistrictsResponseModel response) {
@@ -25,6 +39,8 @@ class LocationProvider extends ChangeNotifier {
   }
 
   List<DistrictData> districts = [];
+  List<CityData> cities = [];
+  List<CountryData> countries = [];
 
   getDistrictsList() {
     districts.clear();
@@ -33,6 +49,24 @@ class LocationProvider extends ChangeNotifier {
       districts.add(d);
     }
     return districts.map((e) => e.title).toList();
+  }
+
+  getCityList() {
+    cities.clear();
+    var list = getCitiesResponse?.data!.data ?? [];
+    for (var d in list) {
+      cities.add(d);
+    }
+    return cities.map((e) => e.title).toList();
+  }
+
+  getCountryList() {
+    countries.clear();
+    var list = getCountriesResponse?.data! ?? [];
+    for (var d in list) {
+      countries.add(d);
+    }
+    return countries.map((e) => e.country).toList();
   }
 
   /// Tehsils
@@ -74,32 +108,21 @@ class LocationProvider extends ChangeNotifier {
   //   notifyListeners();
   // }
 
-  setDistrictTehsilAndAreaId(BuildContext context, {int? id, String? type}) {
-    if (type == "d") {
-      districtId = id;
-      tehsilId = null;
-      areaId = null;
-      loadingTehsil = true;
-      GetTehsilDataService().callGetTehsilDataService(context, districtId: districtId).then((value) {
-        loadingTehsil = false;
-      });
-    } else if (type == "t") {
-      tehsilId = id;
-      areaId = null;
-      loadingArea = true;
-      GetAreaDataService().callGetAreaDataService(context, tehsilId: tehsilId).then((value) {
-        loadingArea = false;
-      });
-    } else if (type == "a") {
-      areaId = id;
+  setDistrictTehsilAndAreaId(BuildContext context, {dynamic value, String? type}) {
+    if (type == "c") {
+      cityId = value;
+    } else if (type == "s") {
+      state = value;
+    } else if (type == "m") {
+      country = value;
     }
     notifyListeners();
   }
 
   resetProvider() {
-    districtId = null;
-    tehsilId = null;
-    areaId = null;
+    cityId = null;
+    state = null;
+    country = null;
     notifyListeners();
   }
 }

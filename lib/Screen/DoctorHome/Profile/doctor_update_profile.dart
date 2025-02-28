@@ -106,14 +106,14 @@ class _DoctorUpdateProfileState extends State<DoctorUpdateProfile> {
                     SizedBox(
                       height: 8.0,
                     ),
-                    CustomOutlineTextFormField(
-                      innerPadding: 10.0,
-                      hintText: "CNIC",
-                      controller: userProfileProvider.cnicController,
-                      keyboardType: TextInputType.number,
-                      selectedBorderSideColor: ColorConstants.appDarkPrimaryColor,
-                      borderSideColor: ColorConstants.lightGray,
-                    ),
+                    // CustomOutlineTextFormField(
+                    //   innerPadding: 10.0,
+                    //   hintText: "CNIC",
+                    //   controller: userProfileProvider.cnicController,
+                    //   keyboardType: TextInputType.number,
+                    //   selectedBorderSideColor: ColorConstants.appDarkPrimaryColor,
+                    //   borderSideColor: ColorConstants.lightGray,
+                    // ),
                     SizedBox(
                       height: 8.0,
                     ),
@@ -208,7 +208,7 @@ class _DoctorUpdateProfileState extends State<DoctorUpdateProfile> {
                             ?.firstWhere((element) => element.title == value)
                             .id;
                         userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
-                            id: id, type: "q");
+                            value: id, type: "q");
                       },
                       validator: (value) => value != null ? null : 'Please select qualification',
                     ),

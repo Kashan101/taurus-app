@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:sep3/Components/Buttons/CustomFillButton.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
 import 'package:sep3/Model/UserProfileModel/GetAreaResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
 import 'package:sep3/Model/UserProfileModel/GetDistrictsResponseModel.dart';
 import 'package:sep3/Model/UserProfileModel/GetTehsilResponseModel.dart';
 import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
@@ -133,29 +135,25 @@ class _RegisterPatientViewUIState extends State<RegisterPatientViewUI> {
                 height: 21.sp,
               ),
               BuildLocationSection(
-                selectedDistrict: locationProvider.districts
-                    .firstWhere((element) => element.id == locationProvider.districtId,
-                        orElse: () => DistrictData())
+                selectedCity: locationProvider.cities
+                    .firstWhere((element) => element.id == locationProvider.cityId, orElse: () => CityData())
                     .title,
-                onDistrictChange: (district) {
-                  int? id = locationProvider.districts.firstWhere((element) => element.title == district).id;
-                  locationProvider.setDistrictTehsilAndAreaId(context, id: id, type: "d");
+                onCityChange: (city) {
+                  int? id = locationProvider.cities.firstWhere((element) => element.title == city).id;
+                  locationProvider.setDistrictTehsilAndAreaId(context, value: id, type: "c");
                 },
-                selectedTehsil: locationProvider.tehsils
-                    .firstWhere((element) => element.id == locationProvider.tehsilId,
-                        orElse: () => TehsilData())
-                    .title,
-                onTehsilChange: (tehsil) {
-                  int? id = locationProvider.tehsils.firstWhere((element) => element.title == tehsil).id;
-                  locationProvider.setDistrictTehsilAndAreaId(context, id: id, type: "t");
+                selectedState: locationProvider.state,
+                onStateChange: (state) {
+                  // int? id = locationProvider.tehsils.firstWhere((element) => element.title == tehsil).id;
+                  locationProvider.setDistrictTehsilAndAreaId(context, value: state, type: "s");
                 },
-                selectedArea: locationProvider.villageCouncils
-                    .firstWhere((element) => element.id == locationProvider.areaId,
-                        orElse: () => VillageCouncilData())
-                    .title,
+                selectedCountry: locationProvider.countries
+                    .firstWhere((element) => element.country == locationProvider.country,
+                        orElse: () => CountryData())
+                    .country,
                 onVCChange: (vc) {
-                  int? id = locationProvider.villageCouncils.firstWhere((element) => element.title == vc).id;
-                  locationProvider.setDistrictTehsilAndAreaId(context, id: id, type: "a");
+                  //  int? id = locationProvider.villageCouncils.firstWhere((element) => element.title == vc).id;
+                  locationProvider.setDistrictTehsilAndAreaId(context, value: vc, type: "m");
                 },
               ),
               SizedBox(

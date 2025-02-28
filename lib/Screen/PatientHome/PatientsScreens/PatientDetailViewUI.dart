@@ -31,7 +31,9 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
   @override
   Widget build(BuildContext context) {
     return Consumer<PatientsProvider>(builder: (context, patientsProvider, child) {
-      var patientDetailedData = patientsProvider.patientDetailedResponseModel?.data;
+      var patientDetailedResponseModel = patientsProvider.patientDetailedResponseModel;
+      var patientDetailedData =
+          patientDetailedResponseModel != null ? patientsProvider.patientDetailedResponseModel?.data : null;
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: ListView(
@@ -45,10 +47,10 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
               height: 15.sp,
             ),
             _buildPersonalInformation(patientDetailedData),
-            SizedBox(
-              height: 18.sp,
-            ),
-            _buildInterests(patientDetailedData),
+            // SizedBox(
+            //   height: 18.sp,
+            // ),
+            // _buildInterests(patientDetailedData),
             SizedBox(
               height: 18.sp,
             ),
@@ -65,7 +67,8 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
   Widget _buildPatientProfileHeader(PatientDetailedData? patientDetailData) {
     return Container(
       height: 170.sp,
-      decoration: BoxDecoration(color: ColorConstants.appPrimaryColor, borderRadius: BorderRadius.circular(12.r)),
+      decoration:
+          BoxDecoration(color: ColorConstants.appPrimaryColor, borderRadius: BorderRadius.circular(12.r)),
       child: Stack(
         children: [
           Positioned(
@@ -113,8 +116,8 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
                             ? Container(
                                 height: 20.sp,
                                 padding: EdgeInsets.symmetric(horizontal: 19.w),
-                                decoration:
-                                    BoxDecoration(color: Color(0xffff0000), borderRadius: BorderRadius.circular(50.r)),
+                                decoration: BoxDecoration(
+                                    color: Color(0xffff0000), borderRadius: BorderRadius.circular(50.r)),
                                 child: Center(
                                   child: StaticLocalizedText(
                                     patientDetailData?.relation,
@@ -164,7 +167,8 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
                                 !patientDetailData!.file!.type!.contains('null')
                             ? Image.network(
                                 patientDetailData!.file!.path!,
-                                loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+                                loadingBuilder:
+                                    (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
                                   if (loadingProgress == null) {
                                     return child;
                                   } else {
@@ -176,13 +180,14 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
                                 },
                               ).image
                             : null,
-                        child: patientDetailData?.file == null || patientDetailData!.file!.type!.contains('null')
-                            ? Icon(
-                                CupertinoIcons.profile_circled,
-                                color: ColorConstants.lightGray,
-                                size: 90,
-                              )
-                            : null,
+                        child:
+                            patientDetailData?.file == null || patientDetailData!.file!.type!.contains('null')
+                                ? Icon(
+                                    CupertinoIcons.profile_circled,
+                                    color: ColorConstants.lightGray,
+                                    size: 90,
+                                  )
+                                : null,
                       ),
                     ),
                     SizedBox(width: 16.w),
@@ -222,12 +227,12 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
                           SizedBox(
                             height: 9.sp,
                           ),
-                          StaticLocalizedText(
-                            'CNIC: ${patientDetailData.cnic}',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w300,
-                            fontColor: ColorConstants.whiteColor,
-                          ),
+                          // StaticLocalizedText(
+                          //   'CNIC: ${patientDetailData.cnic}',
+                          //   fontSize: 12.sp,
+                          //   fontWeight: FontWeight.w300,
+                          //   fontColor: ColorConstants.whiteColor,
+                          // ),
                         ],
                       ),
                     )
@@ -348,8 +353,9 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
         Row(
           children: [
             InformationCard(
-                text:
-                    patientDetailData!.height != null ? '${patientDetailData.height!.toStringAsFixed(2)} FT' : '- FT'),
+                text: patientDetailData!.height != null
+                    ? '${patientDetailData.height!.toStringAsFixed(2)} FT'
+                    : '- FT'),
             Spacer(),
             InformationCard(text: '${patientDetailData.weight ?? '-'} KG'),
           ],
@@ -394,8 +400,8 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
                       var interests = patientDetailedData.interests?[index];
                       return Container(
                         height: 22.sp,
-                        decoration:
-                            BoxDecoration(color: ColorConstants.lightPurple, borderRadius: BorderRadius.circular(50.r)),
+                        decoration: BoxDecoration(
+                            color: ColorConstants.lightPurple, borderRadius: BorderRadius.circular(50.r)),
                         child: Align(
                           widthFactor: 1,
                           alignment: Alignment.center,
@@ -429,15 +435,15 @@ class _PatientDetailViewUIState extends State<PatientDetailViewUI> {
         ),
         InformationCard(
           width: size.width,
-          text: patientDetailedData?.district?.title,
+          text: patientDetailedData?.city,
         ),
         InformationCard(
           width: size.width,
-          text: patientDetailedData?.tehsil?.title,
+          text: patientDetailedData?.state,
         ),
         InformationCard(
           width: size.width,
-          text: patientDetailedData?.areas?.title,
+          text: patientDetailedData?.country,
         )
       ],
     );

@@ -45,7 +45,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                 items: const [
                   BottomNavigationBarItem(icon: Icon(CupertinoIcons.home), label: "Home"),
                   BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: "Appointments"),
-                  BottomNavigationBarItem(icon: Icon(Icons.smart_toy), label: "AI"),
+                  // BottomNavigationBarItem(icon: Icon(Icons.smart_toy), label: "AI"),
                   BottomNavigationBarItem(icon: Icon(CupertinoIcons.profile_circled), label: "Profile"),
                 ],
                 unselectedItemColor: ColorConstants.lightGray,

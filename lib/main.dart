@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:sep3/Service/HiveServices/hiveServices.dart';
 
 import 'Service/ConnectivityServices/connectivityServices.dart';
@@ -33,6 +34,10 @@ Future<void> main() async {
     fcmPayload = message.data['payload'];
   }
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
   runApp(const MyApp());
   initNoInternetListener();
 }

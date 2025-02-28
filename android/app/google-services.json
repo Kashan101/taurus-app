@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "146899523793",
-    "project_id": "sep3-60fd1",
-    "storage_bucket": "sep3-60fd1.appspot.com"
+    "project_number": "746813008013",
+    "project_id": "taurus-f0f45",
+    "storage_bucket": "taurus-f0f45.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:146899523793:android:66793e2e81b8210cd28df0",
+        "mobilesdk_app_id": "1:746813008013:android:a8c4f8209cdc7b95699ac4",
         "android_client_info": {
           "package_name": "com.classic.taurus"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCfJqICtLwvpEd3KrGp1llP9_IkxyWtPAs"
+          "current_key": "AIzaSyBzH7fbkccErMmdVN0O_Mi8JiDpJDihJDI"
         }
       ],
       "services": {

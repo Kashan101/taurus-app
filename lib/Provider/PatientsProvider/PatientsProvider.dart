@@ -102,9 +102,12 @@ class PatientsProvider extends ChangeNotifier {
         weight: textEditingControllerProvider.weightController.text,
         bloodGroup: userProfileProvider.bloodGroup,
         maritalStatus: userProfileProvider.maritalStatus,
-        districtId: locationProvider.districtId,
-        tehsilId: locationProvider.tehsilId,
-        areaId: locationProvider.areaId,
+        // districtId: locationProvider.districtId,
+        // tehsilId: locationProvider.tehsilId,
+        // areaId: locationProvider.areaId,
+        cityId: locationProvider.cityId,
+        state: locationProvider.state,
+        country: locationProvider.country,
         interests: interestProvider.selectedInterests,
         credentials: false,
         createdBy: encryptedId);
@@ -154,8 +157,8 @@ class PatientsProvider extends ChangeNotifier {
     userProfileProvider.relation = patientDetailData.relation;
     // textEditingControllerProvider.relationController.text = patientDetailData.relation ?? '';
     textEditingControllerProvider.emailController.text = patientDetailData.email ?? '';
-    textEditingControllerProvider.cnicController.text =
-        HelperFunction().formatID(patientDetailData.cnic ?? '');
+    // textEditingControllerProvider.cnicController.text =
+    //     HelperFunction().formatID(patientDetailData.cnic ?? '');
     textEditingControllerProvider.phoneNumberController.text = patientDetailData.phoneNo ?? '';
     textEditingControllerProvider.ageController.text =
         patientDetailData.age == null ? "" : patientDetailData.age.toString();
@@ -166,10 +169,14 @@ class PatientsProvider extends ChangeNotifier {
         patientDetailData.weight == null ? "" : patientDetailData.weight.toString();
     userProfileProvider.bloodGroup = patientDetailData.bloodGroup;
     userProfileProvider.maritalStatus = patientDetailData.maritalStatus;
+    //
+    // locationProvider.districtId = int.tryParse(patientDetailData.districtId!);
+    // locationProvider.tehsilId = int.tryParse(patientDetailData.tehsilId!);
+    // locationProvider.areaId = int.tryParse(patientDetailData.areaId!);
 
-    locationProvider.districtId = int.tryParse(patientDetailData.districtId!);
-    locationProvider.tehsilId = int.tryParse(patientDetailData.tehsilId!);
-    locationProvider.areaId = int.tryParse(patientDetailData.areaId!);
+    locationProvider.cityId = int.tryParse("${patientDetailData.cityId!}");
+    locationProvider.state = patientDetailData.state;
+    locationProvider.country = patientDetailData.country;
 
     patientDetailData.interests?.forEach((element) {
       interestProvider.selectedInterests.add(element.id!);

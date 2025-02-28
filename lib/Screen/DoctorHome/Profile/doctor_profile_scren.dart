@@ -111,18 +111,18 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                         selectedBorderSideColor: ColorConstants.appDarkPrimaryColor,
                         borderSideColor: ColorConstants.lightGray,
                       ),
-                      SizedBox(
-                        height: 8.0,
-                      ),
-                      CustomOutlineTextFormField(
-                        innerPadding: 10.0,
-                        hintText: "CNIC",
-                        controller: userProfileProvider.cnicController,
-                        readOnly: true,
-                        keyboardType: TextInputType.number,
-                        selectedBorderSideColor: ColorConstants.appDarkPrimaryColor,
-                        borderSideColor: ColorConstants.lightGray,
-                      ),
+                      // SizedBox(
+                      //   height: 8.0,
+                      // ),
+                      // CustomOutlineTextFormField(
+                      //   innerPadding: 10.0,
+                      //   hintText: "CNIC",
+                      //   controller: userProfileProvider.cnicController,
+                      //   readOnly: true,
+                      //   keyboardType: TextInputType.number,
+                      //   selectedBorderSideColor: ColorConstants.appDarkPrimaryColor,
+                      //   borderSideColor: ColorConstants.lightGray,
+                      // ),
                       SizedBox(
                         height: 8.0,
                       ),

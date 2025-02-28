@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Model/UserProfileModel/UpdateUserProfileRequestModel.dart';
 import 'package:sep3/Model/UserProfileModel/CreateAndUpdateUserProfileResponseModel.dart';
+import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
 import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
 import 'package:sep3/Service/Api/ApiCallExceptions.dart';
 import 'package:sep3/Service/Api/ApiCallFunctions.dart';
@@ -19,6 +20,10 @@ class UpdateUserProfileService {
     try {
       String? encryptedId = await SharedPreferencesService().getString(KeysConstant.encryptedId);
       var userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
+      var locationProvider = Provider.of<LocationProvider>(context, listen: false);
+      // print("city: ${locationProvider.cityId}");
+      // print("city: ${locationProvider.state}");
+      // print("city: ${locationProvider.country}");
       var nameList = userProfileProvider.fullNameController.text.trim().split(' ');
       UpdateUserProfileRequestModel requestModel = UpdateUserProfileRequestModel(
           fName: nameList.length > 2 ? "${nameList[0]} ${nameList[1]}" : nameList.first,
@@ -32,7 +37,7 @@ class UpdateUserProfileService {
           weight: userProfileProvider.weight,
           bloodGroup: userProfileProvider.bloodGroup,
           phoneNo: userProfileProvider.phoneNumberController!.text,
-          cnic: userProfileProvider.cnicController!.text.replaceAll("-", ""),
+          // cnic: userProfileProvider.cnicController!.text.replaceAll("-", ""),
           email: userProfileProvider.emailController!.text,
           shortBio: userProfileProvider.shortBioController!.text,
           dob: HelperFunction().changeDateTimeFormat('yyyy-MM-dd', "${userProfileProvider.selectedDate}"),
@@ -40,9 +45,12 @@ class UpdateUserProfileService {
           gender: userProfileProvider.gender,
           maritalStatus: userProfileProvider.maritalStatus,
           qualificationId: "${userProfileProvider.qualificationId}",
-          tehsilId: userProfileProvider.tehsilId,
-          districtId: userProfileProvider.districtId,
-          areaId: userProfileProvider.areaId,
+          // tehsilId: userProfileProvider.tehsilId,
+          // districtId: userProfileProvider.districtId,
+          // areaId: userProfileProvider.areaId,
+          country: locationProvider.country,
+          state: locationProvider.state,
+          cityId: locationProvider.cityId,
           file: userProfileProvider.userImage != null
               ? "data:image/${userProfileProvider.imageType};base64,${userProfileProvider.imageInBase64}"
               : null,

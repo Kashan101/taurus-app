@@ -18,17 +18,17 @@ PreferredSizeWidget DashboardHeaderWidget(BuildContext context, {final UserProfi
   NotificationServices().getNotificationsList(context);
 
   return AppBar(
-    toolbarHeight: 110,
+    toolbarHeight: 100.sp,
     title: Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        SizedBox(
-          width: 90.w,
-          height: 35.sp,
+        Align(
+          alignment: Alignment.center,
           child: Image.asset(
             AssetConstants.appLogo,
             fit: BoxFit.cover,
-            alignment: Alignment.center,
+            width: 90.w,
+            height: 35.sp,
           ),
         ),
         Row(
@@ -36,7 +36,8 @@ PreferredSizeWidget DashboardHeaderWidget(BuildContext context, {final UserProfi
             ClipOval(
               child: SizedBox.fromSize(
                 size: Size.fromRadius(24.sp),
-                child: appNetworkImage(profileData?.file?.path ?? "", double.infinity, double.infinity, BoxFit.cover,
+                child: appNetworkImage(
+                    profileData?.file?.path ?? "", double.infinity, double.infinity, BoxFit.cover,
                     showDefaultProfileImage: true),
               ),
             ),
@@ -91,7 +92,9 @@ PreferredSizeWidget DashboardHeaderWidget(BuildContext context, {final UserProfi
     flexibleSpace: Container(
       decoration: BoxDecoration(
           gradient: LinearGradient(
-              begin: Alignment.topLeft, end: Alignment.bottomRight, colors: ColorConstants.ratingStarGradient)),
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: ColorConstants.ratingStarGradient)),
     ),
     backgroundColor: ColorConstants.appDarkPrimaryColor,
     elevation: 0.0,

@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
 import 'package:sep3/Model/InterestsModel/InterestsResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
 import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
 import 'package:sep3/Screen/PatientHome/PatientsScreens/PatientProfileEditViewUI.dart';
 import 'package:sep3/Service/InterestServices/InterestServices.dart';
+import 'package:sep3/Service/UserProfileService/GetCitiesService.dart';
+import 'package:sep3/Service/UserProfileService/GetCountriesService.dart';
+import 'package:sep3/Service/UserProfileService/GetUserQualificationsService.dart';
 
 import '../../../Model/UserProfileModel/GetAreaResponseModel.dart';
 import '../../../Model/UserProfileModel/GetDistrictsResponseModel.dart';
@@ -25,29 +31,41 @@ class PatientProfileEditView extends StatefulWidget {
 }
 
 class _PatientProfileEditViewState extends State<PatientProfileEditView> {
-  Future<ApiCallResponse<GetDistrictsResponseModel>>? _getDistrictResponse;
-  Future<ApiCallResponse<GetTehsilResponseModel>>? _getTehsilResponse;
-  Future<ApiCallResponse<GetAreaResponseModel>>? _getAreaResponse;
-  Future<ApiCallResponse<InterestsResponseModel>>? _getInterestsList;
+  // Future<ApiCallResponse<GetDistrictsResponseModel>>? _getDistrictResponse;
+  // Future<ApiCallResponse<GetTehsilResponseModel>>? _getTehsilResponse;
+  // Future<ApiCallResponse<GetAreaResponseModel>>? _getAreaResponse;
+  // Future<ApiCallResponse<InterestsResponseModel>>? _getInterestsList;
+  Future<ApiCallResponse<GetCountriesResponseModel>>? _getCountriesResponseModel;
+  Future<ApiCallResponse<GetCitiesResponseModel>>? _getCitiesResponseModel;
+  Future<ApiCallResponse<GetUserQualificationsResponseModel>>? _getUserQualificationsResponseModel;
   Future<List<ApiCallResponse<dynamic>>>? apisList;
 
   @override
   void initState() {
     // TODO: implement initState
-    _getDistrictResponse = GetDistrictsDataService().callGetDistrictsDataService(context);
-    _getTehsilResponse = GetTehsilDataService().callGetTehsilDataService(context);
-    _getAreaResponse = GetAreaDataService().callGetAreaDataService(context);
-    _getInterestsList = InterestServices().getInterestLists(context);
-    apisList =
-        Future.wait([_getDistrictResponse!, _getTehsilResponse!, _getAreaResponse!, _getInterestsList!]);
+    // _getDistrictResponse = GetDistrictsDataService().callGetDistrictsDataService(context);
+    // _getTehsilResponse = GetTehsilDataService().callGetTehsilDataService(context);
+    // _getAreaResponse = GetAreaDataService().callGetAreaDataService(context);
+    // _getInterestsList = InterestServices().getInterestLists(context);
+    _getCountriesResponseModel = GetCountriesService().callGetCountriesService(context);
+    _getCitiesResponseModel = GetCitiesService().callGetCitiesService(context);
+    _getUserQualificationsResponseModel =
+        GetUserQualificationsService().callGetUserQualificationsService(context);
+
+    apisList = Future.wait(
+        [_getCountriesResponseModel!, _getCitiesResponseModel!, _getUserQualificationsResponseModel!]);
     super.initState();
   }
 
   Future _handleRefresh() async {
     print("Refreshing");
-    setState(() {
-      apisList = Future.wait([_getDistrictResponse!, _getTehsilResponse!, _getAreaResponse!]);
-    });
+    _getCountriesResponseModel = GetCountriesService().callGetCountriesService(context);
+    _getCitiesResponseModel = GetCitiesService().callGetCitiesService(context);
+    _getUserQualificationsResponseModel =
+        GetUserQualificationsService().callGetUserQualificationsService(context);
+
+    apisList = Future.wait(
+        [_getCountriesResponseModel!, _getCitiesResponseModel!, _getUserQualificationsResponseModel!]);
   }
 
   @override

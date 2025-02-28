@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyDUckAqf3sRsXCa6ejLMDt_UFk61RNqcjg</string>
+	<string>AIzaSyC1PmKWf2Gf9I_No3VD3sD-XRlkkjW9wLA</string>
 	<key>GCM_SENDER_ID</key>
-	<string>146899523793</string>
+	<string>746813008013</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.vhw.vhwapp</string>
+	<string>com.classic.taurus</string>
 	<key>PROJECT_ID</key>
-	<string>sep3-60fd1</string>
+	<string>taurus-f0f45</string>
 	<key>STORAGE_BUCKET</key>
-	<string>sep3-60fd1.firebasestorage.app</string>
+	<string>taurus-f0f45.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:146899523793:ios:d25dea045039c000d28df0</string>
+	<string>1:746813008013:ios:baf803ba446dbcb8699ac4</string>
 </dict>
 </plist>

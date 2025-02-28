@@ -9,6 +9,8 @@ import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
 import 'package:sep3/Components/ShowToast/ShowToast.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
+import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
 import 'package:sep3/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
 import 'package:sep3/Provider/TextEditingControllerProvider/textEditingControllerProvider.dart';
@@ -129,22 +131,27 @@ class _EditOrUpdateUserFamilyMemberState extends State<EditOrUpdateUserFamilyMem
                           height: 21.sp,
                         ),
                         BuildLocationSection(
-                          onDistrictChange: (district) {
-                            int? id = locationProvider.districts
-                                .firstWhere((element) => element.title == district)
-                                .id;
-                            locationProvider.setDistrictTehsilAndAreaId(context, id: id, type: "d");
-                          },
-                          onTehsilChange: (tehsil) {
+                          selectedCity: locationProvider.cities
+                              .firstWhere((element) => element.id == locationProvider.cityId,
+                                  orElse: () => CityData())
+                              .title,
+                          onCityChange: (city) {
                             int? id =
-                                locationProvider.tehsils.firstWhere((element) => element.title == tehsil).id;
-                            locationProvider.setDistrictTehsilAndAreaId(context, id: id, type: "t");
+                                locationProvider.cities.firstWhere((element) => element.title == city).id;
+                            locationProvider.setDistrictTehsilAndAreaId(context, value: id, type: "c");
                           },
+                          selectedState: locationProvider.state,
+                          onStateChange: (state) {
+                            // int? id = locationProvider.tehsils.firstWhere((element) => element.title == tehsil).id;
+                            locationProvider.setDistrictTehsilAndAreaId(context, value: state, type: "s");
+                          },
+                          selectedCountry: locationProvider.countries
+                              .firstWhere((element) => element.country == locationProvider.country,
+                                  orElse: () => CountryData())
+                              .country,
                           onVCChange: (vc) {
-                            int? id = locationProvider.villageCouncils
-                                .firstWhere((element) => element.title == vc)
-                                .id;
-                            locationProvider.setDistrictTehsilAndAreaId(context, id: id, type: "a");
+                            //  int? id = locationProvider.villageCouncils.firstWhere((element) => element.title == vc).id;
+                            locationProvider.setDistrictTehsilAndAreaId(context, value: vc, type: "m");
                           },
                         ),
                         // Align(
@@ -536,9 +543,13 @@ class _EditOrUpdateUserFamilyMemberState extends State<EditOrUpdateUserFamilyMem
         credentials: false,
         gender: userProfileProvider.gender,
         maritalStatus: userProfileProvider.maritalStatus,
-        tehsilId: locationProvider.tehsilId,
-        districtId: locationProvider.districtId,
-        areaId: locationProvider.areaId,
+        // tehsilId: locationProvider.tehsilId,
+        // districtId: locationProvider.districtId,
+        // areaId: locationProvider.areaId,
+
+        state: locationProvider.state,
+        cityId: locationProvider.cityId,
+        country: locationProvider.country,
         file: userProfileProvider.userImage != null
             ? "data:image/${userProfileProvider.imageType};base64,${userProfileProvider.imageInBase64}"
             : null,

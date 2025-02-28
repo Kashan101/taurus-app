@@ -121,7 +121,7 @@ class _PatientSideMenuState extends State<PatientSideMenu> {
                         size: 12.sp,
                       ),
                       title: StaticLocalizedText(
-                        'Add Family',
+                        'Add Family Member',
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w400,
                       ),
@@ -130,39 +130,39 @@ class _PatientSideMenuState extends State<PatientSideMenu> {
                             .pushNamed(RouteConstant.addFamilyUI, arguments: {"comeFromDrawer": true});
                       },
                     ),
-                    ListTile(
-                      leading: Icon(
-                        Icons.assignment_outlined,
-                        size: 12.sp,
-                      ),
-                      title: StaticLocalizedText(
-                        'Request Log',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      onTap: () {
-                        Navigator.of(context).push(
-                          CupertinoPageRoute(builder: (context) {
-                            return const RequestLogsView();
-                          }),
-                        );
-                      },
-                    ),
-                    ListTile(
-                      leading: Icon(
-                        Icons.local_hospital_outlined,
-                        size: 12.sp,
-                      ),
-                      title: StaticLocalizedText(
-                        'Nearby facility',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      onTap: () {
-                        Navigator.of(context)
-                            .pushNamedAndRemoveUntil(RouteConstant.nearByFacilityCenterUI, (route) => true);
-                      },
-                    ),
+                    // ListTile(
+                    //   leading: Icon(
+                    //     Icons.assignment_outlined,
+                    //     size: 12.sp,
+                    //   ),
+                    //   title: StaticLocalizedText(
+                    //     'Request Log',
+                    //     fontSize: 12.sp,
+                    //     fontWeight: FontWeight.w400,
+                    //   ),
+                    //   onTap: () {
+                    //     Navigator.of(context).push(
+                    //       CupertinoPageRoute(builder: (context) {
+                    //         return const RequestLogsView();
+                    //       }),
+                    //     );
+                    //   },
+                    // ),
+                    // ListTile(
+                    //   leading: Icon(
+                    //     Icons.local_hospital_outlined,
+                    //     size: 12.sp,
+                    //   ),
+                    //   title: StaticLocalizedText(
+                    //     'Nearby facility',
+                    //     fontSize: 12.sp,
+                    //     fontWeight: FontWeight.w400,
+                    //   ),
+                    //   onTap: () {
+                    //     Navigator.of(context)
+                    //         .pushNamedAndRemoveUntil(RouteConstant.nearByFacilityCenterUI, (route) => true);
+                    //   },
+                    // ),
                     ListTile(
                       leading: Icon(
                         Icons.vpn_key_outlined,
@@ -181,21 +181,21 @@ class _PatientSideMenuState extends State<PatientSideMenu> {
                         );
                       },
                     ),
-                    ListTile(
-                      leading: Icon(
-                        Icons.support_agent,
-                        size: 12.sp,
-                      ),
-                      title: StaticLocalizedText(
-                        'Support',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      onTap: () {
-                        Navigator.of(context)
-                            .pushNamedAndRemoveUntil(RouteConstant.supportUI, (route) => true);
-                      },
-                    ),
+                    // ListTile(
+                    //   leading: Icon(
+                    //     Icons.support_agent,
+                    //     size: 12.sp,
+                    //   ),
+                    //   title: StaticLocalizedText(
+                    //     'Support',
+                    //     fontSize: 12.sp,
+                    //     fontWeight: FontWeight.w400,
+                    //   ),
+                    //   onTap: () {
+                    //     Navigator.of(context)
+                    //         .pushNamedAndRemoveUntil(RouteConstant.supportUI, (route) => true);
+                    //   },
+                    // ),
                     // ListTile(
                     //   leading: Icon(Icons.assistant),
                     //   title: Text('Virtual Health Assistant'),

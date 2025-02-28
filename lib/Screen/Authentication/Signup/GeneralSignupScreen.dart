@@ -21,29 +21,29 @@ class GeneralSignupScreen extends StatefulWidget {
 }
 
 class _GeneralSignupScreenState extends State<GeneralSignupScreen> {
-  Future<List<ApiCallResponse<dynamic>>>? apisList;
-  Future<ApiCallResponse<GetDistrictsResponseModel>>? _getDistrictsResponseModel;
-  Future<ApiCallResponse<InterestsResponseModel>>? _getInterestsList;
+  // Future<List<ApiCallResponse<dynamic>>>? apisList;
+  // Future<ApiCallResponse<GetDistrictsResponseModel>>? _getDistrictsResponseModel;
+  // Future<ApiCallResponse<InterestsResponseModel>>? _getInterestsList;
 
   @override
   void initState() {
     super.initState();
-    _getDistrictsResponseModel = GetDistrictsDataService().callGetDistrictsDataService(context);
-    _getInterestsList = InterestServices().getInterestLists(context);
-
-    apisList = Future.wait([_getDistrictsResponseModel!, _getInterestsList!]);
+    // _getDistrictsResponseModel = GetDistrictsDataService().callGetDistrictsDataService(context);
+    // _getInterestsList = InterestServices().getInterestLists(context);
+    //
+    // apisList = Future.wait([_getDistrictsResponseModel!, _getInterestsList!]);
     Future.delayed(Duration.zero, () {
       context.read<AuthProvider>().resetAll();
     });
   }
 
-  Future _handleRefresh() async {
-    setState(() {
-      _getDistrictsResponseModel = GetDistrictsDataService().callGetDistrictsDataService(context);
-
-      apisList = Future.wait([_getDistrictsResponseModel!]);
-    });
-  }
+  // Future _handleRefresh() async {
+  //   setState(() {
+  //     _getDistrictsResponseModel = GetDistrictsDataService().callGetDistrictsDataService(context);
+  //
+  //     apisList = Future.wait([_getDistrictsResponseModel!]);
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -51,33 +51,35 @@ class _GeneralSignupScreenState extends State<GeneralSignupScreen> {
       onPopInvoked: (val) {
         context.read<AuthProvider>().resetAll();
       },
-      child: FutureBuilder<List<ApiCallResponse<dynamic>>>(
-          future: apisList,
-          builder: (context, AsyncSnapshot<List<ApiCallResponse<dynamic>>> snapshot) {
-            switch (snapshot.connectionState) {
-              case ConnectionState.waiting:
-                return AppLoader(showScaffold: true);
-                break;
-              default:
-                if (snapshot.hasData) {
-                  if (snapshot.data![0].status == Status.LOADING) {
-                    return AppLoader(
-                      showScaffold: true,
-                    );
-                  } else if (snapshot.data![0].status == Status.COMPLETED) {
-                    return UserSignupScreen();
-                  } else if (snapshot.data![0].status == Status.ERROR) {
-                    return ErrorScreen(
-                      retry: _handleRefresh,
-                      errorMessage: snapshot.data![0].message,
-                    );
-                  }
-                }
-                return ErrorScreen(
-                  retry: _handleRefresh,
-                );
-            }
-          }),
-    );
+        child: UserSignupScreen()
+
+        // FutureBuilder<List<ApiCallResponse<dynamic>>>(
+        //     future: apisList,
+        //     builder: (context, AsyncSnapshot<List<ApiCallResponse<dynamic>>> snapshot) {
+        //       switch (snapshot.connectionState) {
+        //         case ConnectionState.waiting:
+        //           return AppLoader(showScaffold: true);
+        //           break;
+        //         default:
+        //           if (snapshot.hasData) {
+        //             if (snapshot.data![0].status == Status.LOADING) {
+        //               return AppLoader(
+        //                 showScaffold: true,
+        //               );
+        //             } else if (snapshot.data![0].status == Status.COMPLETED) {
+        //               return UserSignupScreen();
+        //             } else if (snapshot.data![0].status == Status.ERROR) {
+        //               return ErrorScreen(
+        //                 retry: _handleRefresh,
+        //                 errorMessage: snapshot.data![0].message,
+        //               );
+        //             }
+        //           }
+        //           return ErrorScreen(
+        //             retry: _handleRefresh,
+        //           );
+        //       }
+        //     }),
+        );
   }
 }

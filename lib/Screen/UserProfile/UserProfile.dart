@@ -177,9 +177,9 @@ class _UserProfileState extends State<UserProfile> {
           fontWeight: FontWeight.w500,
           fontColor: ColorConstants.blackColor,
         ),
-        _buildDataCard(profileData?.district?.title, size.width),
-        _buildDataCard(profileData?.tehsil?.title, size.width),
-        _buildDataCard(profileData?.areas?.title, size.width),
+        _buildDataCard(profileData?.city, size.width),
+        _buildDataCard(profileData?.state, size.width),
+        _buildDataCard(profileData?.country, size.width),
       ],
     );
   }

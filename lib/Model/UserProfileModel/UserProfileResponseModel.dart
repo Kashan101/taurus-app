@@ -25,10 +25,14 @@ class UserProfileResponseModel {
 class UserProfileData {
   int? id;
   int? uid;
+  int? cityId;
   dynamic parentId;
   String? as;
   String? fName;
   String? lName;
+  String? state;
+  String? country;
+  String? city;
   String? cnic;
   String? email;
   String? phoneNo;
@@ -68,6 +72,10 @@ class UserProfileData {
   UserProfileData(
       {this.id,
       this.uid,
+      this.cityId,
+      this.city,
+      this.state,
+      this.country,
       this.parentId,
       this.as,
       this.fName,
@@ -111,6 +119,10 @@ class UserProfileData {
   UserProfileData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     uid = json['uid'];
+    cityId = json['city_id'];
+    state = json['state'];
+    country = json['country'];
+    city = json['city'];
     parentId = json['parent_id'];
     as = json['as'];
     fName = json['f_name'];
@@ -161,6 +173,10 @@ class UserProfileData {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['uid'] = this.uid;
+    data['city_id'] = this.cityId;
+    data['state'] = this.state;
+    data['city'] = this.city;
+    data['country'] = this.country;
     data['parent_id'] = this.parentId;
     data['as'] = this.as;
     data['f_name'] = this.fName;

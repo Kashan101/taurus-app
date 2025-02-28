@@ -32,6 +32,8 @@ class ApiUrl {
 
   /// Location
   static const String getDistricts = "user/districts";
+  static const String getCities = "cities";
+  static const String getCountries = "countries";
   static const String getTehsils = "user/tehsils";
   static const String getAreas = "user/areas";
 

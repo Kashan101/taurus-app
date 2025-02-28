@@ -16,9 +16,12 @@ import 'package:sep3/Components/CustomOutlineTextField/CustomOutlineTextField.da
 import 'package:sep3/Components/CustomOutlineTextField/SearchDropdownTextField.dart';
 import 'package:sep3/Components/ShowToast/ShowToast.dart';
 import 'package:sep3/Components/Text/StaticLocalizeText.dart';
+import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
 import 'package:sep3/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
 import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:sep3/Screen/PatientHome/CommonWidgets/buildLocationSection.dart';
 import 'package:sep3/Screen/UserProfile/ImagePickerBottomSheet.dart';
 import 'package:sep3/Service/UserProfileService/UpdateUserProfileService.dart';
 import 'package:sep3/Utils/Constants/AppIcons.dart';
@@ -38,6 +41,15 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
   var formKey = new GlobalKey<FormState>();
 
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Future.delayed(Duration(milliseconds: 500), () {
+      setState(() {});
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.sizeOf(context);
     return Consumer3<UserProfileProvider, LoadingProvider, LocationProvider>(
@@ -49,7 +61,6 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
       var getAreaResponse = locationProvider.getAreaResponse;
       var profileData =
           userProfileResponse != null && userProfileResponse.data != null ? userProfileResponse.data : null;
-
       return CustomBackgroundLayer(
         child: Scaffold(
           backgroundColor: Colors.transparent,
@@ -100,6 +111,7 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                       CustomOutlineTextFormField(
                         // innerPadding: 10.sp,
                         hintText: "Full Name",
+                        labelText: "Full Name",
                         controller: userProfileProvider.fullNameController,
                         keyboardType: TextInputType.name,
                         validator: (value) => value!.isEmpty
@@ -108,31 +120,32 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                                 ? null
                                 : 'Enter a valid name',
                       ),
-                      SizedBox(
-                        height: 13.sp,
-                      ),
-                      CustomOutlineTextFormField(
-                        hintText: "CNIC",
-                        controller: userProfileProvider.cnicController,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          // Only allow digits
-                          LengthLimitingTextInputFormatter(13),
-                          // CNIC has 13 digits excluding dashes
-                          CNICInputFormatter(),
-                        ],
-                        validator: (value) => value!.isEmpty
-                            ? "Please enter cnic"
-                            : value.length < 15
-                                ? "Please enter valid cnic"
-                                : null,
-                      ),
+                      // SizedBox(
+                      //   height: 13.sp,
+                      // ),
+                      // CustomOutlineTextFormField(
+                      //   hintText: "CNIC",
+                      //   controller: userProfileProvider.cnicController,
+                      //   keyboardType: TextInputType.number,
+                      //   inputFormatters: [
+                      //     FilteringTextInputFormatter.digitsOnly,
+                      //     // Only allow digits
+                      //     LengthLimitingTextInputFormatter(13),
+                      //     // CNIC has 13 digits excluding dashes
+                      //     CNICInputFormatter(),
+                      //   ],
+                      //   validator: (value) => value!.isEmpty
+                      //       ? "Please enter cnic"
+                      //       : value.length < 15
+                      //           ? "Please enter valid cnic"
+                      //           : null,
+                      // ),
                       SizedBox(
                         height: 13.sp,
                       ),
                       CustomOutlineTextFormField(
                         hintText: "Phone Number",
+                        labelText: "Phone Number",
                         controller: userProfileProvider.phoneNumberController,
                         keyboardType: TextInputType.number,
                         inputFormatters: [
@@ -151,6 +164,7 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                       ),
                       CustomOutlineTextFormField(
                         hintText: "Email",
+                        labelText: "Email",
                         controller: userProfileProvider.emailController,
                         keyboardType: TextInputType.emailAddress,
                         validator: (value) =>
@@ -166,6 +180,7 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                             Flexible(
                               child: CustomOutlineTextFormField(
                                 hintText: "age",
+                                labelText: "age",
                                 controller: userProfileProvider.ageController,
                                 keyboardType: TextInputType.number,
                                 validator: (value) => value!.isEmpty ? "Please enter age" : null,
@@ -175,29 +190,50 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                               width: 9.w,
                             ),
                             Expanded(
-                              child: InkWell(
+                              child: CustomOutlineTextFormField(
+                                // innerPadding: 10.sp,
+                                hintText: "DOB",
+                                labelText: "DOB",
+                                readOnly: true,
                                 onTap: () {
                                   userProfileProvider.selectDate(context, isUser: true);
                                 },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.all(Radius.circular(12.r)),
-                                      border: Border.all(color: ColorConstants.textFieldBorderColor)),
-                                  child: Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Padding(
-                                      padding: EdgeInsets.all(12.sp),
-                                      child: StaticLocalizedText(
-                                        HelperFunction().changeDateTimeFormat(
-                                            'yyyy-MM-dd', "${userProfileProvider.selectedDate}"),
-                                        fontColor: ColorConstants.lightGray,
-                                        fontWeight: FontWeight.w400,
-                                        fontSize: 15.sp,
-                                      ),
-                                    ),
-                                  ),
+                                controller: TextEditingController(
+                                  text: userProfileProvider.selectedDate != null
+                                      ? HelperFunction().changeDateTimeFormat(
+                                          'yyyy-MM-dd', "${userProfileProvider.selectedDate}")
+                                      : "",
                                 ),
+                                keyboardType: TextInputType.name,
+                                validator: (value) => value!.isEmpty
+                                    ? "Please enter date of birth"
+                                    : nameRegExp.hasMatch(value)
+                                        ? null
+                                        : 'Enter a valid date of birth',
                               ),
+                              // InkWell(
+                              //   onTap: () {
+                              //     userProfileProvider.selectDate(context, isUser: true);
+                              //   },
+                              //   child: Container(
+                              //     decoration: BoxDecoration(
+                              //         borderRadius: BorderRadius.all(Radius.circular(12.r)),
+                              //         border: Border.all(color: ColorConstants.textFieldBorderColor)),
+                              //     child: Align(
+                              //       alignment: Alignment.centerLeft,
+                              //       child: Padding(
+                              //         padding: EdgeInsets.all(12.sp),
+                              //         child: StaticLocalizedText(
+                              //           HelperFunction().changeDateTimeFormat(
+                              //               'yyyy-MM-dd', "${userProfileProvider.selectedDate}"),
+                              //           fontColor: ColorConstants.lightGray,
+                              //           fontWeight: FontWeight.w400,
+                              //           fontSize: 15.sp,
+                              //         ),
+                              //       ),
+                              //     ),
+                              //   ),
+                              // ),
                             ),
                           ],
                         ),
@@ -221,12 +257,13 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                                         .toList()
                                     : [],
                                 hintText: userProfileProvider.qualificationName ?? 'Qualification',
+                                labelText: 'Qualification',
                                 onChange: (dynamic value) {
                                   int? id = getUserQualificationsResponse.data
                                       ?.firstWhere((element) => element.title == value)
                                       .id;
                                   userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
-                                      id: id, type: "q");
+                                      value: id, type: "q");
                                 },
                                 validator: (value) => value != null ? null : 'Please select qualification',
                               ),
@@ -239,6 +276,7 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                                 selectedItem: userProfileProvider.gender,
                                 items: gender,
                                 hintText: userProfileProvider.gender ?? 'gender',
+                                labelText: 'gender',
                                 onChange: (dynamic value) {
                                   userProfileProvider.gender = value;
                                 },
@@ -248,94 +286,119 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                           ],
                         ),
                       ),
+
                       SizedBox(
                         height: 13.sp,
                       ),
-                      SearchDropDown(
-                        selectedItem: userProfileProvider.districtName,
-                        items: getDistrictsResponse!.success! && getDistrictsResponse.data != null
-                            ? getDistrictsResponse.data!
-                                .map(
-                                  (e) => e.title,
-                                )
-                                .toList()
-                            : [],
-                        hintText: userProfileProvider.districtName ?? 'District',
-                        onChange: (dynamic value) {
-                          int? id =
-                              getDistrictsResponse.data?.firstWhere((element) => element.title == value).id;
-                          userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
-                              id: id, type: "d");
+                      BuildLocationSection(
+                        selectedCity: locationProvider.cities
+                            .firstWhere((element) => element.id == locationProvider.cityId,
+                                orElse: () => CityData())
+                            .title,
+                        onCityChange: (city) {
+                          int? id = locationProvider.cities.firstWhere((element) => element.title == city).id;
+                          locationProvider.setDistrictTehsilAndAreaId(context, value: id, type: "c");
                         },
-                        validator: (value) => value != null ? null : 'Please select district',
+                        selectedState: locationProvider.state,
+                        onStateChange: (state) {
+                          // int? id = locationProvider.tehsils.firstWhere((element) => element.title == tehsil).id;
+                          locationProvider.setDistrictTehsilAndAreaId(context, value: state, type: "s");
+                        },
+                        selectedCountry: locationProvider.countries
+                            .firstWhere((element) => element.country == locationProvider.country,
+                                orElse: () => CountryData())
+                            .country,
+                        onVCChange: (vc) {
+                          //  int? id = locationProvider.villageCouncils.firstWhere((element) => element.title == vc).id;
+                          locationProvider.setDistrictTehsilAndAreaId(context, value: vc, type: "m");
+                        },
                       ),
-                      SizedBox(
-                        height: 13.sp,
-                      ),
-                      userProfileProvider.districtId != null ||
-                              getTehsilResponse != null &&
-                                  getTehsilResponse.success! &&
-                                  getTehsilResponse.data != null
-                          ? SearchDropDown(
-                              dropDownButton: const Icon(
-                                Icons.keyboard_arrow_down,
-                                color: ColorConstants.lightGray,
-                                size: 25,
-                              ),
-                              selectedItem: userProfileProvider.tehsilName,
-                              items: getTehsilResponse != null &&
-                                      getTehsilResponse.success! &&
-                                      getTehsilResponse.data != null
-                                  ? getTehsilResponse.data!
-                                      .map(
-                                        (e) => e.title,
-                                      )
-                                      .toList()
-                                  : [],
-                              hintText: userProfileProvider.tehsilName ?? 'Tehsil',
-                              onChange: (dynamic value) {
-                                int? id = getTehsilResponse?.data
-                                    ?.firstWhere((element) => element.title == value)
-                                    .id;
-                                userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
-                                    id: id, type: "t");
-                              },
-                              validator: (value) => value != null ? null : 'Please select tehsil',
-                            )
-                          : SizedBox(),
-                      SizedBox(
-                        height: 13.sp,
-                      ),
-                      userProfileProvider.tehsilId != null ||
-                              getAreaResponse != null &&
-                                  getAreaResponse.success! &&
-                                  getAreaResponse.data != null
-                          ? SearchDropDown(
-                              selectedItem: userProfileProvider.areaName,
-                              items: getAreaResponse != null &&
-                                      getAreaResponse.success! &&
-                                      getAreaResponse.data != null
-                                  ? getAreaResponse.data!
-                                      .map(
-                                        (e) => e.title,
-                                      )
-                                      .toList()
-                                  : [],
-                              hintText: userProfileProvider.areaName ?? 'Village Council',
-                              onChange: (dynamic value) async {
-                                int? id =
-                                    getAreaResponse!.data?.firstWhere((element) => element.title == value).id;
-                                userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
-                                    id: id, type: "a");
-                              },
-                              validator: (value) => value != null ? null : 'Please select vc',
-                            )
-                          : SizedBox(),
-                      userProfileProvider.startLoading
-                          ? AppLoader(
-                              loaderColor: ColorConstants.appPrimaryColor,
-                            )
-                          : const SizedBox(),
+
+                      // SearchDropDown(
+                      //   selectedItem: userProfileProvider.city,
+                      //   items: getDistrictsResponse!.success! && getDistrictsResponse.data != null
+                      //       ? getDistrictsResponse.data!
+                      //           .map(
+                      //             (e) => e.title,
+                      //           )
+                      //           .toList()
+                      //       : [],
+                      //   hintText: userProfileProvider.city ?? 'City',
+                      //   onChange: (dynamic value) {
+                      //     int? id =
+                      //         getDistrictsResponse.data?.firstWhere((element) => element.title == value).id;
+                      //     userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
+                      //         id: id, type: "d");
+                      //   },
+                      //   validator: (value) => value != null ? null : 'Please select district',
+                      // ),
+                      // SizedBox(
+                      //   height: 13.sp,
+                      // ),
+                      // userProfileProvider.districtId != null ||
+                      //         getTehsilResponse != null &&
+                      //             getTehsilResponse.success! &&
+                      //             getTehsilResponse.data != null
+                      //     ? SearchDropDown(
+                      //         dropDownButton: const Icon(
+                      //           Icons.keyboard_arrow_down,
+                      //           color: ColorConstants.lightGray,
+                      //           size: 25,
+                      //         ),
+                      //         selectedItem: userProfileProvider.tehsilName,
+                      //         items: getTehsilResponse != null &&
+                      //                 getTehsilResponse.success! &&
+                      //                 getTehsilResponse.data != null
+                      //             ? getTehsilResponse.data!
+                      //                 .map(
+                      //                   (e) => e.title,
+                      //                 )
+                      //                 .toList()
+                      //             : [],
+                      //         hintText: userProfileProvider.tehsilName ?? 'Tehsil',
+                      //         onChange: (dynamic value) {
+                      //           int? id = getTehsilResponse?.data
+                      //               ?.firstWhere((element) => element.title == value)
+                      //               .id;
+                      //           userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
+                      //               id: id, type: "t");
+                      //         },
+                      //         validator: (value) => value != null ? null : 'Please select tehsil',
+                      //       )
+                      //     : SizedBox(),
+                      // SizedBox(
+                      //   height: 13.sp,
+                      // ),
+                      // userProfileProvider.tehsilId != null ||
+                      //         getAreaResponse != null &&
+                      //             getAreaResponse.success! &&
+                      //             getAreaResponse.data != null
+                      //     ? SearchDropDown(
+                      //         selectedItem: userProfileProvider.areaName,
+                      //         items: getAreaResponse != null &&
+                      //                 getAreaResponse.success! &&
+                      //                 getAreaResponse.data != null
+                      //             ? getAreaResponse.data!
+                      //                 .map(
+                      //                   (e) => e.title,
+                      //                 )
+                      //                 .toList()
+                      //             : [],
+                      //         hintText: userProfileProvider.areaName ?? 'Village Council',
+                      //         onChange: (dynamic value) async {
+                      //           int? id =
+                      //               getAreaResponse!.data?.firstWhere((element) => element.title == value).id;
+                      //           userProfileProvider.setDistrictTehsilAreaAndQualificationId(context,
+                      //               id: id, type: "a");
+                      //         },
+                      //         validator: (value) => value != null ? null : 'Please select vc',
+                      //       )
+                      //     : SizedBox(),
+                      // userProfileProvider.startLoading
+                      //     ? AppLoader(
+                      //         loaderColor: ColorConstants.appPrimaryColor,
+                      //       )
+                      //     : const SizedBox(),
                       SizedBox(
                         height: 13.sp,
                       ),

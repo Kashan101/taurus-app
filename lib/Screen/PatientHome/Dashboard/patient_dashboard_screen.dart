@@ -21,6 +21,8 @@ import '../../../Utils/Constants/ColorConstants.dart';
 import '../../../Utils/Constants/RouteConstants.dart';
 import 'package:sep3/Utils/globalvariables.dart' as globals;
 
+import 'PatientUpcomingAppointment.dart';
+
 class DashboardPatientScreen extends StatefulWidget {
   const DashboardPatientScreen({super.key, required this.title});
 
@@ -62,9 +64,11 @@ class _DashboardPatientScreenState extends State<DashboardPatientScreen> {
               // crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: 12.sp),
+                PatientUpcomingAppointment(),
+                SizedBox(height: 12.sp),
                 const DashboardUserMessagesWidget(),
-                SizedBox(height: 37.sp),
-                const KnowledgeDashboardWidget(),
+                // SizedBox(height: 37.sp),
+                // const KnowledgeDashboardWidget(),
                 SizedBox(height: 37.sp),
                 const TelehealthDashboardWidget(),
               ],

@@ -29,6 +29,10 @@ class PatientDetailedResponseModel {
 class PatientDetailedData {
   int? id;
   int? uid;
+  int? cityId;
+  String? city;
+  String? state;
+  String? country;
   dynamic parentId;
   String? as;
   String? fName;
@@ -76,6 +80,10 @@ class PatientDetailedData {
   PatientDetailedData(
       {this.id,
       this.uid,
+      this.cityId,
+      this.city,
+      this.state,
+      this.country,
       this.parentId,
       this.as,
       this.fName,
@@ -123,6 +131,10 @@ class PatientDetailedData {
   PatientDetailedData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     uid = json['uid'];
+    cityId = json['city_id'];
+    state = json['state'];
+    city = json['city'];
+    country = json['country'];
     parentId = json['parent_id'];
     as = json['as'];
     fName = json['f_name'];
@@ -197,6 +209,10 @@ class PatientDetailedData {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['uid'] = this.uid;
+    data['city_id'] = this.cityId;
+    data['city'] = this.city;
+    data['country'] = this.country;
+    data['state'] = this.state;
     data['parent_id'] = this.parentId;
     data['as'] = this.as;
     data['f_name'] = this.fName;

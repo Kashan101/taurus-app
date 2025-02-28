@@ -45,7 +45,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           StaticLocalizedText(
-            'Information معلومات',
+            'Information',
             fontSize: 16.sp,
             fontWeight: FontWeight.w500,
           ),
@@ -54,6 +54,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
           ),
           CustomOutlineTextFormField(
             hintText: "Name*",
+            labelText: "Name*",
             controller: textEditingControllerProvider.nameController,
             keyboardType: TextInputType.name,
             validator: (value) => value!.isEmpty
@@ -71,6 +72,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             selectedItem: widget.selectedRelation,
             items: relations,
             hintText: 'Relation*',
+            labelText: 'Relation*',
             onChange: widget.onRelationChange,
             validator: (value) => value != null ? null : 'Please select Relation',
           ),
@@ -79,37 +81,39 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
           ),
           CustomOutlineTextFormField(
             hintText: "Email*",
+            labelText: "Email*",
             controller: textEditingControllerProvider.emailController,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             validator: (value) => EmailValidator.validate(value!) ? null : "Please enter a valid email",
           ),
-          SizedBox(
-            height: 18.sp,
-          ),
-          CustomOutlineTextFormField(
-            hintText: "CNIC*",
-            controller: textEditingControllerProvider.cnicController,
-            keyboardType: TextInputType.number,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              // Only allow digits
-              LengthLimitingTextInputFormatter(13),
-              // CNIC has 13 digits excluding dashes
-              CNICInputFormatter(),
-            ],
-            validator: (value) => value!.isEmpty
-                ? "Please enter cnic"
-                : value.length < 15
-                    ? "Please enter valid cnic"
-                    : null,
-            textInputAction: TextInputAction.next,
-          ),
+          // SizedBox(
+          //   height: 18.sp,
+          // ),
+          // CustomOutlineTextFormField(
+          //   hintText: "CNIC*",
+          //   controller: textEditingControllerProvider.cnicController,
+          //   keyboardType: TextInputType.number,
+          //   inputFormatters: [
+          //     FilteringTextInputFormatter.digitsOnly,
+          //     // Only allow digits
+          //     LengthLimitingTextInputFormatter(13),
+          //     // CNIC has 13 digits excluding dashes
+          //     CNICInputFormatter(),
+          //   ],
+          //   validator: (value) => value!.isEmpty
+          //       ? "Please enter cnic"
+          //       : value.length < 15
+          //           ? "Please enter valid cnic"
+          //           : null,
+          //   textInputAction: TextInputAction.next,
+          // ),
           SizedBox(
             height: 18.sp,
           ),
           CustomOutlineTextFormField(
             hintText: "Phone Number*",
+            labelText: "Phone Number*",
             controller: textEditingControllerProvider.phoneNumberController,
             keyboardType: TextInputType.number,
             inputFormatters: [
@@ -132,6 +136,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
               Flexible(
                 child: CustomOutlineTextFormField(
                   hintText: "Age*",
+                  labelText: "Age*",
                   controller: textEditingControllerProvider.ageController,
                   keyboardType: TextInputType.number,
                   validator: (value) => value!.isEmpty ? "Please enter age" : null,
@@ -150,6 +155,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
                   selectedItem: widget.selectedGender,
                   items: gender,
                   hintText: 'Gender*',
+                  labelText: 'Gender*',
                   onChange: widget.onGenderChange,
                   validator: (value) => value != null ? null : 'Please select Gender',
                 ),
@@ -164,6 +170,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
               Flexible(
                 child: CustomOutlineTextFormField(
                   hintText: "Height (ft)",
+                  labelText: "Height (ft)",
                   controller: textEditingControllerProvider.heightController,
                   keyboardType: TextInputType.number,
                   validator: (value) => value!.isNotEmpty ? null : 'Please enter height',
@@ -180,6 +187,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
                 child: CustomOutlineTextFormField(
                   textInputAction: TextInputAction.next,
                   hintText: "Weight (kg)",
+                  labelText: "Weight (kg)",
                   controller: textEditingControllerProvider.weightController,
                   keyboardType: TextInputType.number,
                   validator: (value) => value!.isNotEmpty ? null : 'Please enter weight',
@@ -195,6 +203,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             selectedItem: widget.selectedBloodGroup,
             items: bloodGroup,
             hintText: 'Blood Group*',
+            labelText: 'Blood Group*',
             onChange: widget.onBloodGroupChange,
             validator: (value) => value != null ? null : 'Please select blood group',
           ),
@@ -205,6 +214,7 @@ class _BuildInformationSectionState extends State<BuildInformationSection> {
             selectedItem: widget.selectedMaritalStatus,
             items: maritalStatus,
             hintText: 'Marital Status*',
+            labelText: 'Marital Status*',
             onChange: widget.onMaritalStatusChange,
             validator: (value) => value != null ? null : 'Please select marital status',
           ),

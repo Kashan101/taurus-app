@@ -45,14 +45,23 @@ class _WelcomeState extends State<Welcome> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 40.sp),
-                  child: StaticLocalizedText(
-                    "Log In",
-                    fontWeight: FontWeight.w500,
-                    fontSize: 24.sp,
-                    fontColor: ColorConstants.blackColor,
-                  ),
+                SizedBox(
+                    width: 300.w,
+                    height: 150.sp,
+                    child: Image.asset(
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        AssetConstants.appLogo)),
+                StaticLocalizedText(
+                  "Log In",
+                  fontWeight: FontWeight.w500,
+                  fontSize: 24.sp,
+                  fontColor: ColorConstants.blackColor,
+                ),
+                SizedBox(
+                  height: 30.sp,
                 ),
                 CustomFilledButton(
                   height: 54.sp,

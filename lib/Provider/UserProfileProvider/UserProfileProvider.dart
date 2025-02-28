@@ -3,11 +3,13 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import 'package:sep3/Model/DailyActivityModel/DailyActivityResponseModel.dart';
 import 'package:sep3/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart';
 import 'package:sep3/Model/UserProfileModel/FamilyMembersResponseModel.dart';
 import 'package:sep3/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
 import 'package:sep3/Model/UserProfileModel/UserProfileResponseModel.dart';
+import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
 import 'package:sep3/Service/UserProfileService/GetAreaDataService.dart';
 import 'package:sep3/Service/UserProfileService/GetTehsilsDataService.dart';
 import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
@@ -19,7 +21,8 @@ class UserProfileProvider extends ChangeNotifier {
   MedicalHistoryResponseModel? medicalHistoryResponse;
   GetUserQualificationsResponseModel? getUserQualificationsResponse;
   TextEditingController fullNameController = TextEditingController();
-  TextEditingController? cnicController;
+
+  // TextEditingController? cnicController;
   TextEditingController? emailController;
   TextEditingController? shortBioController;
   TextEditingController? phoneNumberController;
@@ -32,17 +35,26 @@ class UserProfileProvider extends ChangeNotifier {
   TextEditingController? familyMemberPhoneNumberController = TextEditingController();
   int? qualificationId;
   String? qualificationName;
-  int? districtId;
+
+  // int? districtId;
+  int? cityId;
+  String? city;
+  String? state;
+  String? country;
   int? familyMemberDistrictId;
-  String? districtName;
+
+  // String? districtName;
   String? familyMemberDistrictName;
   int? familyMemberTehsilId;
-  int? tehsilId;
-  String? tehsilName;
+
+  // int? tehsilId;
+  // String? tehsilName;
   String? familyMemberTehsilName;
-  int? areaId;
+
+  // int? areaId;
   int? familyMemberAreaId;
-  String? areaName;
+
+  // String? areaName;
   String? familyMemberAreaName;
   File? userImage;
   String? imageType;
@@ -84,12 +96,14 @@ class UserProfileProvider extends ChangeNotifier {
     return userProfile;
   }
 
-  setUserProfileResponse(UserProfileResponseModel response) {
+  setUserProfileResponse(BuildContext context, UserProfileResponseModel response) {
     userProfileResponse = response;
     if (response.success == true && response.data != null) {
       var profileData = response.data;
+      var locationProvider = Provider.of<LocationProvider>(context, listen: false);
+
       fullNameController = TextEditingController(text: profileData?.fullName ?? "");
-      cnicController = TextEditingController(text: HelperFunction().formatID(profileData?.cnic ?? ''));
+      // cnicController = TextEditingController(text: HelperFunction().formatID(profileData?.cnic ?? ''));
       shortBioController = TextEditingController(text: profileData?.shortBio ?? "");
       emailController = TextEditingController(text: profileData?.email ?? "");
       phoneNumberController = TextEditingController(text: profileData?.phoneNo ?? "");
@@ -101,18 +115,21 @@ class UserProfileProvider extends ChangeNotifier {
       weight = profileData?.weight;
       bloodGroup = profileData?.bloodGroup;
       maritalStatus = profileData?.maritalStatus;
-      if (profileData?.district != null) {
-        districtId = profileData?.district?.id!;
-        districtName = profileData?.district?.title;
-      }
-      if (profileData?.tehsil != null) {
-        tehsilId = profileData?.tehsil?.id!;
-        tehsilName = profileData?.tehsil?.title;
-      }
-      if (profileData?.areas != null) {
-        areaId = profileData?.areas?.id!;
-        areaName = profileData?.areas?.title;
-      }
+      locationProvider.setDistrictTehsilAndAreaId(context, value: profileData?.cityId, type: "c");
+      locationProvider.setDistrictTehsilAndAreaId(context, value: profileData?.state, type: "s");
+      locationProvider.setDistrictTehsilAndAreaId(context, value: profileData?.country, type: "m");
+      // if (profileData?.district != null) {
+      //   districtId = profileData?.district?.id!;
+      //   districtName = profileData?.district?.title;
+      // }
+      // if (profileData?.tehsil != null) {
+      //   tehsilId = profileData?.tehsil?.id!;
+      //   tehsilName = profileData?.tehsil?.title;
+      // }
+      // if (profileData?.areas != null) {
+      //   areaId = profileData?.areas?.id!;
+      //   areaName = profileData?.areas?.title;
+      // }
       if (profileData?.qualification != null) {
         qualificationId = profileData?.qualification?.id!;
         qualificationName = profileData?.qualification?.title;
@@ -127,54 +144,54 @@ class UserProfileProvider extends ChangeNotifier {
   }
 
   setDistrictTehsilAreaAndQualificationId(BuildContext context,
-      {int? id, String? type, bool isAddFamilyMember = false}) {
-    if (type == "d") {
+      {dynamic value, String? type, bool isAddFamilyMember = false}) {
+    if (type == "c") {
       if (isAddFamilyMember) {
-        familyMemberDistrictId = id;
+        familyMemberDistrictId = value;
       } else {
-        districtId = id;
+        cityId = value;
       }
 
-      tehsilId = null;
-      tehsilName = null;
-      familyMemberTehsilId = null;
-      familyMemberTehsilName = null;
-      areaId = null;
-      areaName = null;
-      familyMemberAreaId = null;
-      familyMemberAreaName = null;
-      startLoading = true;
-      GetTehsilDataService()
-          .callGetTehsilDataService(context,
-              districtId: isAddFamilyMember ? familyMemberDistrictId : districtId)
-          .then((value) {
-        startLoading = false;
-      });
-    } else if (type == "t") {
+      // tehsilId = null;
+      // tehsilName = null;
+      // familyMemberTehsilId = null;
+      // familyMemberTehsilName = null;
+      // areaId = null;
+      // areaName = null;
+      // familyMemberAreaId = null;
+      // familyMemberAreaName = null;
+      // startLoading = true;
+      // GetTehsilDataService()
+      //     .callGetTehsilDataService(context,
+      //         districtId: isAddFamilyMember ? familyMemberDistrictId : districtId)
+      //     .then((value) {
+      //   startLoading = false;
+      // });
+    } else if (type == "s") {
       if (isAddFamilyMember) {
-        familyMemberTehsilId = id;
+        familyMemberTehsilId = value;
       } else {
-        tehsilId = id;
+        state = value;
       }
 
-      areaId = null;
-      areaName = null;
-      familyMemberAreaId = null;
-      familyMemberAreaName = null;
-      startLoading = true;
-      GetAreaDataService()
-          .callGetAreaDataService(context, tehsilId: isAddFamilyMember ? familyMemberTehsilId : tehsilId)
-          .then((value) {
-        startLoading = false;
-      });
-    } else if (type == "a") {
+      // areaId = null;
+      // areaName = null;
+      // familyMemberAreaId = null;
+      // familyMemberAreaName = null;
+      // startLoading = true;
+      // GetAreaDataService()
+      //     .callGetAreaDataService(context, tehsilId: isAddFamilyMember ? familyMemberTehsilId : tehsilId)
+      //     .then((value) {
+      //   startLoading = false;
+      // });
+    } else if (type == "m") {
       if (isAddFamilyMember) {
-        familyMemberAreaId = id;
+        familyMemberAreaId = value;
       } else {
-        areaId = id;
+        country = value;
       }
     } else if (type == "q") {
-      qualificationId = id;
+      qualificationId = value;
     }
     notifyListeners();
   }

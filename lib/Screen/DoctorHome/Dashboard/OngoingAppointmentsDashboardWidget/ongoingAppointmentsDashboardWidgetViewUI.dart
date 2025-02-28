@@ -92,7 +92,7 @@ class _OngoingAppointmentsDashboardWidgetViewUIState extends State<OngoingAppoin
                                   fontSize: 12.sp,
                                   title: "Join Now",
                                   textColor: ColorConstants.whiteColor,
-                                  btnColor: ColorConstants.neonGreen,
+                                  btnColor: ColorConstants.skyBlue,
                                   fontWeight: FontWeight.w500,
                                   onPressed: () {
                                     selectedAppointmentPatientId =

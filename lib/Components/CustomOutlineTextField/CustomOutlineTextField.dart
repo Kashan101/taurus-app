@@ -13,7 +13,7 @@ class CustomOutlineTextFormField extends StatelessWidget {
   TextStyle? style, hintStyle;
   int? maxLines, minLines;
   bool? readOnly, obscureText, enableSuggestions, autocorrect, showCursor;
-  String? obscuringCharacter, hintText;
+  String? obscuringCharacter, hintText, labelText;
   String? Function(String?)? validator;
   String? initialValue;
   void Function(String)? onChanged;
@@ -32,6 +32,7 @@ class CustomOutlineTextFormField extends StatelessWidget {
       {super.key,
       this.controller,
       this.focusNode,
+      this.labelText,
       this.inputFormatters,
       this.keyboardType,
       this.style,
@@ -94,6 +95,12 @@ class CustomOutlineTextFormField extends StatelessWidget {
       decoration: InputDecoration(
         isDense: true,
         hintText: hintText,
+        labelText: labelText,
+        labelStyle: style ??
+            GoogleFonts.rubik(
+              textStyle: TextStyle(
+                  fontWeight: FontWeight.w400, fontSize: fontSize ?? 15.sp, color: ColorConstants.lightGray),
+            ),
         filled: filled,
         fillColor: fillColor,
         hintStyle: style ??
