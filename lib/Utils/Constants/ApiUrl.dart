@@ -1,6 +1,6 @@
 class ApiUrl {
   static const String apiBaseUrl = "https://tele-health-be.classicprogrammers.com/api/";
-  static const String videoCallBaseUrl = 'https://doctor.virtualhealthworker.com/meet/';
+  static const String videoCallBaseUrl = 'https://tele-health-doctor.vercel.app/meet/';
 
   static const String userQualifications = "user/qualifications";
   static const String userFamilyMember = "user/family-members";
@@ -41,6 +41,7 @@ class ApiUrl {
   static const String requestADoctor = "user/appointment-requests";
   static const String onGoingAppointments = "user/doctors/ongoing-appointments";
   static const String recentAppointments = "user/doctors/recent-appointments";
+  static const String userPayment = "user/payment";
 
   /// Patients
   static const String getPatients = "user/patients";
@@ -79,4 +80,6 @@ class ApiUrl {
   /// Notifications
   static const String getNotificationsList = "user/notifications/mobile/user";
   static const String readNotifications = "user/notifications/send";
+
+  static const String chatMessage = "user/chat-message";
 }

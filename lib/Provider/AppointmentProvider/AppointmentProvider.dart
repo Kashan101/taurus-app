@@ -1,15 +1,16 @@
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Model/AppointmentModel/BookAppointmentRequestModel.dart';
-import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
-import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
-import 'package:sep3/Screen/CHWHome/BookAvailableDoctorScreen/AppointmentSuccessfulDialog.dart';
-import 'package:sep3/Service/AppointmentService/AppointmentService.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Model/AppointmentModel/BookAppointmentRequestModel.dart';
+import 'package:taurus/Provider/HouseholdProvider/houselholdProvider.dart';
+import 'package:taurus/Provider/PatientsProvider/PatientsProvider.dart';
+import 'package:taurus/Screen/CHWHome/BookAvailableDoctorScreen/AppointmentSuccessfulDialog.dart';
+import 'package:taurus/Service/AppointmentService/AppointmentService.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../Model/AppointmentModel/DoctorOngoingAppointmentsResponseModel.dart';
@@ -27,7 +28,7 @@ class AppointmentProvider extends ChangeNotifier {
   AppointmentResponseModel? appointmentCompleteResponse;
   AppointmentResponseModel? appointmentCancelResponse;
   AppointmentResponseModel? recentSessionsResponse;
-
+  CardFieldInputDetails? cardDetails;
   // List<AppointmentData>? sortedAppointmentsSlots = [];
   bool isLoading = false;
   bool isBooking = false;

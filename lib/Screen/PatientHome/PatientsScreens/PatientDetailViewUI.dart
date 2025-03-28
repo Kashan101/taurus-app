@@ -3,17 +3,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/InformationCard/informationCard.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Model/PatientsModel/PatientDetailedResponseModel.dart';
-import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
-import 'package:sep3/Screen/PatientHome/Appointments/AppointmentsViewUI.dart';
-import 'package:sep3/Screen/PatientHome/FamilyMemberScreens/FamilyMembersListView.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/MedicalHistory/MedicalHistoryView.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/PatientProfileEditView.dart';
-import 'package:sep3/Screen/PatientHome/Prescriptions/GeneralPatientPrescriptionScreen.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/InformationCard/informationCard.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Model/PatientsModel/PatientDetailedResponseModel.dart';
+import 'package:taurus/Provider/PatientsProvider/PatientsProvider.dart';
+import 'package:taurus/Screen/PatientHome/Appointments/AppointmentsViewUI.dart';
+import 'package:taurus/Screen/PatientHome/FamilyMemberScreens/FamilyMembersListView.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/MedicalHistory/MedicalHistoryView.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/PatientProfileEditView.dart';
+import 'package:taurus/Screen/PatientHome/Prescriptions/GeneralPatientPrescriptionScreen.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Components/Buttons/CustomFillButton.dart';
 

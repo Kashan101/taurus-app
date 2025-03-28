@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/DoctorModel/AddSlotRequestModel.dart';
-import 'package:sep3/Model/DoctorModel/AddSlotResponseModel.dart';
-import 'package:sep3/Provider/DoctorProvider/AddSlotProvider.dart';
-import 'package:sep3/Service/Api/ApiCallExceptions.dart';
-import 'package:sep3/Service/Api/ApiCallFunctions.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart' as globals;
+import 'package:taurus/Model/DoctorModel/AddSlotRequestModel.dart';
+import 'package:taurus/Model/DoctorModel/AddSlotResponseModel.dart';
+import 'package:taurus/Provider/DoctorProvider/AddSlotProvider.dart';
+import 'package:taurus/Service/Api/ApiCallExceptions.dart';
+import 'package:taurus/Service/Api/ApiCallFunctions.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart' as globals;
 
 class AddSlotService {
   Future<ApiCallResponse<AddSlotResponseModel>> addDutyRoasterSlots(

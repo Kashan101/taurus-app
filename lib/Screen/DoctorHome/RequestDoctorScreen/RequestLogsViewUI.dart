@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
-import 'package:sep3/Provider/RequestLogsProvider/RequestLogsProvider.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/DoctorProvider/DoctorProvider.dart';
+import 'package:taurus/Provider/RequestLogsProvider/RequestLogsProvider.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 
 import 'RequestLogDetailView.dart';
 

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppNetworkImage/AppNetworkImage.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Screen/CHWHome/DailyTasksListView/dashboardDailyTasksWidget.dart';
-import 'package:sep3/Screen/CHWHome/KnowledgeView/knowledgeDashboardWidget.dart';
-import 'package:sep3/Screen/CHWHome/TelehealthView/telehealthDashboardWidget.dart';
-import 'package:sep3/Screen/CHWHome/VisitsView/VisitDashboardWidget.dart';
+import 'package:taurus/Components/AppNetworkImage/AppNetworkImage.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Screen/CHWHome/DailyTasksListView/dashboardDailyTasksWidget.dart';
+import 'package:taurus/Screen/CHWHome/KnowledgeView/knowledgeDashboardWidget.dart';
+import 'package:taurus/Screen/CHWHome/TelehealthView/telehealthDashboardWidget.dart';
+import 'package:taurus/Screen/CHWHome/VisitsView/VisitDashboardWidget.dart';
 
 import '../../Components/CustomAppBarWidget/DashboardHeaderWidget.dart';
 import '../../Components/SideMenu/chw_side_menu.dart';

@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Model/UserProfileModel/GetAreaResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetDistrictsResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetTehsilResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
-import 'package:sep3/Screen/ErrorScreen/ErrorScreen.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/UserProfileService/GetAreaDataService.dart';
-import 'package:sep3/Service/UserProfileService/GetCitiesService.dart';
-import 'package:sep3/Service/UserProfileService/GetCountriesService.dart';
-import 'package:sep3/Service/UserProfileService/GetDistrictsDataService.dart';
-import 'package:sep3/Service/UserProfileService/GetTehsilsDataService.dart';
-import 'package:sep3/Service/UserProfileService/GetUserQualificationsService.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Model/UserProfileModel/GetAreaResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetCountriesResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetDistrictsResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetTehsilResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
+import 'package:taurus/Screen/ErrorScreen/ErrorScreen.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/UserProfileService/GetAreaDataService.dart';
+import 'package:taurus/Service/UserProfileService/GetCitiesService.dart';
+import 'package:taurus/Service/UserProfileService/GetCountriesService.dart';
+import 'package:taurus/Service/UserProfileService/GetDistrictsDataService.dart';
+import 'package:taurus/Service/UserProfileService/GetTehsilsDataService.dart';
+import 'package:taurus/Service/UserProfileService/GetUserQualificationsService.dart';
 
 import 'UserProfileUpdate.dart';
 

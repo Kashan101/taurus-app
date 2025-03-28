@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Screen/CHWHome/TaskManagement/task_management_details_screen.dart';
+import 'package:taurus/Screen/CHWHome/TaskManagement/task_management_details_screen.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';

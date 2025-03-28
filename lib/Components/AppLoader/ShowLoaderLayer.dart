@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
 
 class ShowLoaderLayer extends StatelessWidget {
   bool startLoading;

@@ -2,17 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Buttons/CounterWidget.dart';
-import 'package:sep3/Components/Buttons/CustomFillButton.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Components/CustomExpandableTile/customExpandableTile.dart';
-import 'package:sep3/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
-import 'package:sep3/Components/CustomOutlineTextField/customTextArea.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/PrescriptionProvider/PrescriptionProvider.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/Buttons/CounterWidget.dart';
+import 'package:taurus/Components/Buttons/CustomFillButton.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Components/CustomExpandableTile/customExpandableTile.dart';
+import 'package:taurus/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
+import 'package:taurus/Components/CustomOutlineTextField/customTextArea.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/PrescriptionProvider/PrescriptionProvider.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class AddPrescriptionViewUI extends StatefulWidget {
   final int? patientId;

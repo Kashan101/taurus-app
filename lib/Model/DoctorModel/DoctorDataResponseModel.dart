@@ -59,6 +59,7 @@ class DoctorData {
   String? updatedAt;
   int? ongoingAppointmentsCount;
   String? encryptedId;
+  dynamic fee;
   String? fullName;
   String? joiningDate;
   String? nameWithArea;
@@ -75,6 +76,7 @@ class DoctorData {
       this.fName,
       this.lName,
       this.cnic,
+      this.fee,
       this.email,
       this.phoneNo,
       this.dob,
@@ -110,6 +112,7 @@ class DoctorData {
   DoctorData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     uid = json['uid'];
+    fee = json['fee'];
     parentId = json['parent_id'];
     as = json['as'];
     fName = json['f_name'];
@@ -165,6 +168,7 @@ class DoctorData {
     data['email'] = this.email;
     data['phone_no'] = this.phoneNo;
     data['dob'] = this.dob;
+    data['fee'] = this.fee;
     data['gender'] = this.gender;
     data['age'] = this.age;
     data['height'] = this.height;

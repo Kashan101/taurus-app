@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 import '../../Components/Buttons/CustomFillButton.dart';
 import '../../Components/Text/StaticLocalizeText.dart';

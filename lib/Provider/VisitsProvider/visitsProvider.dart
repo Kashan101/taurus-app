@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Model/VisitsModel/addVisitRequestModel.dart';
-import 'package:sep3/Model/VisitsModel/visitsResponseModel.dart';
-import 'package:sep3/Service/VisitsServices/visitsServices.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Model/VisitsModel/addVisitRequestModel.dart';
+import 'package:taurus/Model/VisitsModel/visitsResponseModel.dart';
+import 'package:taurus/Service/VisitsServices/visitsServices.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 import 'package:intl/intl.dart';
 
 import '../../Model/VisitsModel/visitAddResponseModel.dart';

@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/TextEditingControllerProvider/textEditingControllerProvider.dart';
+import 'package:taurus/Provider/TextEditingControllerProvider/textEditingControllerProvider.dart';
 
 import '../../../Components/CustomOutlineTextField/CustomOutlineTextField.dart';
 import '../../../Components/CustomOutlineTextField/SearchDropdownTextField.dart';

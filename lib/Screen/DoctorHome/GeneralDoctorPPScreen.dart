@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/TermsAndCondtiotonsResponseModel/TermsAndCondtiotonsResponseModel.dart';
-import 'package:sep3/Screen/DoctorHome/Drawer/doctor_pp_screen.dart';
-import 'package:sep3/Service/TermsAndConditionService/TermsAndConditionService.dart';
+import 'package:taurus/Model/TermsAndCondtiotonsResponseModel/TermsAndCondtiotonsResponseModel.dart';
+import 'package:taurus/Screen/DoctorHome/Drawer/doctor_pp_screen.dart';
+import 'package:taurus/Service/TermsAndConditionService/TermsAndConditionService.dart';
 
 import '../../Components/AppLoader/AppLoader.dart';
 import '../../Service/Api/ApiCallResponse.dart';

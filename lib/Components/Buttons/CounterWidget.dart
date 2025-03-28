@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class CounterWidget extends StatefulWidget {
   final int initialValue;

@@ -1,6 +1,6 @@
-import 'package:sep3/Model/AppointmentModel.dart';
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Model/PrescriptionModel/PrescriptionResponseModel.dart';
+import 'package:taurus/Model/AppointmentModel.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Model/PrescriptionModel/PrescriptionResponseModel.dart';
 
 class PatientDetailedResponseModel {
   bool? success;

@@ -1,8 +1,8 @@
 import 'package:chips_choice/chips_choice.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
 import 'package:intl/intl.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Model/DoctorModel/AddSlotResponseModel.dart';

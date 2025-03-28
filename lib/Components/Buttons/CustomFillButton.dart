@@ -14,6 +14,7 @@ class CustomFilledButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool isTitleUpperCase, disableButton;
   IconData? buttonIcon;
+  EdgeInsetsGeometry? padding;
   Widget? imageButtonIcon;
   FontWeight? fontWeight;
   TextStyle? style;
@@ -32,6 +33,7 @@ class CustomFilledButton extends StatelessWidget {
       this.height,
       this.buttonIconSize,
       this.textColor,
+      this.padding,
       this.buttonIconColor,
       this.textColorOpacity = 1,
       this.btnColor,
@@ -55,7 +57,7 @@ class CustomFilledButton extends StatelessWidget {
               alignment: Alignment.center,
               backgroundColor: btnColor ?? ColorConstants.appPrimaryColor,
               shadowColor: Colors.transparent,
-              padding: EdgeInsets.zero,
+              padding: padding ?? EdgeInsets.zero,
               side: BorderSide(color: borderColor ?? ColorConstants.transparent),
               elevation: 0,
               shape:

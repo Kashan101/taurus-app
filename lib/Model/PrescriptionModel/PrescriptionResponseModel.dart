@@ -1,4 +1,4 @@
-import 'package:sep3/Model/PatientsModel/PatientDetailedResponseModel.dart';
+import 'package:taurus/Model/PatientsModel/PatientDetailedResponseModel.dart';
 
 class PrescriptionsResponseModel {
   bool? success;

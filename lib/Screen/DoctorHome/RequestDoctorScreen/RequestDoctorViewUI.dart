@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Screen/DoctorHome/RequestDoctorScreen/FamilyMembersBottomSheetUI.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/DoctorProvider/DoctorProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Screen/DoctorHome/RequestDoctorScreen/FamilyMembersBottomSheetUI.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Components/Buttons/CustomFillButton.dart';
 import '../../../Components/CustomAudioWidget/customAudioWidget.dart';

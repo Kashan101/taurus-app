@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/UserMessagesProvider/userMessagesProvider.dart';
-import 'package:sep3/Screen/PatientHome/Dashboard/availableDoctorsListView.dart';
-import 'package:sep3/Service/UserMessagesServices/UserMessagesServices.dart';
+import 'package:taurus/Provider/UserMessagesProvider/userMessagesProvider.dart';
+import 'package:taurus/Screen/PatientHome/Dashboard/availableDoctorsListView.dart';
+import 'package:taurus/Service/UserMessagesServices/UserMessagesServices.dart';
 
 import '../../../../Components/CustomCards/customCard.dart';
 import '../../../../Components/Text/StaticLocalizeText.dart';

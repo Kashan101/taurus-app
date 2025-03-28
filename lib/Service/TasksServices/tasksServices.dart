@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/SubmittedTasksModel/submittedTasksResponseModel.dart';
-import 'package:sep3/Model/SubmittedTasksModel/submittedTasksSurveyResponseModel.dart';
-import 'package:sep3/Model/SurveyFormModel/surveyFormResponseModel.dart';
-import 'package:sep3/Model/TasksModel/TasksResponseModel.dart';
-import 'package:sep3/Model/genericResponseModel.dart';
-import 'package:sep3/Provider/TasksProvider/tasksProvider.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/SubmittedTasksModel/submittedTasksResponseModel.dart';
+import 'package:taurus/Model/SubmittedTasksModel/submittedTasksSurveyResponseModel.dart';
+import 'package:taurus/Model/SurveyFormModel/surveyFormResponseModel.dart';
+import 'package:taurus/Model/TasksModel/TasksResponseModel.dart';
+import 'package:taurus/Model/genericResponseModel.dart';
+import 'package:taurus/Provider/TasksProvider/tasksProvider.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Utils/Constants/ApiUrl.dart';
 import '../Api/ApiCallExceptions.dart';

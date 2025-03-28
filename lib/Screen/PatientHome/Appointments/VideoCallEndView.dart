@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Components/Buttons/CustomFillButton.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Screen/DoctorHome/DoctorFeedbackDialogUI.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/Buttons/CustomFillButton.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Screen/DoctorHome/DoctorFeedbackDialogUI.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Utils/Constants/RouteConstants.dart';
 import '../Prescriptions/AddPrescriptionViewUI.dart';

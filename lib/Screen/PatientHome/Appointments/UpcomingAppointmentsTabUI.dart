@@ -2,21 +2,23 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Components/AppNetworkImage/AppNetworkImage.dart';
-import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
-import 'package:sep3/Screen/PatientHome/Appointments/VideoCallEndView.dart';
-import 'package:sep3/Screen/VideoCalling/VideoCallScreenUI.dart';
-import 'package:sep3/Service/AppointmentService/AppointmentService.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
-import 'package:sep3/Utils/HelperFunction/AppointmentStatus.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Components/AppNetworkImage/AppNetworkImage.dart';
+import 'package:taurus/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:taurus/Provider/ChatProvider/ChatProvider.dart';
+import 'package:taurus/Screen/ChatUI/ChatUI.dart';
+import 'package:taurus/Screen/PatientHome/Appointments/VideoCallEndView.dart';
+import 'package:taurus/Screen/VideoCalling/VideoCallScreenUI.dart';
+import 'package:taurus/Service/AppointmentService/AppointmentService.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Utils/HelperFunction/AppointmentStatus.dart';
 
 import '../../../Components/Buttons/CustomFillButton.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Service/VideoCallServices/VideoCallServices.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
 import '../../../Utils/Constants/RouteConstants.dart';
-import 'package:sep3/Utils/globalvariables.dart' as globals;
+import 'package:taurus/Utils/globalvariables.dart' as globals;
 
 import '../../../Utils/globalvariables.dart';
 
@@ -265,34 +267,19 @@ class _UpcomingAppointmentsTabUIState extends State<UpcomingAppointmentsTabUI> {
                                           btnColor: const Color(0xff6fff17),
                                           fontWeight: FontWeight.w700,
                                           onPressed: () {
-                                            if (userType != 'doctor') {
-                                              selectedAppointmentDoctorId = appointmentData.doctor?.id;
-                                              selectedAppointmentId = appointmentData.id;
-                                            } else {
-                                              selectedAppointmentPatientId = appointmentData.patient?.id;
-                                            }
-                                            try {
-                                              var roomName =
-                                                  'a${appointmentData.id}d${appointmentData.doctor?.id}'
-                                                  'p${userType == 'user' ? userProfileId : appointmentData.patient?.id}';
+                                            Provider.of<ChatProvider>(context, listen: false)
+                                                .setReceiverId(appointmentData.doctor!.id!);
+
+                                            Future.delayed(Duration(milliseconds: 300), () {
                                               Navigator.of(context).push(
                                                 CupertinoPageRoute(builder: (context) {
-                                                  return VideoCallScreenUI(
-                                                    webUrl:
-                                                        '${ApiUrl.videoCallBaseUrl}$roomName${userType == 'doctor' ? "?creator_id=$userProfileId" : ''}',
+                                                  return ChatScreen(
+                                                    appointmentData: appointmentData,
+                                                    isPatient: true,
                                                   );
                                                 }),
-                                              ).then((value) {
-                                                Navigator.of(context).push(
-                                                  CupertinoPageRoute(builder: (context) {
-                                                    return VideoCallEndView();
-                                                  }),
-                                                );
-                                              });
-                                              // VideoCallServices().join(context, roomName);
-                                            } catch (e) {
-                                              print('Exception while joining:: $e');
-                                            }
+                                              );
+                                            });
                                           },
                                         ),
                                       ],

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/PatientsModel/PatientsResponseModel.dart';
-import 'package:sep3/Model/PatientsModel/RegisterPatientResponseModel.dart';
-import 'package:sep3/Model/genericResponseModel.dart';
-import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/PatientsModel/PatientsResponseModel.dart';
+import 'package:taurus/Model/PatientsModel/RegisterPatientResponseModel.dart';
+import 'package:taurus/Model/genericResponseModel.dart';
+import 'package:taurus/Provider/PatientsProvider/PatientsProvider.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Model/PatientsModel/PatientDetailedResponseModel.dart';
 import '../../Utils/Constants/ApiUrl.dart';

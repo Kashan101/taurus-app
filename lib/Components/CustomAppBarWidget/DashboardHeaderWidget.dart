@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/UserProfileModel/UserProfileResponseModel.dart';
-import 'package:sep3/Provider/NotificationsProvider/notificationsProvider.dart';
+import 'package:taurus/Model/UserProfileModel/UserProfileResponseModel.dart';
+import 'package:taurus/Provider/NotificationsProvider/notificationsProvider.dart';
 
 import '../../Service/NotificationServices/notificationServices.dart';
 import '../../Utils/Constants/AssetsConstants.dart';

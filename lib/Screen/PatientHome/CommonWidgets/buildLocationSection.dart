@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
-import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
+import 'package:taurus/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
+import 'package:taurus/Provider/LocationProvider/LocationProvider.dart';
 
 import '../../../Components/CustomOutlineTextField/SearchDropdownTextField.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';

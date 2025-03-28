@@ -1,5 +1,5 @@
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Model/PatientsModel/PatientDetailedResponseModel.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Model/PatientsModel/PatientDetailedResponseModel.dart';
 
 class VisitsResponseModel {
   bool? success;

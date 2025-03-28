@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/HealthLiteracyContentModel/HealthLiteracyContentResponseModel.dart';
-import 'package:sep3/Screen/HealthLiteracyScreen/HealthLiteracyListViewUI.dart';
-import 'package:sep3/Service/HealthLiteracyContentService/HealthLiteracyContentService.dart';
+import 'package:taurus/Model/HealthLiteracyContentModel/HealthLiteracyContentResponseModel.dart';
+import 'package:taurus/Screen/HealthLiteracyScreen/HealthLiteracyListViewUI.dart';
+import 'package:taurus/Service/HealthLiteracyContentService/HealthLiteracyContentService.dart';
 
 import '../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import '../../Components/CustomBackgroundLayer/customBackgroundLayer.dart';

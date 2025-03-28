@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
+import 'package:taurus/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
 
 import '../../Components/SideMenu/chw_tab_navigation.dart';
 import '../../Utils/Constants/ColorConstants.dart';

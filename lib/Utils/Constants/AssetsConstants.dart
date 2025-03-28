@@ -29,7 +29,15 @@ class AssetConstants {
   static String cancerIcon = "assets/images/cancerIcon.svg";
   static String diabetesIcon = "assets/images/diabetesIcon.svg";
   static String medicalTeamIcon = "assets/images/medicalTeamIcon.png";
+  static String upcomingIcon = "assets/images/upcoming.png";
+  static String chatBubbleIcon = "assets/images/chat-bubble.png";
+  static String bannerImage1 = "assets/images/bannerImage1.png";
+  static String bannerImage2 = "assets/images/bannerImage2.png";
+  static String bannerImage3 = "assets/images/bannerImage3.png";
+  static String bannerImage4 = "assets/images/bannerImage4.png";
   static String requestIcon = "assets/images/requestIcon.png";
+  static String billIcon = "assets/images/bill.png";
+  static String capsules = "assets/images/capsules.png";
   static String warningIllustration = "assets/images/warningIllustration.png";
   static String drawerHeaderBackground = "assets/images/drawerHeaderBackground.png";
   static String appLogo = "assets/images/appLogo.png";

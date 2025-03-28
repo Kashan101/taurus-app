@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class AppLoader extends StatelessWidget {
   bool showScaffold;

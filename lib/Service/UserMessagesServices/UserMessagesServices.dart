@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/UserMessagesModel/userMessageUpdateResquestModel.dart';
-import 'package:sep3/Model/genericResponseModel.dart';
-import 'package:sep3/Provider/UserMessagesProvider/userMessagesProvider.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/UserMessagesModel/userMessageUpdateResquestModel.dart';
+import 'package:taurus/Model/genericResponseModel.dart';
+import 'package:taurus/Provider/UserMessagesProvider/userMessagesProvider.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Model/UserMessagesModel/userMessagesResponseModel.dart';
 import '../../Utils/Constants/ApiUrl.dart';

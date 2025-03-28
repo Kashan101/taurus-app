@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/KnowledgeModel/KnowledgeCategoryResponseModel.dart';
-import 'package:sep3/Service/KnowledgeServices/knowledgeServices.dart';
-import 'package:sep3/Utils/Constants/AssetsConstants.dart';
+import 'package:taurus/Model/KnowledgeModel/KnowledgeCategoryResponseModel.dart';
+import 'package:taurus/Service/KnowledgeServices/knowledgeServices.dart';
+import 'package:taurus/Utils/Constants/AssetsConstants.dart';
 
 class KnowledgeProvider extends ChangeNotifier {
   KnowledgeCategoryResponseModel? _knowledgeCategoryResponseModel;

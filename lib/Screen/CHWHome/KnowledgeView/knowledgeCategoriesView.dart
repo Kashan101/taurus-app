@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/KnowledgeProvider/KnowledgeProvider.dart';
-import 'package:sep3/Screen/HealthLiteracyScreen/healthLiteracyView.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/KnowledgeProvider/KnowledgeProvider.dart';
+import 'package:taurus/Screen/HealthLiteracyScreen/healthLiteracyView.dart';
 
 import '../../../Utils/globalvariables.dart';
 import 'knowledgeCategoryCard.dart';

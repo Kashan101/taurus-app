@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppLoader/ShowLoaderLayer.dart';
-import 'package:sep3/Components/Buttons/CustomFillButton.dart';
-import 'package:sep3/Components/CustomOutlineTextField/CustomPinPutBox.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/AuthProvider/AuthProvider.dart';
-import 'package:sep3/Provider/LoadingProvider/LoadingProvider.dart';
-import 'package:sep3/Screen/Authentication/ResetPassword/ResetPasswordBottomSheet.dart';
-import 'package:sep3/Service/AuthService/VerifyOTPService.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/AppLoader/ShowLoaderLayer.dart';
+import 'package:taurus/Components/Buttons/CustomFillButton.dart';
+import 'package:taurus/Components/CustomOutlineTextField/CustomPinPutBox.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/AuthProvider/AuthProvider.dart';
+import 'package:taurus/Provider/LoadingProvider/LoadingProvider.dart';
+import 'package:taurus/Screen/Authentication/ResetPassword/ResetPasswordBottomSheet.dart';
+import 'package:taurus/Service/AuthService/VerifyOTPService.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class VerifyOTPBottomSheet extends StatefulWidget {
   const VerifyOTPBottomSheet({super.key});

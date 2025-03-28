@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Model/HealthLiteracyContentModel/HealthLiteracyContentResponseModel.dart';
-import 'package:sep3/Provider/HealthLiteracyContentProvider/HealthLiteracyContentProvider.dart';
-import 'package:sep3/Screen/HealthLiteracyScreen/HealthLiteracyContentViewUI.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Model/HealthLiteracyContentModel/HealthLiteracyContentResponseModel.dart';
+import 'package:taurus/Provider/HealthLiteracyContentProvider/HealthLiteracyContentProvider.dart';
+import 'package:taurus/Screen/HealthLiteracyScreen/HealthLiteracyContentViewUI.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../Components/AppNetworkImage/AppNetworkImage.dart';

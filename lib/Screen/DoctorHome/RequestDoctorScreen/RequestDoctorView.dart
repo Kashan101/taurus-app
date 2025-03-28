@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/DoctorModel/SpecializationsResponseModel.dart';
-import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
-import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
-import 'package:sep3/Screen/DoctorHome/RequestDoctorScreen/RequestDoctorViewUI.dart';
-import 'package:sep3/Service/DoctorService/SpecializationsService.dart';
+import 'package:taurus/Model/DoctorModel/SpecializationsResponseModel.dart';
+import 'package:taurus/Provider/HouseholdProvider/houselholdProvider.dart';
+import 'package:taurus/Provider/PatientsProvider/PatientsProvider.dart';
+import 'package:taurus/Screen/DoctorHome/RequestDoctorScreen/RequestDoctorViewUI.dart';
+import 'package:taurus/Service/DoctorService/SpecializationsService.dart';
 
 import '../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import '../../../Components/CustomBackgroundLayer/customBackgroundLayer.dart';

@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Model/SubmittedTasksModel/submittedTasksResponseModel.dart';
-import 'package:sep3/Screen/CHWHome/SubmittedTasks/submittedTasksViewUI.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Model/SubmittedTasksModel/submittedTasksResponseModel.dart';
+import 'package:taurus/Screen/CHWHome/SubmittedTasks/submittedTasksViewUI.dart';
 
 import '../../../Service/Api/ApiCallResponse.dart';
 import '../../../Service/TasksServices/tasksServices.dart';

@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/SurveyFormModel/surveyFormResponseModel.dart';
-import 'package:sep3/Model/TasksModel/TasksResponseModel.dart';
-import 'package:sep3/Model/TasksModel/surveySubmitRequestModel.dart' as request;
-import 'package:sep3/Service/TasksServices/tasksServices.dart';
-import 'package:sep3/Service/UserMessagesServices/UserMessagesServices.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/SurveyFormModel/surveyFormResponseModel.dart';
+import 'package:taurus/Model/TasksModel/TasksResponseModel.dart';
+import 'package:taurus/Model/TasksModel/surveySubmitRequestModel.dart' as request;
+import 'package:taurus/Service/TasksServices/tasksServices.dart';
+import 'package:taurus/Service/UserMessagesServices/UserMessagesServices.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Components/ShowToast/ShowToast.dart';
 import '../../Model/SubmittedTasksModel/submittedTasksResponseModel.dart';

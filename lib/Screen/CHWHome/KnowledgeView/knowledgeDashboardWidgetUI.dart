@@ -4,9 +4,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/KnowledgeProvider/KnowledgeProvider.dart';
-import 'package:sep3/Screen/CHWHome/KnowledgeView/knowledgeCategoriesView.dart';
-import 'package:sep3/Screen/CHWHome/KnowledgeView/knowledgeCategoryCard.dart';
+import 'package:taurus/Provider/KnowledgeProvider/KnowledgeProvider.dart';
+import 'package:taurus/Screen/CHWHome/KnowledgeView/knowledgeCategoriesView.dart';
+import 'package:taurus/Screen/CHWHome/KnowledgeView/knowledgeCategoryCard.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';

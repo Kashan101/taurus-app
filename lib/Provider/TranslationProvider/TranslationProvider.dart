@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/TranslationResponseModel/TranslationResponseModel.dart';
+import 'package:taurus/Model/TranslationResponseModel/TranslationResponseModel.dart';
 
 class TranslationProvider extends ChangeNotifier {
   TranslationResponseModel? translationResponseModel;

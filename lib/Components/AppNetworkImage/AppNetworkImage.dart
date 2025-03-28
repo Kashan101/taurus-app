@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Utils/Constants/AssetsConstants.dart';
-import 'package:sep3/Utils/Constants/KeysConstants.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Utils/Constants/AssetsConstants.dart';
+import 'package:taurus/Utils/Constants/KeysConstants.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget appNetworkImage(String? url, double? width, double? height, BoxFit boxFit,

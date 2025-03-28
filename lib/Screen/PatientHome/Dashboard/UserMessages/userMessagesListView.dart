@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/UserMessagesModel/userMessagesResponseModel.dart';
-import 'package:sep3/Screen/PatientHome/Dashboard/UserMessages/userMessagesListViewUI.dart';
-import 'package:sep3/Service/UserMessagesServices/UserMessagesServices.dart';
+import 'package:taurus/Model/UserMessagesModel/userMessagesResponseModel.dart';
+import 'package:taurus/Screen/PatientHome/Dashboard/UserMessages/userMessagesListViewUI.dart';
+import 'package:taurus/Service/UserMessagesServices/UserMessagesServices.dart';
 
 import '../../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import '../../../../Components/CustomBackgroundLayer/customBackgroundLayer.dart';

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/AuthModel/SendOTPRequestModel.dart';
-import 'package:sep3/Model/AuthModel/SendOTPResponseModel.dart';
-import 'package:sep3/Provider/AuthProvider/AuthProvider.dart';
-import 'package:sep3/Service/Api/ApiCallExceptions.dart';
-import 'package:sep3/Service/Api/ApiCallFunctions.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Model/AuthModel/SendOTPRequestModel.dart';
+import 'package:taurus/Model/AuthModel/SendOTPResponseModel.dart';
+import 'package:taurus/Provider/AuthProvider/AuthProvider.dart';
+import 'package:taurus/Service/Api/ApiCallExceptions.dart';
+import 'package:taurus/Service/Api/ApiCallFunctions.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
 
 class SendOTPService {
   Future<ApiCallResponse<SendOTPResponseModel>> callSendOTPService(BuildContext context) async {

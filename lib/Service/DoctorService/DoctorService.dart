@@ -1,22 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/DoctorModel/DoctorDataResponseModel.dart';
-import 'package:sep3/Model/genericResponseModel.dart';
-import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
-import 'package:sep3/Service/Api/ApiCallExceptions.dart';
-import 'package:sep3/Service/Api/ApiCallFunctions.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Model/DoctorModel/DoctorDataResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/GetDoctorRequestModel.dart';
+import 'package:taurus/Model/genericResponseModel.dart';
+import 'package:taurus/Provider/DoctorProvider/DoctorProvider.dart';
+import 'package:taurus/Service/Api/ApiCallExceptions.dart';
+import 'package:taurus/Service/Api/ApiCallFunctions.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
 
 class DoctorService {
-  Future<ApiCallResponse<DoctorDataResponseModel>> getDoctors(BuildContext context,
-      {required String prams}) async {
+  Future<ApiCallResponse<DoctorDataResponseModel>> getDoctors(
+    BuildContext context,
+  ) async {
     try {
-      var response = await Api().getRequest(ApiUrl.userDoctor + prams!, context, sendToken: true);
+      var doctorProvider = Provider.of<DoctorProvider>(context, listen: false);
+      GetDoctorRequestModel getDoctorRequest = GetDoctorRequestModel(
+          fee: doctorProvider.filterFees,
+          speciality: doctorProvider.filterSpeciality,
+          rating: doctorProvider.filterRating,
+          appointmentDate: doctorProvider.filterDate);
+      debugPrint("GetDoctorRequestModel: ${getDoctorRequest.toJson()}");
+
+      var response = await Api()
+          .getRequest(ApiUrl.userDoctor, context, sendToken: true, body: getDoctorRequest.toJson());
       debugPrint("DoctorDataResponse: $response");
       DoctorDataResponseModel responseModel = DoctorDataResponseModel.fromJson(response);
       debugPrint("DoctorDataResponseModel: ${responseModel.toJson()}");
-      var doctorProvider = Provider.of<DoctorProvider>(context, listen: false);
+
       doctorProvider.setDoctorDataResponse(responseModel);
       return ApiCallResponse.completed(responseModel);
     } on BadRequestException {

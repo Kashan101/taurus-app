@@ -2,7 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sep3/Service/HiveServices/hiveServices.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:taurus/Service/HiveServices/hiveServices.dart';
+import 'package:taurus/Utils/Constants/KeysConstants.dart';
 
 import 'Service/ConnectivityServices/connectivityServices.dart';
 import 'Service/NotificationServices/notificationServices.dart';
@@ -38,6 +40,8 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+  Stripe.publishableKey = KeysConstant.stripePublishableKey;
+  await Stripe.instance.applySettings();
   runApp(const MyApp());
   initNoInternetListener();
 }

@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:grouped_list/grouped_list.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/TasksProvider/tasksProvider.dart';
-import 'package:sep3/Screen/CHWHome/DailyTasksListView/buildSurveyCard.dart';
-import 'package:sep3/Screen/CHWHome/VisitsView/addVisitView.dart';
-import 'package:sep3/Screen/PatientHome/RegisterPatientScreens/RegisterPatientView.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Provider/TasksProvider/tasksProvider.dart';
+import 'package:taurus/Screen/CHWHome/DailyTasksListView/buildSurveyCard.dart';
+import 'package:taurus/Screen/CHWHome/VisitsView/addVisitView.dart';
+import 'package:taurus/Screen/PatientHome/RegisterPatientScreens/RegisterPatientView.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Components/CustomCards/customCard.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';

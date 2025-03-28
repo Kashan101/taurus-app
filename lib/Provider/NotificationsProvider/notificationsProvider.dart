@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/NotificationsModel/NotificationsMarkReadRequestModel.dart';
-import 'package:sep3/Model/NotificationsModel/NotificationsResponseModel.dart';
+import 'package:taurus/Model/NotificationsModel/NotificationsMarkReadRequestModel.dart';
+import 'package:taurus/Model/NotificationsModel/NotificationsResponseModel.dart';
 
 class NotificationsProvider extends ChangeNotifier {
   NotificationsResponseModel? _notificationsResponseModel;

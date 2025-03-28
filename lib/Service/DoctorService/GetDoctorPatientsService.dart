@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/DoctorModel/GetDoctorPatientResponseModel.dart';
-import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
-import 'package:sep3/Service/Api/ApiCallExceptions.dart';
-import 'package:sep3/Service/Api/ApiCallFunctions.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/SharePreferencesService/SharePreferenceService.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
-import 'package:sep3/Utils/Constants/KeysConstants.dart';
+import 'package:taurus/Model/DoctorModel/GetDoctorPatientResponseModel.dart';
+import 'package:taurus/Provider/DoctorProvider/DoctorProvider.dart';
+import 'package:taurus/Service/Api/ApiCallExceptions.dart';
+import 'package:taurus/Service/Api/ApiCallFunctions.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/SharePreferencesService/SharePreferenceService.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Utils/Constants/KeysConstants.dart';
 
 class GetDoctorPatientsService {
   Future<ApiCallResponse<GetDoctorPatientResponseModel>> callGetDoctorPatientsService(

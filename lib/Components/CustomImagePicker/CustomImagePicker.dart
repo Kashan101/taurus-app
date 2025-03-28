@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 
 import '../../Utils/Constants/AppIcons.dart';
 import '../../Utils/Constants/AssetsConstants.dart';

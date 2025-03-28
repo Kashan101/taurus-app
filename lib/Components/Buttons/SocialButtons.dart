@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Utils/Constants/AssetsConstants.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Utils/Constants/AssetsConstants.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class SocialButtons extends StatelessWidget {
   const SocialButtons({super.key});

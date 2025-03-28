@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/BottomSheet/CustomBottomSheet.dart';
-import 'package:sep3/Components/Buttons/CustomCircleButton.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Components/TextStyle/TextStyle.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Utils/Constants/AppIcons.dart';
-import 'package:sep3/Utils/Constants/AssetsConstants.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/BottomSheet/CustomBottomSheet.dart';
+import 'package:taurus/Components/Buttons/CustomCircleButton.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Components/TextStyle/TextStyle.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Utils/Constants/AppIcons.dart';
+import 'package:taurus/Utils/Constants/AssetsConstants.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class ImagePickerBottomSheet {
   imagePickerBottomSheet(BuildContext context) {

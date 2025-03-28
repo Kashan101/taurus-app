@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Screen/CHWHome/DashboardCHWScreen.dart';
-import 'package:sep3/Screen/HealthLiteracyScreen/ChatAI/ChatAIView.dart';
-import 'package:sep3/Screen/PatientHome/Appointments/AppointmentsViewUI.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/PatientsListView.dart';
-import 'package:sep3/Screen/UserProfile/UserProfile.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Screen/CHWHome/DashboardCHWScreen.dart';
+import 'package:taurus/Screen/HealthLiteracyScreen/ChatAI/ChatAIView.dart';
+import 'package:taurus/Screen/PatientHome/Appointments/AppointmentsViewUI.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/PatientsListView.dart';
+import 'package:taurus/Screen/UserProfile/UserProfile.dart';
 
 class CHWTabNavigation {
   final Widget page;

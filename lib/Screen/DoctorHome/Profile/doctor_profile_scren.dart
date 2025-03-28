@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppNetworkImage/AppNetworkImage.dart';
-import 'package:sep3/Components/Buttons/CustomFillButton.dart';
-import 'package:sep3/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:sep3/Utils/Constants/RouteConstants.dart';
+import 'package:taurus/Components/AppNetworkImage/AppNetworkImage.dart';
+import 'package:taurus/Components/Buttons/CustomFillButton.dart';
+import 'package:taurus/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/Constants/RouteConstants.dart';
 
 import '../../../Components/SideMenu/doctor_side_menu.dart';
 import '../../../Utils/Constants/AssetsConstants.dart';

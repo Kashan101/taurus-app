@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/CustomAudioWidget/customAudioWidget.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/CustomAudioWidget/customAudioWidget.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/DoctorProvider/DoctorProvider.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 import '../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import '../../../Components/CustomBackgroundLayer/customBackgroundLayer.dart';

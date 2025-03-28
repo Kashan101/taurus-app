@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Model/AppointmentModel.dart';
-import 'package:sep3/Screen/PatientHome/Appointments/CancelledAppointmentsTabUI.dart';
-import 'package:sep3/Screen/PatientHome/Appointments/CompletedAppointmentsTabUI.dart';
-import 'package:sep3/Screen/PatientHome/Appointments/UpcomingAppointmentsTabUI.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Model/AppointmentModel.dart';
+import 'package:taurus/Screen/PatientHome/Appointments/CancelledAppointmentsTabUI.dart';
+import 'package:taurus/Screen/PatientHome/Appointments/CompletedAppointmentsTabUI.dart';
+import 'package:taurus/Screen/PatientHome/Appointments/UpcomingAppointmentsTabUI.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Components/SideMenu/chw_side_menu.dart';
 import '../../../Components/SideMenu/patient_side_menu.dart';

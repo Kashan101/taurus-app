@@ -3,18 +3,18 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Provider/AuthProvider/AuthProvider.dart';
-import 'package:sep3/Service/Api/ApiCallExceptions.dart';
-import 'package:sep3/Service/SharePreferencesService/SharePreferenceService.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
-import 'package:sep3/Utils/Constants/KeysConstants.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Provider/AuthProvider/AuthProvider.dart';
+import 'package:taurus/Service/Api/ApiCallExceptions.dart';
+import 'package:taurus/Service/SharePreferencesService/SharePreferenceService.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Utils/Constants/KeysConstants.dart';
 
 class Api {
   final Dio _dio = Dio();
 
   Future<dynamic> getRequest(String apiEndPoint, BuildContext context,
-      {bool sendToken = false, int? index}) async {
+      {bool sendToken = false, dynamic body}) async {
     // dioInterceptors(sendToken: sendToken);
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: $apiURLAddress");
@@ -31,7 +31,8 @@ class Api {
                     }
                   : {
                       "accept": "application/json",
-                    }));
+                    }),
+          data: jsonEncode(body));
       responseJson = _returnListResponse(context, response);
       return responseJson;
     } on DioException catch (e) {

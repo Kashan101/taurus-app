@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart';
-import 'package:sep3/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/MedicalHistory/addMedicalHistory.dart';
-import 'package:sep3/Service/MedicalHistoryService/MedicalHistoryService.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart';
+import 'package:taurus/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/MedicalHistory/addMedicalHistory.dart';
+import 'package:taurus/Service/MedicalHistoryService/MedicalHistoryService.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import '../../../../Components/CustomBackgroundLayer/customBackgroundLayer.dart';

@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/TasksProvider/tasksProvider.dart';
-import 'package:sep3/Screen/CHWHome/SubmittedTasks/SubmittedTasksDetailView.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/TasksProvider/tasksProvider.dart';
+import 'package:taurus/Screen/CHWHome/SubmittedTasks/SubmittedTasksDetailView.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 
 class SubmittedTasksViewUI extends StatefulWidget {
   const SubmittedTasksViewUI({super.key});

@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Service/FamilyMemberServices/FamilyMembersService.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Service/FamilyMemberServices/FamilyMembersService.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Model/HouseholdModel/householdResponseModel.dart';
 import '../../../Model/UserProfileModel/FamilyMembersResponseModel.dart';

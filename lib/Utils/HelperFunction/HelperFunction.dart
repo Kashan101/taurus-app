@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:intl/intl.dart';
 import 'package:native_exif/native_exif.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Model/DoctorModel/AddSlotRequestModel.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Model/DoctorModel/AddSlotRequestModel.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 import '../../Components/SideMenu/chw_side_menu.dart';
 import '../../Components/SideMenu/doctor_side_menu.dart';

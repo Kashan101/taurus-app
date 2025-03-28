@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/AppointmentModel.dart';
+import 'package:taurus/Model/AppointmentModel.dart';
 
 import '../../../Components/CustomOutlineTextField/CustomOutlineTextField.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';

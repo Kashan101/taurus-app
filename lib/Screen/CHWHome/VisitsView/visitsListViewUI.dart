@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:grouped_list/grouped_list.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Provider/VisitsProvider/visitsProvider.dart';
-import 'package:sep3/Screen/CHWHome/VisitsView/visitDetailView.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Provider/VisitsProvider/visitsProvider.dart';
+import 'package:taurus/Screen/CHWHome/VisitsView/visitDetailView.dart';
 
 import '../../../Components/Buttons/CustomFillButton.dart';
 import '../../../Components/CustomOutlineTextField/CustomOutlineTextField.dart';

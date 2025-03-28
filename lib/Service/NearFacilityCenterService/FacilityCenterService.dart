@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/NearByFacilityResponseModel/NearByFacilityResponseModel.dart';
-import 'package:sep3/Provider/NearFacilityProvider/NearFacilityCenterProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Model/NearByFacilityResponseModel/NearByFacilityResponseModel.dart';
+import 'package:taurus/Provider/NearFacilityProvider/NearFacilityCenterProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
 
 import '../../Utils/Constants/ApiUrl.dart';
 import '../Api/ApiCallExceptions.dart';

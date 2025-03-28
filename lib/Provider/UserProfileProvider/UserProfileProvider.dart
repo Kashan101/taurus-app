@@ -4,15 +4,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/DailyActivityModel/DailyActivityResponseModel.dart';
-import 'package:sep3/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/FamilyMembersResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/UserProfileResponseModel.dart';
-import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
-import 'package:sep3/Service/UserProfileService/GetAreaDataService.dart';
-import 'package:sep3/Service/UserProfileService/GetTehsilsDataService.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Model/DailyActivityModel/DailyActivityResponseModel.dart';
+import 'package:taurus/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/FamilyMembersResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/UserProfileResponseModel.dart';
+import 'package:taurus/Provider/LocationProvider/LocationProvider.dart';
+import 'package:taurus/Service/UserProfileService/GetAreaDataService.dart';
+import 'package:taurus/Service/UserProfileService/GetTehsilsDataService.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 
 class UserProfileProvider extends ChangeNotifier {
   UserProfileResponseModel? userProfileResponse;
@@ -115,6 +115,9 @@ class UserProfileProvider extends ChangeNotifier {
       weight = profileData?.weight;
       bloodGroup = profileData?.bloodGroup;
       maritalStatus = profileData?.maritalStatus;
+      country = profileData?.country;
+      city = profileData?.city;
+      state = profileData?.state;
       locationProvider.setDistrictTehsilAndAreaId(context, value: profileData?.cityId, type: "c");
       locationProvider.setDistrictTehsilAndAreaId(context, value: profileData?.state, type: "s");
       locationProvider.setDistrictTehsilAndAreaId(context, value: profileData?.country, type: "m");

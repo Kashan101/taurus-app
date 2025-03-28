@@ -2,12 +2,12 @@ import 'dart:collection';
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Model/DoctorModel/GetDoctorSlotResponseModel.dart';
-import 'package:sep3/Screen/DoctorHome/DutyRoasterScreen/DutyRoasterDetailView.dart';
-import 'package:sep3/Service/AddSlotServices/AddSlotServices.dart';
-import 'package:sep3/Service/AddSlotServices/GetDoctorSlotService.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Model/DoctorModel/GetDoctorSlotResponseModel.dart';
+import 'package:taurus/Screen/DoctorHome/DutyRoasterScreen/DutyRoasterDetailView.dart';
+import 'package:taurus/Service/AddSlotServices/AddSlotServices.dart';
+import 'package:taurus/Service/AddSlotServices/GetDoctorSlotService.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../Model/DoctorModel/AddSlotRequestModel.dart';

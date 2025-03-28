@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Model/AppointmentModel/DoctorOngoingAppointmentsResponseModel.dart';
-import 'package:sep3/Model/DoctorModel/DoctorDataResponseModel.dart';
-import 'package:sep3/Model/DoctorModel/GetDoctorPatientResponseModel.dart';
-import 'package:sep3/Model/DoctorModel/GetDoctorSlotResponseModel.dart';
-import 'package:sep3/Model/HealthLiteracyContentModel/HealthLiteracyContentResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/UserProfileResponseModel.dart';
-import 'package:sep3/Screen/DoctorHome/doctor_home_screen.dart';
-import 'package:sep3/Screen/ErrorScreen/ErrorScreen.dart';
-import 'package:sep3/Service/AddSlotServices/GetDoctorSlotService.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/AppointmentService/AppointmentService.dart';
-import 'package:sep3/Service/DoctorService/DoctorService.dart';
-import 'package:sep3/Service/DoctorService/GetDoctorPatientsService.dart';
-import 'package:sep3/Service/HealthLiteracyContentService/HealthLiteracyContentService.dart';
-import 'package:sep3/Service/UserProfileService/GetUserProfileService.dart';
-import 'package:sep3/Utils/HelperFunction/AppointmentStatus.dart';
-import 'package:sep3/Utils/globalvariables.dart' as globals;
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Model/AppointmentModel/DoctorOngoingAppointmentsResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/DoctorDataResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/GetDoctorPatientResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/GetDoctorSlotResponseModel.dart';
+import 'package:taurus/Model/HealthLiteracyContentModel/HealthLiteracyContentResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/UserProfileResponseModel.dart';
+import 'package:taurus/Screen/DoctorHome/doctor_home_screen.dart';
+import 'package:taurus/Screen/ErrorScreen/ErrorScreen.dart';
+import 'package:taurus/Service/AddSlotServices/GetDoctorSlotService.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/AppointmentService/AppointmentService.dart';
+import 'package:taurus/Service/DoctorService/DoctorService.dart';
+import 'package:taurus/Service/DoctorService/GetDoctorPatientsService.dart';
+import 'package:taurus/Service/HealthLiteracyContentService/HealthLiteracyContentService.dart';
+import 'package:taurus/Service/UserProfileService/GetUserProfileService.dart';
+import 'package:taurus/Utils/HelperFunction/AppointmentStatus.dart';
+import 'package:taurus/Utils/globalvariables.dart' as globals;
 
 class GeneralDoctorHomePage extends StatefulWidget {
   var data;
@@ -42,7 +42,7 @@ class _GeneralDoctorHomePageState extends State<GeneralDoctorHomePage> {
     _userProfileResponseModel = GetUserProfileService().callGetUserProfileService(context);
     _getDoctorPatientResponse = GetDoctorPatientsService().callGetDoctorPatientsService(context);
     _getDoctorSlotResponse = GetDoctorSlotService().callGetDoctorSlotService(context);
-    _getDoctorDataResponse = DoctorService().getDoctors(context, prams: "?is_available=true");
+    _getDoctorDataResponse = DoctorService().getDoctors(context);
     _getRecentSessions = AppointmentService().getAppointments(context,
         prams: "?doctor_id=${globals.userProfileId}&status=${AppointmentStatus.Completed.name}",
         getRecentSessions: true);
@@ -60,7 +60,7 @@ class _GeneralDoctorHomePageState extends State<GeneralDoctorHomePage> {
       _userProfileResponseModel = GetUserProfileService().callGetUserProfileService(context);
       _getDoctorPatientResponse = GetDoctorPatientsService().callGetDoctorPatientsService(context);
       _getDoctorSlotResponse = GetDoctorSlotService().callGetDoctorSlotService(context);
-      _getDoctorDataResponse = DoctorService().getDoctors(context, prams: "?is_available=true");
+      _getDoctorDataResponse = DoctorService().getDoctors(context);
       _getRecentSessions = AppointmentService().getAppointments(context,
           prams: "?doctor_id=${globals.userProfileId}&status=${AppointmentStatus.Completed.name}",
           getCompleteAppointment: true);

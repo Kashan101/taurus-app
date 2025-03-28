@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/RequestModel/RequestLogResponseModel.dart';
-import 'package:sep3/Provider/RequestLogsProvider/RequestLogsProvider.dart';
+import 'package:taurus/Model/RequestModel/RequestLogResponseModel.dart';
+import 'package:taurus/Provider/RequestLogsProvider/RequestLogsProvider.dart';
 
 import '../../Utils/Constants/ApiUrl.dart';
 import '../Api/ApiCallExceptions.dart';

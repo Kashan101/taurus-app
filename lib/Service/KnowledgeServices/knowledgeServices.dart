@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/KnowledgeModel/KnowledgeByAIResponseModel.dart';
-import 'package:sep3/Model/KnowledgeModel/KnowledgeCategoryResponseModel.dart';
-import 'package:sep3/Provider/KnowledgeProvider/KnowledgeProvider.dart';
+import 'package:taurus/Model/KnowledgeModel/KnowledgeByAIResponseModel.dart';
+import 'package:taurus/Model/KnowledgeModel/KnowledgeCategoryResponseModel.dart';
+import 'package:taurus/Provider/KnowledgeProvider/KnowledgeProvider.dart';
 
 import '../../Utils/Constants/ApiUrl.dart';
 import '../Api/ApiCallExceptions.dart';

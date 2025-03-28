@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Model/DoctorModel/DoctorDataResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/UserProfileResponseModel.dart';
-import 'package:sep3/Screen/ErrorScreen/ErrorScreen.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/DoctorService/DoctorService.dart';
-import 'package:sep3/Service/UserProfileService/GetUserProfileService.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Model/DoctorModel/DoctorDataResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/UserProfileResponseModel.dart';
+import 'package:taurus/Screen/ErrorScreen/ErrorScreen.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/DoctorService/DoctorService.dart';
+import 'package:taurus/Service/UserProfileService/GetUserProfileService.dart';
 
 import 'chw_home_screen.dart';
 
@@ -23,14 +23,14 @@ class _GeneralCHWHomePageState extends State<GeneralCHWHomePage> {
   void initState() {
     super.initState();
     _userProfileResponseModel = GetUserProfileService().callGetUserProfileService(context);
-    _getDoctorsList = DoctorService().getDoctors(context, prams: "");
+    _getDoctorsList = DoctorService().getDoctors(context);
     apisList = Future.wait([_userProfileResponseModel!, _getDoctorsList!]);
   }
 
   Future _handleRefresh() async {
     setState(() {
       _userProfileResponseModel = GetUserProfileService().callGetUserProfileService(context);
-      _getDoctorsList = DoctorService().getDoctors(context, prams: "");
+      _getDoctorsList = DoctorService().getDoctors(context);
       apisList = Future.wait([_userProfileResponseModel!, _getDoctorsList!]);
       apisList = Future.wait([_userProfileResponseModel!]);
     });

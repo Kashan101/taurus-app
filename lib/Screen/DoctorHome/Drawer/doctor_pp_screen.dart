@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/TermsAndConditionsProvider/TermsAndConditionsProvider.dart';
-import 'package:sep3/Service/TermsAndConditionService/TermsAndConditionService.dart';
+import 'package:taurus/Provider/TermsAndConditionsProvider/TermsAndConditionsProvider.dart';
+import 'package:taurus/Service/TermsAndConditionService/TermsAndConditionService.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';

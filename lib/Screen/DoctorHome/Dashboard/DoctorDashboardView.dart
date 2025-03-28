@@ -2,12 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppNetworkImage/AppNetworkImage.dart';
-import 'package:sep3/Components/CustomAppBarWidget/DashboardHeaderWidget.dart';
-import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
-import 'package:sep3/Provider/HealthLiteracyContentProvider/HealthLiteracyContentProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Screen/DoctorHome/Dashboard/OngoingAppointmentsDashboardWidget/OngoingAppointmentsDashboardWidgetView.dart';
+import 'package:taurus/Components/AppNetworkImage/AppNetworkImage.dart';
+import 'package:taurus/Components/CustomAppBarWidget/DashboardHeaderWidget.dart';
+import 'package:taurus/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:taurus/Provider/HealthLiteracyContentProvider/HealthLiteracyContentProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Screen/DoctorHome/Dashboard/OngoingAppointmentsDashboardWidget/OngoingAppointmentsDashboardWidgetView.dart';
 
 import '../../../Components/SideMenu/doctor_side_menu.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';

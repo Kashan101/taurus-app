@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Model/PrescriptionModel/PrescriptionAddRequestModel.dart' as add;
-import 'package:sep3/Model/PrescriptionModel/PrescriptionResponseModel.dart';
-import 'package:sep3/Service/PrescriptionService/PrescriptionService.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Model/PrescriptionModel/PrescriptionAddRequestModel.dart' as add;
+import 'package:taurus/Model/PrescriptionModel/PrescriptionResponseModel.dart';
+import 'package:taurus/Service/PrescriptionService/PrescriptionService.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 class PrescriptionProvider extends ChangeNotifier {
   PrescriptionsResponseModel? prescriptionResponse;

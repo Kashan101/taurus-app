@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/TermsAndCondtiotonsResponseModel/TermsAndCondtiotonsResponseModel.dart';
+import 'package:taurus/Model/TermsAndCondtiotonsResponseModel/TermsAndCondtiotonsResponseModel.dart';
 
 class TermsAndConditionsProvider extends ChangeNotifier {
   TermsAndConditionsResponseModel? termsAndConditionsResponseModel;

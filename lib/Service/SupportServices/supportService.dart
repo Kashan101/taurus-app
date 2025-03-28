@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/genericResponseModel.dart';
+import 'package:taurus/Model/genericResponseModel.dart';
 
 import '../../Utils/Constants/ApiUrl.dart';
 import '../Api/ApiCallExceptions.dart';

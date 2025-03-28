@@ -1,4 +1,4 @@
-import 'package:sep3/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart' as report;
+import 'package:taurus/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart' as report;
 
 import '../UserMessagesModel/userMessagesResponseModel.dart';
 

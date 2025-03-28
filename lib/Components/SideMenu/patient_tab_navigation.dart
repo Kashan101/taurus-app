@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Screen/PatientHome/Dashboard/patient_dashboard_screen.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/PatientDetailView.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Screen/PatientHome/Dashboard/patient_dashboard_screen.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/PatientDetailView.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 import '../../Screen/HealthLiteracyScreen/ChatAI/ChatAIView.dart';
 import '../../Screen/PatientHome/Appointments/AppointmentsViewUI.dart';
 

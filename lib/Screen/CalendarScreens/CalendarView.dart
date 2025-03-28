@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Screen/CalendarScreens/CalendarViewUI.dart';
-import 'package:sep3/Service/AppointmentService/AppointmentService.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Screen/CalendarScreens/CalendarViewUI.dart';
+import 'package:taurus/Service/AppointmentService/AppointmentService.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Service/Api/ApiCallResponse.dart';
 

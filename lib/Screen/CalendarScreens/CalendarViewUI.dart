@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
-import 'package:sep3/Screen/CalendarScreens/CalendarLogDetailView.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:taurus/Screen/CalendarScreens/CalendarLogDetailView.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalendarViewUI extends StatefulWidget {

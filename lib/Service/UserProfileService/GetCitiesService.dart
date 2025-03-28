@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetDistrictsResponseModel.dart';
-import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Service/Api/ApiCallExceptions.dart';
-import 'package:sep3/Service/Api/ApiCallFunctions.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetCountriesResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetDistrictsResponseModel.dart';
+import 'package:taurus/Provider/LocationProvider/LocationProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Service/Api/ApiCallExceptions.dart';
+import 'package:taurus/Service/Api/ApiCallFunctions.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
 
 class GetCitiesService {
   Future<ApiCallResponse<GetCitiesResponseModel>> callGetCitiesService(

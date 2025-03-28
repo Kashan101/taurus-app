@@ -1,19 +1,22 @@
+import 'dart:developer';
+
 import 'package:chips_choice/chips_choice.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_stripe/flutter_stripe.dart' as stripe;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Buttons/CustomFillButton.dart';
-import 'package:sep3/Components/TableCalenderWidget/CustomTableCalenderWidget.dart';
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
-import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
-import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/Buttons/CustomFillButton.dart';
+import 'package:taurus/Components/TableCalenderWidget/CustomTableCalenderWidget.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Provider/DoctorProvider/DoctorProvider.dart';
+import 'package:taurus/Provider/HouseholdProvider/houselholdProvider.dart';
+import 'package:taurus/Provider/PatientsProvider/PatientsProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Service/PaymentService/PaymentService.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Components/AppNetworkImage/AppNetworkImage.dart';
 import '../../../Components/CustomOutlineTextField/SearchDropdownTextField.dart';
@@ -132,6 +135,10 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
               ),
               _buildDateAndTimeSection(doctorData, appointmentProvider),
               SizedBox(
+                height: 12.sp,
+              ),
+              _paymentForm(appointmentProvider),
+              SizedBox(
                 height: 24.sp,
               ),
               appointmentProvider.isBooking
@@ -147,21 +154,29 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
                           if (appointmentProvider.selectedAppointmentId != null) {
-                            var patientId = userType == 'user'
-                                ? patientsProvider.selectedFamilyMemberId != -1
-                                    ? patientsProvider.selectedFamilyMemberId
-                                    : userProfileId!
-                                : patientsProvider.selectedPatientId!;
+                            appointmentProvider.setBooking = true;
+                            _generateToken(doctorData, appointmentProvider, userProfileProvider)
+                                .then((value) {
+                              appointmentProvider.setBooking = false;
 
-                            userType == 'user' || !appointmentProvider.isFromVisit
-                                ? appointmentProvider.bookAppointment(context,
-                                    doctorId: widget.doctorId!,
-                                    patientId: patientId!,
-                                    status: AppointmentStatus.Booked.name)
-                                : appointmentProvider.bookAppointmentWithVisit(context,
-                                    doctorId: widget.doctorId!,
-                                    patientId: patientId!,
-                                    status: AppointmentStatus.Booked.name);
+                              if (value) {
+                                var patientId = userType == 'user'
+                                    ? patientsProvider.selectedFamilyMemberId != -1
+                                        ? patientsProvider.selectedFamilyMemberId
+                                        : userProfileId!
+                                    : patientsProvider.selectedPatientId!;
+
+                                userType == 'user' || !appointmentProvider.isFromVisit
+                                    ? appointmentProvider.bookAppointment(context,
+                                        doctorId: widget.doctorId!,
+                                        patientId: patientId!,
+                                        status: AppointmentStatus.Booked.name)
+                                    : appointmentProvider.bookAppointmentWithVisit(context,
+                                        doctorId: widget.doctorId!,
+                                        patientId: patientId!,
+                                        status: AppointmentStatus.Booked.name);
+                              }
+                            });
                           } else {
                             ShowToast().showToast(context, "Please select appointment time", error: true);
                           }
@@ -299,7 +314,18 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
                             ),
                           );
                         },
-                      )
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(2.0),
+                        child: StaticLocalizedText(
+                          maxLines: 1,
+                          "Price: ${doctorData.fee ?? 0}\$",
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w400,
+                          overflow: TextOverflow.ellipsis,
+                          fontColor: ColorConstants.blackColor,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -377,7 +403,7 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         StaticLocalizedText(
-                          "${doctorData.ongoingAppointmentsCount}",
+                          "${doctorData.ongoingAppointmentsCount ?? 0}",
                           fontWeight: FontWeight.w500,
                           fontColor: ColorConstants.blackColor,
                           maxLines: 1,
@@ -550,6 +576,21 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
     );
   }
 
+  Widget _paymentForm(AppointmentProvider appointmentProvider) {
+    return stripe.CardFormField(
+      enablePostalCode: true,
+      // style: stripe.CardFormStyle(
+      //     backgroundColor: Colors.blue,
+      //     placeholderColor: Colors.black,
+      //     textColor: Colors.black,
+      //     // borderColor: Colors.transparent,
+      //     borderWidth: 1),
+      onCardChanged: (value) {
+        appointmentProvider.cardDetails = value;
+      },
+    );
+  }
+
   bool checkIfSlotTimeIsValid(AppointmentData appointmentData) {
     var date = DateFormat('d MMM yyyy').parse(appointmentData.date!).toString().split(' ').first;
     var time = appointmentData.eTime!;
@@ -558,6 +599,49 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
     if (endTime.isAfter(DateTime.now())) {
       return true;
     } else {
+      return false;
+    }
+  }
+
+  Future<bool> _generateToken(ddr.DoctorData? doctorData, AppointmentProvider appointmentProvider,
+      UserProfileProvider userProfileProvider) async {
+    if (appointmentProvider.cardDetails == null || !appointmentProvider.cardDetails!.complete) {
+      print("Invalid or incomplete card details.");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Please complete the card details.")),
+      );
+      return false;
+    }
+    try {
+      final token = await stripe.Stripe.instance.createToken(
+        stripe.CreateTokenParams.card(
+          params: stripe.CardTokenParams(
+            name: userProfileProvider.fullNameController.text,
+            address: stripe.Address(
+              city: userProfileProvider.city ?? "",
+              country: userProfileProvider.country ?? "",
+              line1: '',
+              line2: '',
+              postalCode: appointmentProvider.cardDetails!.postalCode ?? "",
+              state: userProfileProvider.state ?? "",
+            ),
+          ),
+        ),
+      );
+      StripePaymentService().callStripePaymentService(
+        context,
+        doctorId: widget.doctorId!,
+        fee: int.parse("${doctorData?.fee}"),
+        appointmentId: appointmentProvider.selectedAppointmentId!,
+        token: token.id,
+      );
+      return true;
+    } catch (error, s) {
+      log("Error fetching menu, ${error.toString()}", stackTrace: s);
+      print("Error generating token: $error");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Error generating token: $error")),
+      );
       return false;
     }
   }

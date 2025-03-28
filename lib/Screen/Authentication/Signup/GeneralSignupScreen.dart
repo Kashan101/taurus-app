@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Model/InterestsModel/InterestsResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetDistrictsResponseModel.dart';
-import 'package:sep3/Screen/Authentication/Signup/SignupScreen.dart';
-import 'package:sep3/Screen/ErrorScreen/ErrorScreen.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/InterestServices/InterestServices.dart';
-import 'package:sep3/Service/UserProfileService/GetDistrictsDataService.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Model/InterestsModel/InterestsResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetDistrictsResponseModel.dart';
+import 'package:taurus/Screen/Authentication/Signup/SignupScreen.dart';
+import 'package:taurus/Screen/ErrorScreen/ErrorScreen.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/InterestServices/InterestServices.dart';
+import 'package:taurus/Service/UserProfileService/GetDistrictsDataService.dart';
 
 import '../../../Provider/AuthProvider/AuthProvider.dart';
 

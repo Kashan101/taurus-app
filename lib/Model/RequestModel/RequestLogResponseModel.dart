@@ -1,5 +1,5 @@
-import 'package:sep3/Model/PatientsModel/PatientDetailedResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/CreateAndUpdateUserProfileResponseModel.dart';
+import 'package:taurus/Model/PatientsModel/PatientDetailedResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/CreateAndUpdateUserProfileResponseModel.dart';
 
 class RequestLogsResponseModel {
   bool? success;

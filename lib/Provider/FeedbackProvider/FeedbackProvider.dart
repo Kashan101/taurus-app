@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/FeedbackResponseModel/FeedbackResponseModel.dart';
+import 'package:taurus/Model/FeedbackResponseModel/FeedbackResponseModel.dart';
 
 class FeedbackProvider extends ChangeNotifier {
   FeedbackResponseModel? feedbackResponseModel;

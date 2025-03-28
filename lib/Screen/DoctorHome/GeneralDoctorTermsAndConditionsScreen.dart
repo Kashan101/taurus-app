@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Screen/DoctorHome/Drawer/doctor_t_n_c_screen.dart';
+import 'package:taurus/Screen/DoctorHome/Drawer/doctor_t_n_c_screen.dart';
 
 import '../../Components/AppLoader/AppLoader.dart';
 import '../../Model/TermsAndCondtiotonsResponseModel/TermsAndCondtiotonsResponseModel.dart';

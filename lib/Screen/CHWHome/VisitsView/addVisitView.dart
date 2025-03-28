@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/PatientsModel/PatientsResponseModel.dart';
-import 'package:sep3/Model/TasksModel/TasksResponseModel.dart';
-import 'package:sep3/Provider/VisitsProvider/visitsProvider.dart';
-import 'package:sep3/Service/PatientServices/PatientServices.dart';
-import 'package:sep3/Service/TasksServices/tasksServices.dart';
+import 'package:taurus/Model/PatientsModel/PatientsResponseModel.dart';
+import 'package:taurus/Model/TasksModel/TasksResponseModel.dart';
+import 'package:taurus/Provider/VisitsProvider/visitsProvider.dart';
+import 'package:taurus/Service/PatientServices/PatientServices.dart';
+import 'package:taurus/Service/TasksServices/tasksServices.dart';
 
 import '../../../Components/Buttons/customBackButton.dart';
 import '../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';

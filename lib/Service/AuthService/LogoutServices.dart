@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/AuthModel/LogoutRequestModel.dart';
-import 'package:sep3/Model/genericResponseModel.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/AuthModel/LogoutRequestModel.dart';
+import 'package:taurus/Model/genericResponseModel.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Utils/Constants/ApiUrl.dart';
 import '../Api/ApiCallExceptions.dart';

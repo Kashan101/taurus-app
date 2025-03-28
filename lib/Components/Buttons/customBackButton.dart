@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Utils/Constants/AssetsConstants.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/Constants/AssetsConstants.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 import 'package:websafe_svg/websafe_svg.dart';
 
 class CustomBackButton extends StatelessWidget {

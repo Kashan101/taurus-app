@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/DoctorModel/DoctorDataResponseModel.dart';
-import 'package:sep3/Model/DoctorModel/DoctorRequestModel.dart';
-import 'package:sep3/Model/DoctorModel/GetDoctorPatientResponseModel.dart';
-import 'package:sep3/Model/DoctorModel/SpecializationsResponseModel.dart';
-import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
-import 'package:sep3/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
-import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
-import 'package:sep3/Service/DoctorService/DoctorService.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/DoctorModel/DoctorDataResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/DoctorRequestModel.dart';
+import 'package:taurus/Model/DoctorModel/GetDoctorPatientResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/SpecializationsResponseModel.dart';
+import 'package:taurus/Provider/HouseholdProvider/houselholdProvider.dart';
+import 'package:taurus/Provider/LoadingProvider/LoadingProvider.dart';
+import 'package:taurus/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
+import 'package:taurus/Provider/PatientsProvider/PatientsProvider.dart';
+import 'package:taurus/Service/DoctorService/DoctorService.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Components/ShowToast/ShowToast.dart';
 
@@ -16,6 +17,11 @@ class DoctorProvider extends ChangeNotifier {
   DoctorDataResponseModel? doctorDataResponse;
   GetDoctorPatientResponseModel? getDoctorPatientResponse;
   SpecializationsResponseModel? specializationsResponse;
+
+  String? filterSpeciality;
+  int? filterFees;
+  String? filterRating;
+  String? filterDate;
 
   setDoctorDataResponse(DoctorDataResponseModel response) {
     doctorDataResponse = response;
@@ -44,6 +50,35 @@ class DoctorProvider extends ChangeNotifier {
 
   setEmergency() {
     isEmergency = !isEmergency;
+    notifyListeners();
+  }
+
+  setFilterValue(context, dynamic value, String type) {
+    if (type == "s") {
+      filterSpeciality = value;
+    } else if (type == "f") {
+      filterFees = value;
+    } else if (type == "r") {
+      filterRating = value;
+    } else if (type == "d") {
+      filterDate = value;
+    }
+    Provider.of<LoadingProvider>(context, listen: false).setLoading(true);
+    DoctorService().getDoctors(context).then((value) {
+      Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+    });
+    notifyListeners();
+  }
+
+  resetFilter(context) {
+    filterDate = null;
+    filterRating = null;
+    filterSpeciality = null;
+    filterFees = null;
+    Provider.of<LoadingProvider>(context, listen: false).setLoading(true);
+    DoctorService().getDoctors(context).then((value) {
+      Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+    });
     notifyListeners();
   }
 

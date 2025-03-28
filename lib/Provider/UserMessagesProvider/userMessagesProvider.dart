@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/UserMessagesModel/userMessagesResponseModel.dart';
+import 'package:taurus/Model/UserMessagesModel/userMessagesResponseModel.dart';
 
 class UserMessagesProvider extends ChangeNotifier {
   UserMessagesResponseModel? _userMessagesResponseModel;

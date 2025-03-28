@@ -4,8 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/NotificationsProvider/notificationsProvider.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Provider/NotificationsProvider/notificationsProvider.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 
 import '../../Components/Text/StaticLocalizeText.dart';
 import '../../Utils/Constants/ColorConstants.dart';

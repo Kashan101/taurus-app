@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/InterestsModel/InterestsResponseModel.dart';
+import 'package:taurus/Model/InterestsModel/InterestsResponseModel.dart';
 
 class InterestsProvider extends ChangeNotifier {
   InterestsResponseModel? _interestsResponseModel;

@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/RequestModel/RequestLogResponseModel.dart';
+import 'package:taurus/Model/RequestModel/RequestLogResponseModel.dart';
 
 class RequestLogsProvider extends ChangeNotifier {
   RequestLogsResponseModel? _requestLogsResponseModel;

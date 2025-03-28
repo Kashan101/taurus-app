@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Screen/DoctorHome/Dashboard/OngoingAppointmentsDashboardWidget/ongoingAppointmentsDashboardWidgetViewUI.dart';
-import 'package:sep3/Utils/HelperFunction/AppointmentStatus.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Screen/DoctorHome/Dashboard/OngoingAppointmentsDashboardWidget/ongoingAppointmentsDashboardWidgetViewUI.dart';
+import 'package:taurus/Utils/HelperFunction/AppointmentStatus.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../../Model/AppointmentModel/DoctorOngoingAppointmentsResponseModel.dart';
 import '../../../../Service/Api/ApiCallResponse.dart';

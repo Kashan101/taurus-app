@@ -1,4 +1,4 @@
-import 'package:sep3/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart';
+import 'package:taurus/Model/MedicalHistoryModel/MedicalHistoryResponseModel.dart';
 
 class KnowledgeCategoryResponseModel {
   bool? success;

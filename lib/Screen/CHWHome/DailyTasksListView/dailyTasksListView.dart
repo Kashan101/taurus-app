@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Screen/CHWHome/DailyTasksListView/dailyTasksListViewUI.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Screen/CHWHome/DailyTasksListView/dailyTasksListViewUI.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Components/Buttons/customBackButton.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';

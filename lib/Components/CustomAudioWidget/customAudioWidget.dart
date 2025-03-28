@@ -9,11 +9,11 @@ import 'package:permission_handler/permission_handler.dart';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/AudioPlayerProvider/audioPlayerProvider.dart';
-import 'package:sep3/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/AudioPlayerProvider/audioPlayerProvider.dart';
+import 'package:taurus/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class CustomAudioWidget extends StatefulWidget {
   final String? audioUrl;

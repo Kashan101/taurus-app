@@ -2,36 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
-import 'package:sep3/Provider/AudioPlayerProvider/audioPlayerProvider.dart';
-import 'package:sep3/Provider/AuthProvider/AuthProvider.dart';
-import 'package:sep3/Provider/DoctorProvider/AddSlotProvider.dart';
-import 'package:sep3/Provider/DoctorProvider/DoctorProvider.dart';
-import 'package:sep3/Provider/FAQProvider/FAQProvider.dart';
-import 'package:sep3/Provider/FeedbackProvider/FeedbackProvider.dart';
-import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
-import 'package:sep3/Provider/InterestsProvider/InterestsProvider.dart';
-import 'package:sep3/Provider/KnowledgeProvider/KnowledgeProvider.dart';
-import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
-import 'package:sep3/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
-import 'package:sep3/Provider/NearFacilityProvider/NearFacilityCenterProvider.dart';
-import 'package:sep3/Provider/NotificationsProvider/notificationsProvider.dart';
-import 'package:sep3/Provider/PatientsProvider/PatientsProvider.dart';
-import 'package:sep3/Provider/PrescriptionProvider/PrescriptionProvider.dart';
-import 'package:sep3/Provider/RequestLogsProvider/RequestLogsProvider.dart';
-import 'package:sep3/Provider/TasksProvider/tasksProvider.dart';
-import 'package:sep3/Provider/TermsAndConditionsProvider/TermsAndConditionsProvider.dart';
-import 'package:sep3/Provider/TextEditingControllerProvider/textEditingControllerProvider.dart';
-import 'package:sep3/Provider/TranslationProvider/TranslationProvider.dart';
-import 'package:sep3/Provider/UserMessagesProvider/userMessagesProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Provider/VisitsProvider/visitsProvider.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:taurus/Provider/AudioPlayerProvider/audioPlayerProvider.dart';
+import 'package:taurus/Provider/AuthProvider/AuthProvider.dart';
+import 'package:taurus/Provider/ChatProvider/ChatProvider.dart';
+import 'package:taurus/Provider/DoctorProvider/AddSlotProvider.dart';
+import 'package:taurus/Provider/DoctorProvider/DoctorProvider.dart';
+import 'package:taurus/Provider/FAQProvider/FAQProvider.dart';
+import 'package:taurus/Provider/FeedbackProvider/FeedbackProvider.dart';
+import 'package:taurus/Provider/HouseholdProvider/houselholdProvider.dart';
+import 'package:taurus/Provider/InterestsProvider/InterestsProvider.dart';
+import 'package:taurus/Provider/KnowledgeProvider/KnowledgeProvider.dart';
+import 'package:taurus/Provider/LocationProvider/LocationProvider.dart';
+import 'package:taurus/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
+import 'package:taurus/Provider/NearFacilityProvider/NearFacilityCenterProvider.dart';
+import 'package:taurus/Provider/NotificationsProvider/notificationsProvider.dart';
+import 'package:taurus/Provider/PatientsProvider/PatientsProvider.dart';
+import 'package:taurus/Provider/PrescriptionProvider/PrescriptionProvider.dart';
+import 'package:taurus/Provider/RequestLogsProvider/RequestLogsProvider.dart';
+import 'package:taurus/Provider/TasksProvider/tasksProvider.dart';
+import 'package:taurus/Provider/TermsAndConditionsProvider/TermsAndConditionsProvider.dart';
+import 'package:taurus/Provider/TextEditingControllerProvider/textEditingControllerProvider.dart';
+import 'package:taurus/Provider/TranslationProvider/TranslationProvider.dart';
+import 'package:taurus/Provider/UserMessagesProvider/userMessagesProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Provider/VisitsProvider/visitsProvider.dart';
+import 'package:taurus/Screen/VideoCalling/VideoCallingOpenTok.dart';
 
 import 'Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
 import 'Provider/HealthLiteracyContentProvider/HealthLiteracyContentProvider.dart';
 import 'Provider/LoadingProvider/LoadingProvider.dart';
 import 'Routes/Routes.dart';
+import 'Screen/ChatUI/ChatUI.dart';
 import 'Service/ConnectivityServices/connectivityServices.dart';
 import 'Utils/Constants/RouteConstants.dart';
 
@@ -110,13 +113,16 @@ class _MyAppState extends State<MyApp> {
               ChangeNotifierProvider<RequestLogsProvider>(create: (context) => RequestLogsProvider()),
               ChangeNotifierProvider<UserMessagesProvider>(create: (context) => UserMessagesProvider()),
               ChangeNotifierProvider<NotificationsProvider>(create: (context) => NotificationsProvider()),
+              ChangeNotifierProvider<ChatProvider>(create: (context) => ChatProvider()),
             ],
             child: Stack(
               alignment: Alignment.center,
               children: [
-                const MaterialApp(
+                MaterialApp(
                   title: "TAURUS",
                   debugShowCheckedModeBanner: false,
+                  // home: VideoCallingOpenTok(),
+                  // home: ChatScreen(senderId: '1', receiverId: '2',),
                   initialRoute: RouteConstant.initialRoute,
                   onGenerateRoute: RouteGenerator.generateRoute,
                 ),

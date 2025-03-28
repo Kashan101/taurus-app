@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/HouseholdModel/householdStoreResponseModel.dart';
-import 'package:sep3/Provider/HouseholdProvider/houselholdProvider.dart';
+import 'package:taurus/Model/HouseholdModel/householdStoreResponseModel.dart';
+import 'package:taurus/Provider/HouseholdProvider/houselholdProvider.dart';
 
 import '../../Model/HouseholdModel/householdResponseModel.dart';
 import '../../Utils/Constants/ApiUrl.dart';

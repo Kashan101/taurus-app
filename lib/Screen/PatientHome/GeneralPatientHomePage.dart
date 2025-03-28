@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Model/AppointmentModel/AppointmentResponseModel.dart';
-import 'package:sep3/Model/DailyActivityModel/DailyActivityResponseModel.dart';
-import 'package:sep3/Model/DoctorModel/DoctorDataResponseModel.dart';
-import 'package:sep3/Model/DoctorModel/SpecializationsResponseModel.dart';
-import 'package:sep3/Model/TranslationResponseModel/TranslationResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/UserProfileResponseModel.dart';
-import 'package:sep3/Screen/ErrorScreen/ErrorScreen.dart';
-import 'package:sep3/Screen/PatientHome/patient_home_screen.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/AppointmentService/AppointmentService.dart';
-import 'package:sep3/Service/DailyActivityService/DailyActivityServices.dart';
-import 'package:sep3/Service/DoctorService/DoctorService.dart';
-import 'package:sep3/Service/DoctorService/SpecializationsService.dart';
-import 'package:sep3/Service/TranslationService/TranslationService.dart';
-import 'package:sep3/Service/UserProfileService/GetUserProfileService.dart';
-import 'package:sep3/Utils/HelperFunction/AppointmentStatus.dart';
-import 'package:sep3/Utils/globalvariables.dart' as globals;
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Model/AppointmentModel/AppointmentResponseModel.dart';
+import 'package:taurus/Model/DailyActivityModel/DailyActivityResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/DoctorDataResponseModel.dart';
+import 'package:taurus/Model/DoctorModel/SpecializationsResponseModel.dart';
+import 'package:taurus/Model/TranslationResponseModel/TranslationResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/UserProfileResponseModel.dart';
+import 'package:taurus/Screen/ErrorScreen/ErrorScreen.dart';
+import 'package:taurus/Screen/PatientHome/patient_home_screen.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/AppointmentService/AppointmentService.dart';
+import 'package:taurus/Service/DailyActivityService/DailyActivityServices.dart';
+import 'package:taurus/Service/DoctorService/DoctorService.dart';
+import 'package:taurus/Service/DoctorService/SpecializationsService.dart';
+import 'package:taurus/Service/TranslationService/TranslationService.dart';
+import 'package:taurus/Service/UserProfileService/GetUserProfileService.dart';
+import 'package:taurus/Utils/HelperFunction/AppointmentStatus.dart';
+import 'package:taurus/Utils/globalvariables.dart' as globals;
 
 class GeneralPatientHomePage extends StatefulWidget {
   var data;
@@ -42,7 +42,9 @@ class _GeneralPatientHomePageState extends State<GeneralPatientHomePage> {
     _userProfileResponseModel = GetUserProfileService().callGetUserProfileService(context);
     _getSpecializationsResponse = SpecializationsService().getSpecializations(context);
     // _getUserDailyActivityResponse = DailyActivityServices().callDailyActivityServices(context);
-    _getDoctorDataResponse = DoctorService().getDoctors(context, prams: "?is_available=true");
+    _getDoctorDataResponse = DoctorService().getDoctors(
+      context,
+    );
     _getAppointmentResponseMode = AppointmentService().getAppointments(context,
         prams: "?patient_id=${globals.userProfileId}&status=${AppointmentStatus.Booked.name}");
     apisList = Future.wait([
@@ -59,7 +61,7 @@ class _GeneralPatientHomePageState extends State<GeneralPatientHomePage> {
       _getSpecializationsResponse = SpecializationsService().getSpecializations(context);
       // _getUserDailyActivityResponse = DailyActivityServices().callDailyActivityServices(context);
       _userProfileResponseModel = GetUserProfileService().callGetUserProfileService(context);
-      _getDoctorDataResponse = DoctorService().getDoctors(context, prams: "");
+      _getDoctorDataResponse = DoctorService().getDoctors(context);
       _getAppointmentResponseMode = AppointmentService().getAppointments(context,
           prams: "?patient_id=${globals.userProfileId}&status=${AppointmentStatus.Booked.name}");
       apisList = Future.wait([

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/NearByFacilityResponseModel/NearByFacilityResponseModel.dart';
-import 'package:sep3/Screen/FacilityCentersScreen/nearby_facility_center_screen.dart';
-import 'package:sep3/Service/NearFacilityCenterService/FacilityCenterService.dart';
+import 'package:taurus/Model/NearByFacilityResponseModel/NearByFacilityResponseModel.dart';
+import 'package:taurus/Screen/FacilityCentersScreen/nearby_facility_center_screen.dart';
+import 'package:taurus/Service/NearFacilityCenterService/FacilityCenterService.dart';
 
 import '../../Components/AppLoader/AppLoader.dart';
 import '../../Service/Api/ApiCallResponse.dart';

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/PatientDetailView.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/PatientDetailView.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Provider/UserProfileProvider/UserProfileProvider.dart';

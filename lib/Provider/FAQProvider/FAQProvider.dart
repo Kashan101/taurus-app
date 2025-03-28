@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/FAQResponseModel/FAQResponseModel.dart';
+import 'package:taurus/Model/FAQResponseModel/FAQResponseModel.dart';
 
 class FAQProvider extends ChangeNotifier {
   FAQResponseModel? faqResponseModel;

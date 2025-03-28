@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Components/CustomOutlineTextField/customTextArea.dart';
-import 'package:sep3/Components/Text/StaticLocalizeText.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Components/CustomOutlineTextField/customTextArea.dart';
+import 'package:taurus/Components/Text/StaticLocalizeText.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 import '../../Components/Buttons/CustomFillButton.dart';
 import '../../Components/ShowToast/ShowToast.dart';
 import '../../Service/RatingService/RatingService.dart';

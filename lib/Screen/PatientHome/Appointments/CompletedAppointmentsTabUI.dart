@@ -2,18 +2,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Components/AppNetworkImage/AppNetworkImage.dart';
-import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
-import 'package:sep3/Service/AppointmentService/AppointmentService.dart';
-import 'package:sep3/Utils/HelperFunction/AppointmentStatus.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Components/AppNetworkImage/AppNetworkImage.dart';
+import 'package:taurus/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:taurus/Service/AppointmentService/AppointmentService.dart';
+import 'package:taurus/Utils/HelperFunction/AppointmentStatus.dart';
 
 import '../../../Components/Buttons/CustomFillButton.dart';
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';
 import '../../../Utils/Constants/RouteConstants.dart';
 
-import 'package:sep3/Utils/globalvariables.dart' as globals;
+import 'package:taurus/Utils/globalvariables.dart' as globals;
 
 import '../../../Utils/globalvariables.dart';
 import '../../DoctorHome/DoctorFeedbackDialogUI.dart';

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Model/AuthModel/LoginResponseModel.dart';
-import 'package:sep3/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
-import 'package:sep3/Service/AuthService/LogoutServices.dart';
-import 'package:sep3/Service/UserProfileService/GetAreaDataService.dart';
-import 'package:sep3/Service/UserProfileService/GetTehsilsDataService.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Model/AuthModel/LoginResponseModel.dart';
+import 'package:taurus/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
+import 'package:taurus/Service/AuthService/LogoutServices.dart';
+import 'package:taurus/Service/UserProfileService/GetAreaDataService.dart';
+import 'package:taurus/Service/UserProfileService/GetTehsilsDataService.dart';
 
 import '../../Service/SharePreferencesService/SharePreferenceService.dart';
 import '../../Utils/Constants/KeysConstants.dart';

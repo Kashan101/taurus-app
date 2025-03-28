@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Model/RequestModel/RequestLogResponseModel.dart';
-import 'package:sep3/Service/RequestLogServices/RequestLogServices.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Model/RequestModel/RequestLogResponseModel.dart';
+import 'package:taurus/Service/RequestLogServices/RequestLogServices.dart';
 
 import '../../../Model/DoctorModel/SpecializationsResponseModel.dart';
 import '../../../Service/Api/ApiCallResponse.dart';

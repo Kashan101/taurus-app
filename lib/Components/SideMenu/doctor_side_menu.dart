@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/AppNetworkImage/AppNetworkImage.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Service/SharePreferencesService/SharePreferenceService.dart';
-import 'package:sep3/Utils/Constants/KeysConstants.dart';
+import 'package:taurus/Components/AppNetworkImage/AppNetworkImage.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Service/SharePreferencesService/SharePreferenceService.dart';
+import 'package:taurus/Utils/Constants/KeysConstants.dart';
 
 // import 'package:tabsdrawer/tabs/tabspage.dart';
 import 'package:share_plus/share_plus.dart';

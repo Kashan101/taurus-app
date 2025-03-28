@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/UserProfileModel/UpdateUserProfileRequestModel.dart';
-import 'package:sep3/Model/UserProfileModel/CreateAndUpdateUserProfileResponseModel.dart';
-import 'package:sep3/Provider/LocationProvider/LocationProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
-import 'package:sep3/Service/Api/ApiCallExceptions.dart';
-import 'package:sep3/Service/Api/ApiCallFunctions.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/SharePreferencesService/SharePreferenceService.dart';
-import 'package:sep3/Service/UserProfileService/GetUserProfileService.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
-import 'package:sep3/Utils/Constants/KeysConstants.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Model/UserProfileModel/UpdateUserProfileRequestModel.dart';
+import 'package:taurus/Model/UserProfileModel/CreateAndUpdateUserProfileResponseModel.dart';
+import 'package:taurus/Provider/LocationProvider/LocationProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Service/Api/ApiCallExceptions.dart';
+import 'package:taurus/Service/Api/ApiCallFunctions.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/SharePreferencesService/SharePreferenceService.dart';
+import 'package:taurus/Service/UserProfileService/GetUserProfileService.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Utils/Constants/KeysConstants.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 class UpdateUserProfileService {
   Future<ApiCallResponse<UpdateUserProfileResponseModel>> updateDoctorAndUserProfile(BuildContext context,

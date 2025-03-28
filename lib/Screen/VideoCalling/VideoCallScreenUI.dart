@@ -10,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'dart:developer' as dev;
 
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
 
 class VideoCallScreenUI extends StatefulWidget {
   final String? webUrl;
@@ -102,7 +102,7 @@ class _VideoCallScreenUIState extends State<VideoCallScreenUI> {
             return PermissionResponse(resources: request.resources, action: PermissionResponseAction.GRANT);
           },
           onUpdateVisitedHistory: (controller, url, _) {
-            if (url == WebUri('https://doctor.virtualhealthworker.com/')) {
+            if (url == WebUri('https://tele-health-doctor.vercel.app/')) {
               Future.delayed(Duration(milliseconds: 500), () {
                 Navigator.pop(context);
               });

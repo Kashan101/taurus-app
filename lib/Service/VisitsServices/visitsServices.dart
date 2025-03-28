@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/VisitsModel/visitAddResponseModel.dart';
-import 'package:sep3/Model/VisitsModel/visitsResponseModel.dart';
-import 'package:sep3/Model/genericResponseModel.dart';
-import 'package:sep3/Provider/VisitsProvider/visitsProvider.dart';
+import 'package:taurus/Model/VisitsModel/visitAddResponseModel.dart';
+import 'package:taurus/Model/VisitsModel/visitsResponseModel.dart';
+import 'package:taurus/Model/genericResponseModel.dart';
+import 'package:taurus/Provider/VisitsProvider/visitsProvider.dart';
 
 import '../../Utils/Constants/ApiUrl.dart';
 import '../Api/ApiCallExceptions.dart';

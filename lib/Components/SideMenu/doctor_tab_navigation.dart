@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Screen/DoctorHome/Dashboard/DoctorDashboardView.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/PatientsListView.dart';
-import 'package:sep3/Screen/UserProfile/UserProfile.dart';
+import 'package:taurus/Screen/DoctorHome/Dashboard/DoctorDashboardView.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/PatientsListView.dart';
+import 'package:taurus/Screen/UserProfile/UserProfile.dart';
 
 import '../../Screen/DoctorHome/DutyRoasterScreen/AddDutyRoasterView.dart';
 

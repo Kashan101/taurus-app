@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Service/RatingService/RatingService.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Service/RatingService/RatingService.dart';
 
 import '../../../Components/Buttons/CustomFillButton.dart';
 import '../../../Components/CustomOutlineTextField/CustomOutlineTextField.dart';

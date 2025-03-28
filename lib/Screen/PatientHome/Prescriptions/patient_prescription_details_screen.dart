@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
-import 'package:sep3/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
-import 'package:sep3/Model/PrescriptionModel/PrescriptionResponseModel.dart';
-import 'package:sep3/Provider/PrescriptionProvider/PrescriptionProvider.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
+import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Model/PrescriptionModel/PrescriptionResponseModel.dart';
+import 'package:taurus/Provider/PrescriptionProvider/PrescriptionProvider.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Model/AppointmentModel.dart';

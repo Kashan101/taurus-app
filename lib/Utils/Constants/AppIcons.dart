@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 class AppIcons {
   static const IconData add = Icons.add;
+  static const IconData filter = Icons.filter_alt_outlined;
+  static const IconData reset = Icons.restart_alt_rounded;
   static const IconData more = Icons.bar_chart_rounded;
   static const IconData close = Icons.close;
   static const IconData play = Icons.play_circle;

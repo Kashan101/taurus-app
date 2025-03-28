@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/Buttons/CounterWidget.dart';
-import 'package:sep3/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
-import 'package:sep3/Components/CustomOutlineTextField/customTextArea.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Components/Buttons/CounterWidget.dart';
+import 'package:taurus/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
+import 'package:taurus/Components/CustomOutlineTextField/customTextArea.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Provider/MedicalHistoryProvider/MedicalHistoryProvider.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
 
 import '../../../../Components/Buttons/CustomFillButton.dart';
 import '../../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';

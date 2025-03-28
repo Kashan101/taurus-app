@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 String englishBold = 'engBold';
 String englishRegular = 'engRegular';

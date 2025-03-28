@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/InterestsModel/InterestsResponseModel.dart';
-import 'package:sep3/Provider/InterestsProvider/InterestsProvider.dart';
-import 'package:sep3/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:taurus/Model/InterestsModel/InterestsResponseModel.dart';
+import 'package:taurus/Provider/InterestsProvider/InterestsProvider.dart';
+import 'package:taurus/Provider/UserProfileProvider/UserProfileProvider.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Utils/Constants/ColorConstants.dart';

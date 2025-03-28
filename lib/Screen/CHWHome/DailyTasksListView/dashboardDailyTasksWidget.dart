@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/TasksModel/TasksResponseModel.dart';
-import 'package:sep3/Screen/CHWHome/DailyTasksListView/dashboardDailyTasksWidgetUI.dart';
-import 'package:sep3/Service/TasksServices/tasksServices.dart';
+import 'package:taurus/Model/TasksModel/TasksResponseModel.dart';
+import 'package:taurus/Screen/CHWHome/DailyTasksListView/dashboardDailyTasksWidgetUI.dart';
+import 'package:taurus/Service/TasksServices/tasksServices.dart';
 
 import '../../../Service/Api/ApiCallResponse.dart';
 

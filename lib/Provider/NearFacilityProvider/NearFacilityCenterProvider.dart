@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Model/NearByFacilityResponseModel/NearByFacilityResponseModel.dart';
+import 'package:taurus/Model/NearByFacilityResponseModel/NearByFacilityResponseModel.dart';
 
 class NearFacilityCenterProvider extends ChangeNotifier {
   NearByFacilityResponseModel? nearByFacilityResponseModel;

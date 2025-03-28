@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/SideMenu/patient_side_menu.dart';
-import 'package:sep3/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
+import 'package:taurus/Components/SideMenu/patient_side_menu.dart';
+import 'package:taurus/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
 
 import '../../Components/SideMenu/patient_tab_navigation.dart';
 import '../../Utils/Constants/ColorConstants.dart';
-import 'package:sep3/Utils/globalvariables.dart' as globals;
+import 'package:taurus/Utils/globalvariables.dart' as globals;
 
 class PatientHomeScreen extends StatefulWidget {
   const PatientHomeScreen({super.key});

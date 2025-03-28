@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/KnowledgeModel/KnowledgeCategoryResponseModel.dart';
-import 'package:sep3/Provider/KnowledgeProvider/KnowledgeProvider.dart';
-import 'package:sep3/Screen/CHWHome/KnowledgeView/knowledgeCategoryCard.dart';
-import 'package:sep3/Screen/CHWHome/KnowledgeView/knowledgeDashboardWidgetUI.dart';
-import 'package:sep3/Service/KnowledgeServices/knowledgeServices.dart';
+import 'package:taurus/Model/KnowledgeModel/KnowledgeCategoryResponseModel.dart';
+import 'package:taurus/Provider/KnowledgeProvider/KnowledgeProvider.dart';
+import 'package:taurus/Screen/CHWHome/KnowledgeView/knowledgeCategoryCard.dart';
+import 'package:taurus/Screen/CHWHome/KnowledgeView/knowledgeDashboardWidgetUI.dart';
+import 'package:taurus/Service/KnowledgeServices/knowledgeServices.dart';
 
 import '../../../Components/Text/StaticLocalizeText.dart';
 import '../../../Service/Api/ApiCallResponse.dart';

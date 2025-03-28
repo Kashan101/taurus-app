@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/FAQResponseModel/FAQResponseModel.dart';
-import 'package:sep3/Screen/PatientHome/Drawer/patient_faqs_screen.dart';
-import 'package:sep3/Service/FAQService/FAQService.dart';
+import 'package:taurus/Model/FAQResponseModel/FAQResponseModel.dart';
+import 'package:taurus/Screen/PatientHome/Drawer/patient_faqs_screen.dart';
+import 'package:taurus/Service/FAQService/FAQService.dart';
 
 import '../../Components/AppLoader/AppLoader.dart';
 import '../../Service/Api/ApiCallResponse.dart';

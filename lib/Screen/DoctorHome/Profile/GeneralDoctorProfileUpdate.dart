@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
-import 'package:sep3/Screen/ErrorScreen/ErrorScreen.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/UserProfileService/GetUserQualificationsService.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Model/UserProfileModel/GetUserQualificationsResponseModel.dart';
+import 'package:taurus/Screen/ErrorScreen/ErrorScreen.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/UserProfileService/GetUserQualificationsService.dart';
 
 import 'doctor_update_profile.dart';
 

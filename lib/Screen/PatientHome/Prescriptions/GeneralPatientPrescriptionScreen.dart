@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/AppLoader/AppLoader.dart';
-import 'package:sep3/Model/PrescriptionModel/PrescriptionResponseModel.dart';
-import 'package:sep3/Screen/ErrorScreen/ErrorScreen.dart';
-import 'package:sep3/Screen/PatientHome/Prescriptions/PrescriptionListViewUI.dart';
-import 'package:sep3/Utils/globalvariables.dart' as globals;
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/PrescriptionService/PrescriptionService.dart';
+import 'package:taurus/Components/AppLoader/AppLoader.dart';
+import 'package:taurus/Model/PrescriptionModel/PrescriptionResponseModel.dart';
+import 'package:taurus/Screen/ErrorScreen/ErrorScreen.dart';
+import 'package:taurus/Screen/PatientHome/Prescriptions/PrescriptionListViewUI.dart';
+import 'package:taurus/Utils/globalvariables.dart' as globals;
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/PrescriptionService/PrescriptionService.dart';
 
 class GeneralPatientPrescriptionScreen extends StatefulWidget {
   final String? title;

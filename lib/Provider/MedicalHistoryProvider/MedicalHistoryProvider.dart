@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sep3/Components/CustomAudioWidget/customAudioWidget.dart';
-import 'package:sep3/Components/ShowToast/ShowToast.dart';
-import 'package:sep3/Model/MedicalHistoryModel/AddMedicalHistoryRequestModel.dart';
-import 'package:sep3/Model/MedicalHistoryModel/AddMedicalHistoryResponseModel.dart';
-import 'package:sep3/Service/MedicalHistoryService/MedicalHistoryService.dart';
+import 'package:taurus/Components/CustomAudioWidget/customAudioWidget.dart';
+import 'package:taurus/Components/ShowToast/ShowToast.dart';
+import 'package:taurus/Model/MedicalHistoryModel/AddMedicalHistoryRequestModel.dart';
+import 'package:taurus/Model/MedicalHistoryModel/AddMedicalHistoryResponseModel.dart';
+import 'package:taurus/Service/MedicalHistoryService/MedicalHistoryService.dart';
 
 import '../../Components/CustomImagePicker/CustomImagePicker.dart';
 import '../../Service/SharePreferencesService/SharePreferenceService.dart';

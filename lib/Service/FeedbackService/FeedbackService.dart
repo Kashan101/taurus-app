@@ -1,8 +1,8 @@
 // import 'package:flutter/cupertino.dart';
 // import 'package:provider/provider.dart';
-// import 'package:sep3/Model/FeedbackRequestModel/FeedbackRequestModel.dart';
-// import 'package:sep3/Model/FeedbackResponseModel/FeedbackResponseModel.dart';
-// import 'package:sep3/Provider/FeedbackProvider/FeedbackProvider.dart';
+// import 'package:taurus/Model/FeedbackRequestModel/FeedbackRequestModel.dart';
+// import 'package:taurus/Model/FeedbackResponseModel/FeedbackResponseModel.dart';
+// import 'package:taurus/Provider/FeedbackProvider/FeedbackProvider.dart';
 //
 // import '../Api/ApiCallResponse.dart';
 //

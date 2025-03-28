@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/TasksProvider/tasksProvider.dart';
-import 'package:sep3/Screen/CHWHome/DailyTasksListView/TasksSurveyFormView/taskSurveyFormViewUI.dart';
+import 'package:taurus/Provider/TasksProvider/tasksProvider.dart';
+import 'package:taurus/Screen/CHWHome/DailyTasksListView/TasksSurveyFormView/taskSurveyFormViewUI.dart';
 
 import '../../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import '../../../../Components/CustomBackgroundLayer/customBackgroundLayer.dart';

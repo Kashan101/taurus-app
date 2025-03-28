@@ -2,7 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:taurus/Provider/AppointmentProvider/AppointmentProvider.dart';
+import 'package:taurus/Provider/ChatProvider/ChatProvider.dart';
+import 'package:taurus/Screen/ChatUI/ChatUI.dart';
 
 import '../../../../Components/Buttons/CustomFillButton.dart';
 import '../../../../Components/Text/StaticLocalizeText.dart';
@@ -95,23 +97,16 @@ class _OngoingAppointmentsDashboardWidgetViewUIState extends State<OngoingAppoin
                                   btnColor: ColorConstants.skyBlue,
                                   fontWeight: FontWeight.w500,
                                   onPressed: () {
-                                    selectedAppointmentPatientId =
-                                        appointmentData.patient?.id ?? appointmentData.patientId;
-                                    selectedAppointmentId = appointmentData.id;
+                                    Provider.of<ChatProvider>(context, listen: false)
+                                        .setReceiverId(appointmentData.patient!.id!);
 
-                                    var roomName = 'a${appointmentData.id}d${appointmentData.doctorId}'
-                                        'p${userType == 'user' ? userProfileId : appointmentData.patientId}';
-                                    Navigator.of(context).push(
-                                      CupertinoPageRoute(builder: (context) {
-                                        return VideoCallScreenUI(
-                                          webUrl:
-                                              '${ApiUrl.videoCallBaseUrl}$roomName?creator_id=$userProfileId',
-                                        );
-                                      }),
-                                    ).then((value) {
+                                    Future.delayed(Duration(milliseconds: 300), () {
                                       Navigator.of(context).push(
                                         CupertinoPageRoute(builder: (context) {
-                                          return VideoCallEndView();
+                                          return ChatScreen(
+                                            appointmentData: appointmentData,
+                                            isPatient: false,
+                                          );
                                         }),
                                       );
                                     });

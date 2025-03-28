@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sep3/Components/SideMenu/chw_side_menu.dart';
-import 'package:sep3/Components/SideMenu/doctor_side_menu.dart';
-import 'package:sep3/Model/PatientsModel/PatientDetailedResponseModel.dart';
-import 'package:sep3/Screen/PatientHome/PatientsScreens/PatientDetailViewUI.dart';
-import 'package:sep3/Utils/HelperFunction/HelperFunction.dart';
-import 'package:sep3/Utils/globalvariables.dart';
+import 'package:taurus/Components/SideMenu/chw_side_menu.dart';
+import 'package:taurus/Components/SideMenu/doctor_side_menu.dart';
+import 'package:taurus/Model/PatientsModel/PatientDetailedResponseModel.dart';
+import 'package:taurus/Screen/PatientHome/PatientsScreens/PatientDetailViewUI.dart';
+import 'package:taurus/Utils/HelperFunction/HelperFunction.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../../Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import '../../../Components/CustomBackgroundLayer/customBackgroundLayer.dart';

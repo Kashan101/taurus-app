@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Components/SideMenu/doctor_tab_navigation.dart';
-import 'package:sep3/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
+import 'package:taurus/Components/SideMenu/doctor_tab_navigation.dart';
+import 'package:taurus/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
 
 import '../../Utils/Constants/ColorConstants.dart';
 

@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sep3/Model/TranslationResponseModel/TranslationResponseModel.dart';
-import 'package:sep3/Provider/TranslationProvider/TranslationProvider.dart';
-import 'package:sep3/Service/Api/ApiCallFunctions.dart';
-import 'package:sep3/Service/Api/ApiCallResponse.dart';
-import 'package:sep3/Service/HiveServices/HiveBoxes.dart';
-import 'package:sep3/Service/HiveServices/hiveServices.dart';
-import 'package:sep3/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Model/TranslationResponseModel/TranslationResponseModel.dart';
+import 'package:taurus/Provider/TranslationProvider/TranslationProvider.dart';
+import 'package:taurus/Service/Api/ApiCallFunctions.dart';
+import 'package:taurus/Service/Api/ApiCallResponse.dart';
+import 'package:taurus/Service/HiveServices/HiveBoxes.dart';
+import 'package:taurus/Service/HiveServices/hiveServices.dart';
+import 'package:taurus/Utils/Constants/ApiUrl.dart';
 
 import '../Api/ApiCallExceptions.dart';
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sep3/Model/UserProfileModel/GetAreaResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetCitiesResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetCountriesResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetDistrictsResponseModel.dart';
-import 'package:sep3/Model/UserProfileModel/GetTehsilResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetAreaResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetCitiesResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetCountriesResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetDistrictsResponseModel.dart';
+import 'package:taurus/Model/UserProfileModel/GetTehsilResponseModel.dart';
 
 import '../../Service/UserProfileService/GetAreaDataService.dart';
 import '../../Service/UserProfileService/GetTehsilsDataService.dart';

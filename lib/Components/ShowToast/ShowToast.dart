@@ -1,8 +1,8 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sep3/Utils/Constants/AppIcons.dart';
-import 'package:sep3/Utils/Constants/ColorConstants.dart';
+import 'package:taurus/Utils/Constants/AppIcons.dart';
+import 'package:taurus/Utils/Constants/ColorConstants.dart';
 
 class ShowToast {
   showToast(BuildContext context, String? message, {bool error = false, Color? backgroundColor}) {
