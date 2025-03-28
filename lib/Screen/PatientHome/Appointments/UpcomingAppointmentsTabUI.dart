@@ -268,7 +268,7 @@ class _UpcomingAppointmentsTabUIState extends State<UpcomingAppointmentsTabUI> {
                                           fontWeight: FontWeight.w700,
                                           onPressed: () {
                                             Provider.of<ChatProvider>(context, listen: false)
-                                                .setReceiverId(appointmentData.doctor!.id!);
+                                                .setReceiverId(appointmentData.doctor!.uid!);
 
                                             Future.delayed(Duration(milliseconds: 300), () {
                                               Navigator.of(context).push(

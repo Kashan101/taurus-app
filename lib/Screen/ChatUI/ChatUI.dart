@@ -137,8 +137,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     if (messageController.text.trim().isNotEmpty) {
                       ChatService().callChatService(context,
                           receiverId: widget.isPatient
-                              ? widget.appointmentData!.doctor!.id
-                              : widget.appointmentData!.patient!.id,
+                              ? widget.appointmentData!.doctor!.uid
+                              : widget.appointmentData!.patient!.uid,
                           message: messageController.text);
                       messageController.clear();
                     }

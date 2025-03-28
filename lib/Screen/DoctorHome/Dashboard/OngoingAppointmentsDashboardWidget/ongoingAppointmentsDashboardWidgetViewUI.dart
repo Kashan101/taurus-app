@@ -98,7 +98,7 @@ class _OngoingAppointmentsDashboardWidgetViewUIState extends State<OngoingAppoin
                                   fontWeight: FontWeight.w500,
                                   onPressed: () {
                                     Provider.of<ChatProvider>(context, listen: false)
-                                        .setReceiverId(appointmentData.patient!.id!);
+                                        .setReceiverId(appointmentData.patient!.uid!);
 
                                     Future.delayed(Duration(milliseconds: 300), () {
                                       Navigator.of(context).push(
