@@ -34,6 +34,15 @@ class AppointmentProvider extends ChangeNotifier {
   bool isBooking = false;
   bool isFromVisit = false;
 
+  dynamic totalFee;
+
+
+  setAppointmentFee(dynamic value) {
+    totalFee = value;
+    print(value);
+    notifyListeners();
+  }
+
   setAppointmentResponse(AppointmentResponseModel response,
       {bool appointmentSlots = false,
       bool getCompleteAppointment = false,

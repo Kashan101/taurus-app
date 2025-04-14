@@ -315,17 +315,17 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
                           );
                         },
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(2.0),
-                        child: StaticLocalizedText(
-                          maxLines: 1,
-                          "Price: ${doctorData.fee ?? 0}\$",
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w400,
-                          overflow: TextOverflow.ellipsis,
-                          fontColor: ColorConstants.blackColor,
-                        ),
-                      ),
+                      // Padding(
+                      //   padding: const EdgeInsets.all(2.0),
+                      //   child: StaticLocalizedText(
+                      //     maxLines: 1,
+                      //     "Price: ${doctorData.fee ?? 0}\$",
+                      //     fontSize: 11.sp,
+                      //     fontWeight: FontWeight.w400,
+                      //     overflow: TextOverflow.ellipsis,
+                      //     fontColor: ColorConstants.blackColor,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),
@@ -534,6 +534,8 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
                                 if (appointmentSlot.status != AppointmentStatus.Booked.name) {
                                   appointmentProvider.setAppointmentId = appointmentSlot.id;
                                 }
+
+                                appointmentProvider.setAppointmentFee(appointmentSlot.totalFee);
                               }
                             : null,
                         child: Container(
@@ -631,7 +633,7 @@ class _BookAvailableDoctorViewUIState extends State<BookAvailableDoctorViewUI> {
       StripePaymentService().callStripePaymentService(
         context,
         doctorId: widget.doctorId!,
-        fee: int.parse("${doctorData?.fee}"),
+        fee: int.parse("${appointmentProvider.totalFee}"),
         appointmentId: appointmentProvider.selectedAppointmentId!,
         token: token.id,
       );

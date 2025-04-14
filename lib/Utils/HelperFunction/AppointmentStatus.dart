@@ -1,5 +1,5 @@
 enum AppointmentStatus {
-  Available,
+  // Available,
   Cancelled,
   Booked,
   Completed,

@@ -259,17 +259,17 @@ class _AvailableDoctorListScreenState extends State<AvailableDoctorListScreen> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                               ),
-                                              Padding(
-                                                padding: const EdgeInsets.all(2.0),
-                                                child: StaticLocalizedText(
-                                                  maxLines: 1,
-                                                  "Price: ${doctorResponse.fee ?? 0}\$",
-                                                  fontSize: 11.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  fontColor: ColorConstants.blackColor,
-                                                ),
-                                              ),
+                                              // Padding(
+                                              //   padding: const EdgeInsets.all(2.0),
+                                              //   child: StaticLocalizedText(
+                                              //     maxLines: 1,
+                                              //     "Price: ${doctorResponse.fee ?? 0}\$",
+                                              //     fontSize: 11.sp,
+                                              //     fontWeight: FontWeight.w400,
+                                              //     overflow: TextOverflow.ellipsis,
+                                              //     fontColor: ColorConstants.blackColor,
+                                              //   ),
+                                              // ),
                                             ],
                                           ),
                                         ))

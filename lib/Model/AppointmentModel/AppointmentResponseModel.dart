@@ -33,6 +33,7 @@ class AppointmentData {
   int? doctorId;
   int? patientId;
   String? date;
+  dynamic totalFee;
   String? sTime;
   String? eTime;
   String? reason;
@@ -53,6 +54,7 @@ class AppointmentData {
       this.doctorId,
       this.patientId,
       this.date,
+      this.totalFee,
       this.patient,
       this.sTime,
       this.eTime,
@@ -73,6 +75,7 @@ class AppointmentData {
     doctorId = json['doctor_id'];
     patientId = json['patient_id'];
     date = json['date'];
+    totalFee = json['total_fee'];
     sTime = json['s_time'];
     eTime = json['e_time'];
     reason = json['reason'];
@@ -95,6 +98,7 @@ class AppointmentData {
     data['doctor_id'] = this.doctorId;
     data['patient_id'] = this.patientId;
     data['date'] = this.date;
+    data['total_fee'] = this.totalFee;
     data['s_time'] = this.sTime;
     data['e_time'] = this.eTime;
     data['reason'] = this.reason;

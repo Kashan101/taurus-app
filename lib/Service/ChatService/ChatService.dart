@@ -11,6 +11,7 @@ import 'package:taurus/Service/Api/ApiCallExceptions.dart';
 import 'package:taurus/Service/Api/ApiCallFunctions.dart';
 import 'package:taurus/Service/Api/ApiCallResponse.dart';
 import 'package:taurus/Utils/Constants/ApiUrl.dart';
+import 'package:taurus/Utils/globalvariables.dart';
 
 import '../../Model/ChatModel/ChatResponseModel.dart' show ChatResponseModel;
 
@@ -24,12 +25,10 @@ class ChatService {
         "message": message
       };
       print("RequestBody: ${request}");
+
       var response = await Api().postRequest(ApiUrl.chatMessage, request, context, sendToken: true);
       debugPrint("ChatResponse: ${jsonEncode(response)}");
       ChatMessageResponseModel responseModel = ChatMessageResponseModel.fromJson(response);
-      if (responseModel != null && responseModel.data != null) {
-        chatProvider.setChatMessageResponse(responseModel);
-      }
 
       return ApiCallResponse.completed(response);
     } on BadRequestException {

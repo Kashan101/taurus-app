@@ -140,6 +140,14 @@ class _ChatScreenState extends State<ChatScreen> {
                               ? widget.appointmentData!.doctor!.id
                               : widget.appointmentData!.patient!.id,
                           message: messageController.text);
+                      Provider.of<ChatProvider>(context, listen: false).setChatMessageResponse(
+                        messageController.text,
+                        userProfileId!,
+                        widget.isPatient
+                            ? widget.appointmentData!.doctor!.id
+                            : widget.appointmentData!.patient!.id,
+                      );
+
                       messageController.clear();
                     }
                   },

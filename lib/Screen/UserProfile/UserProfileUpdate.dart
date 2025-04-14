@@ -205,11 +205,11 @@ class _UserProfileUpdateState extends State<UserProfileUpdate> {
                                       : "",
                                 ),
                                 keyboardType: TextInputType.name,
-                                validator: (value) => value!.isEmpty
-                                    ? "Please enter date of birth"
-                                    : nameRegExp.hasMatch(value)
-                                        ? null
-                                        : 'Enter a valid date of birth',
+                                // validator: (value) => value!.isEmpty
+                                //     ? "Please enter date of birth"
+                                //     : nameRegExp.hasMatch(value)
+                                //         ? null
+                                //         : 'Enter a valid date of birth',
                               ),
                               // InkWell(
                               //   onTap: () {

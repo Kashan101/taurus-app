@@ -14,7 +14,7 @@ if (localPropertiesFile.exists()) {
 }
 
 // Ensure flutterVersionCode and flutterVersionName always have valid values
-def flutterVersionCode = localProperties.getProperty('flutter.versionCode', '6').toInteger()
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode', '8').toInteger()
 def flutterVersionName = localProperties.getProperty('flutter.versionName', '1.0.1')
 
 // Set a default compileSdkVersion if missing

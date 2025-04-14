@@ -71,7 +71,7 @@ class _BuildLocationSectionState extends State<BuildLocationSection> {
             hintText: "State*",
             labelText: "State*",
             keyboardType: TextInputType.text,
-            controller: TextEditingController(text: widget.selectedState ?? ""),
+            initialValue: widget.selectedState ?? "",
             textInputAction: TextInputAction.next,
             onChanged: widget.onStateChange,
             validator: (value) {
