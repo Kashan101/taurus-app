@@ -17,6 +17,7 @@ class AddSlotProvider extends ChangeNotifier {
   DateTime? currentFocusedDay = DateTime.now();
   GetDoctorSlotResponseModel? getDoctorSlotResponse;
   List<String> sessionsList = ['15', '30', '45'];
+  TextEditingController slotPriceController = TextEditingController();
 
   String? selectedSession;
   DateTime? selectedFromSlotTime;
@@ -149,6 +150,7 @@ class AddSlotProvider extends ChangeNotifier {
         sTime: sTimeFormatted,
         eTime: eTimeFormatted,
         session: selectedSession,
+        totalFee: double.parse(slotPriceController.text),
         dutyRoasters: dutyRoastersList);
 
     print('RequestModel:: ${requestModel.toJson()}');
@@ -182,6 +184,7 @@ class AddSlotProvider extends ChangeNotifier {
     selectedFromSlotTime = null;
     selectedToSlotTime = null;
     selectedSession = null;
+    slotPriceController.clear();
     // selectedDates = [];
     cannotRemovesTheseDates = [];
     previousDays.clear();

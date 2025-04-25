@@ -10,6 +10,7 @@ import 'package:taurus/Components/AppLoader/ShowLoaderLayer.dart';
 import 'package:taurus/Components/Buttons/CustomFillButton.dart';
 import 'package:taurus/Components/CustomAppBarWidget/CustomAppBarWidget.dart';
 import 'package:taurus/Components/CustomBackgroundLayer/customBackgroundLayer.dart';
+import 'package:taurus/Components/CustomOutlineTextField/CustomOutlineTextField.dart';
 import 'package:taurus/Components/ShowToast/ShowToast.dart';
 import 'package:taurus/Components/TableCalenderWidget/CustomTableCalenderWidget.dart';
 import 'package:taurus/Provider/BottomNavigationProvider/BottomNavigationProvider.dart';
@@ -239,6 +240,25 @@ class _AddDutyRoasterState extends State<AddDutyRoaster> {
                             },
                           ),
                           SizedBox(
+                            height: 8.sp,
+                          ),
+                          StaticLocalizedText(
+                            "Price",
+                            textAlign: TextAlign.start,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w400,
+                            fontColor: ColorConstants.lightGray,
+                          ),
+                          SizedBox(
+                            height: 8.sp,
+                          ),
+                          CustomOutlineTextFormField(
+                            hintText: "Price per slot",
+                            keyboardType: TextInputType.number,
+                            controller: addSlotProvider.slotPriceController,
+                          ),
+
+                          SizedBox(
                             height: 23.sp,
                           ),
                           StaticLocalizedText(
@@ -301,7 +321,8 @@ class _AddDutyRoasterState extends State<AddDutyRoaster> {
                               if (addSlotProvider.selectedFromSlotTime != null &&
                                   addSlotProvider.selectedToSlotTime != null &&
                                   addSlotProvider.selectedDays.toList().isNotEmpty &&
-                                  (addSlotProvider.selectedSession != null)) {
+                                  (addSlotProvider.selectedSession != null &&
+                                      addSlotProvider.slotPriceController.text.isNotEmpty)) {
                                 if (addSlotProvider.checkDifferenceWithSession()) {
                                   ShowToast()
                                       .showToast(context, 'Time difference should be greater than session');
@@ -310,7 +331,7 @@ class _AddDutyRoasterState extends State<AddDutyRoaster> {
                                 }
                               } else {
                                 ShowToast().showToast(context,
-                                    "Make sure you have added time, session and select day and date.");
+                                    "Make sure you have added time, session, slot price and select day and date.");
                               }
                             },
                           ),

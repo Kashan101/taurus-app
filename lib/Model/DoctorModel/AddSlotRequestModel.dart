@@ -5,14 +5,22 @@ class AddDutyRoasterSlotRequestModel {
   String? session;
   List<DutyRoasters>? dutyRoasters;
   String? createdBy;
+  dynamic totalFee;
 
   AddDutyRoasterSlotRequestModel(
-      {this.doctorId, this.sTime, this.eTime, this.session, this.dutyRoasters, this.createdBy});
+      {this.doctorId,
+      this.sTime,
+      this.eTime,
+      this.session,
+      this.dutyRoasters,
+      this.totalFee,
+      this.createdBy});
 
   AddDutyRoasterSlotRequestModel.fromJson(Map<String, dynamic> json) {
     doctorId = json['doctor_id'];
     sTime = json['s_time'];
     eTime = json['e_time'];
+    totalFee = json['total_fee'];
     session = json['session'];
     if (json['dutyRoasters'] != null) {
       dutyRoasters = <DutyRoasters>[];
@@ -29,6 +37,7 @@ class AddDutyRoasterSlotRequestModel {
     data['s_time'] = this.sTime;
     data['e_time'] = this.eTime;
     data['session'] = this.session;
+    data['total_fee'] = this.totalFee;
     if (this.dutyRoasters != null) {
       data['dutyRoasters'] = this.dutyRoasters!.map((v) => v.toJson()).toList();
     }
