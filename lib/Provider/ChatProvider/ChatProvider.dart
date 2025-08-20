@@ -43,6 +43,9 @@ class ChatProvider with ChangeNotifier {
       print("Connection established - socket-id: ${_pusher.socketId}");
       print("Connection established - socket-id: ${_pusher.connected}");
     });
+    _pusher.onConnectionStateChange((state){
+
+    });
     _pusher.onConnectionError((error) {
       print("Connection error - $error");
     });
